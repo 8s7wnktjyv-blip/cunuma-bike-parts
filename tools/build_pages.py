@@ -42,8 +42,9 @@ page("index.html", "CUNUMA — Carbon-Laufräder, von Hand eingespeicht", "CUNUM
     <div><h3>Protokoll &amp; Seriennummer</h3><p class="note">Jeder Satz bekommt ein Prüfprotokoll mit Seriennummer und eine deutsche Anleitung mit den Grenzwerten des Felgenherstellers.</p></div>
   </div>
 </div></section>
-<section class="sec soft"><div class="wrap">
-  <div style="max-width:720px"><p class="eyebrow">Road</p><h2>Das erste Rennrad-Laufrad ist in Entwicklung.</h2><p class="lead" style="font-size:17px">Gleicher Aufbau, gleiche Prüfung wie beim G50. Daten und Preis folgen, sobald sie feststehen.</p><div class="btns"><a class="btn ghost" href="road.html">Mehr zu Road</a></div></div>
+<section class="sec soft"><div class="wrap grid2">
+  <div><img src="assets/img/rider.jpg" alt="Rennradfahrer auf einer Küstenstraße (Symbolbild)" loading="lazy" style="border-radius:4px"><p class="caption">Symbolbild</p></div>
+  <div><p class="eyebrow">Road</p><h2>Das erste Rennrad-Laufrad ist in Entwicklung.</h2><p class="lead" style="font-size:17px">Gleicher Aufbau, gleiche Prüfung wie beim G50. Daten und Preis folgen, sobald sie feststehen.</p><div class="btns"><a class="btn ghost" href="road.html">Mehr zu Road</a></div></div>
 </div></section>
 """, """
 const S=SITE, p=S.prod('cunuma-g50');
@@ -186,7 +187,8 @@ page("technik.html", "Technik & Qualität — CUNUMA", "Wie CUNUMA Laufräder au
  <div><p class="eyebrow">02 / Aufbau</p><h3>Von Hand eingespeicht.</h3><p class="note">Ein gelernter Fahrradmonteur speicht jedes Laufrad ein, bringt die Speichen mit dem Tensiometer auf gleichmäßige Spannung und richtet Rund- und Seitenschlag aus.</p></div>
  <div><p class="eyebrow">03 / Protokoll</p><h3>Was nicht gemessen ist, gilt nicht.</h3><p class="note">Speichenspannung, Rund- und Seitenschlag und die Seriennummer stehen im Prüfprotokoll, das jedem Satz beiliegt – zusammen mit einer deutschen Anleitung mit den Grenzwerten des Felgenherstellers.</p></div>
 </div></div></section>
-<section class="sec"><div class="wrap"><div style="max-width:720px"><h2>Ehrlich statt laut.</h2><p class="lead" style="font-size:17px">Technische Angaben wie Gewicht und Maße stammen vom Hersteller der Teile. Zertifikate oder Prüfsiegel behaupten wir nicht. Was wir selbst tun, steht im Protokoll.</p><div class="btns"><a class="btn" href="product.html?id=cunuma-g50">Zum G50</a></div></div></div></section>
+<section class="sec"><div class="wrap grid2"><div><img src="assets/img/weave.jpg" alt="Carbon-Gewebe (Symbolbild)" loading="lazy" style="border-radius:4px"><p class="caption">Symbolbild</p></div>
+<div><h2>Ehrlich statt laut.</h2><p class="lead" style="font-size:17px">Technische Angaben wie Gewicht und Maße stammen vom Hersteller der Teile. Zertifikate oder Prüfsiegel behaupten wir nicht. Was wir selbst tun, steht im Protokoll.</p><div class="btns"><a class="btn" href="product.html?id=cunuma-g50">Zum G50</a></div></div></div></section>
 """)
 
 # ---------------- Über uns ----------------
@@ -246,7 +248,7 @@ document.getElementById('i').innerHTML=`<h2>Angaben gemäß § 5 DDG</h2><p>${S.
 <h2>Kontakt</h2><p>E-Mail: ${S.val(F.email)}${F.telefon?'<br>Telefon: '+S.esc(F.telefon):''}</p>
 ${F.ustId?`<h2>Umsatzsteuer-ID</h2><p>Umsatzsteuer-Identifikationsnummer gemäß § 27a UStG: ${S.esc(F.ustId)}</p>`:''}
 <h2>Verbraucherstreitbeilegung</h2><p>Wir sind nicht bereit und nicht verpflichtet, an Streitbeilegungsverfahren vor einer Verbraucherschlichtungsstelle teilzunehmen.</p>
-<h2>Bildnachweis</h2><p>Alle Produktfotos: CUNUMA.</p>`;""")
+<h2>Bildnachweis</h2><p>Mit „Symbolbild“ gekennzeichnete Bilder sind Visualisierungen und zeigen nicht das verkaufte Produkt.</p>`;""")
 
 # ---------------- Datenschutz (Grundgerüst) ----------------
 page("datenschutz.html", "Datenschutz — CUNUMA", "Datenschutzerklärung von CUNUMA.", """
