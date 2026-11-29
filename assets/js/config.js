@@ -81,12 +81,12 @@ window.CUNUMA = {
         ['Außenbreite', '36 mm'], ['Speichen', '24 je Laufrad'], ['Gewicht Satz', '1.410 g (Herstellerangabe)'],
         ['Freilauf', '36T Ratchet'], ['Freilaufkörper', 'XDR / Micro Spline / HG'], ['Felge', 'Carbon'], ['Bremse', 'nur Scheibenbremse']
       ],
-      lieferumfang: ['Laufrad vorne und hinten', 'gewählter Freilaufkörper', 'Tubeless-Ventile', 'deutsche Anleitung und Prüfprotokoll mit Seriennummer'],
+      lieferumfang: ['Laufrad vorne und hinten', 'gewählter Freilaufkörper', 'deutsche Anleitung und Prüfprotokoll mit Seriennummer'],
       sicherheit: {
         systemgewicht: 'EINTRAGEN max. Systemgewicht in kg (Prüfbericht Felge)',
         reifendruck: 'EINTRAGEN max. Reifendruck in bar (Prüfbericht Felge)',
         reifenbreite: 'EINTRAGEN empfohlene Reifenbreite in mm',
-        tubeless: 'ja (Tubeless-ready, Ventile im Lieferumfang)',
+        tubeless: 'ja (Tubeless-ready, Ventile nicht im Lieferumfang)',
         hinweis: 'Nur für Scheibenbremsen. Vor der ersten Fahrt die Anleitung lesen; Reifendruck und Systemgewicht nicht überschreiten.'
       }
     },
