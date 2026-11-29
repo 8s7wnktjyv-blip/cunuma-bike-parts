@@ -10,6 +10,6 @@
 <section class="sec"><div class="wrap"><p class="eyebrow">Teile aus dem eigenen 3D-Druck</p><h1 style="font-size:clamp(36px,6vw,72px)">Leicht. Dezent. Passend.</h1><p class="lead">Lenkerendstopfen und Flaschenhalter aus technischem Kunststoff, im eigenen 3D-Druck gefertigt und vor dem Verkauf geprüft.</p>
 <div class="grid3" id="list" style="margin-top:34px"></div></div></section>
 </main><script>
-const S=SITE; const L=S.C.produkte.filter(p=>p.bereich==='teile'); document.getElementById('list').innerHTML=L.length?L.map(S.cardHtml).join(''):'<p class="note">Noch keine Produkte.</p>';
+const S=SITE; const L=S.C.produkte.filter(p=>p.bereich==='teile'); document.getElementById('list').innerHTML=L.length?L.map(S.cardHtml).join(''):'<p class="note">Noch keine Produkte.</p>'; const so=document.getElementById('soon'); if(so) so.innerHTML=S.C.produkte.filter(p=>p.status==='bald').map(p=>`<a href="product.html?id=${encodeURIComponent(p.id)}"><b>${S.esc(p.name)}</b><div class="note">${S.esc(p.kurz)}</div></a>`).join('');
 </script>
 </body></html>

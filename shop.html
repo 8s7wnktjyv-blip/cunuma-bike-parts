@@ -1,15 +1,15 @@
 <!DOCTYPE html>
 <html lang="de"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Shop — CUNUMA</title><meta name="description" content="Laufräder und Teile von CUNUMA. Preise inkl. MwSt.">
+<title>Shop — CUNUMA</title><meta name="description" content="Von Hand eingespeicht, vermessen und mit Prüfprotokoll. Preise inkl. MwSt.">
 <meta name="theme-color" content="#ffffff"><link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
-<meta property="og:title" content="Shop — CUNUMA"><meta property="og:description" content="Laufräder und Teile von CUNUMA. Preise inkl. MwSt."><meta property="og:type" content="website">
+<meta property="og:title" content="Shop — CUNUMA"><meta property="og:description" content="Von Hand eingespeicht, vermessen und mit Prüfprotokoll. Preise inkl. MwSt."><meta property="og:type" content="website">
 <link rel="stylesheet" href="assets/css/site.css">
 <script src="assets/js/config.js"></script><script src="assets/js/site.js"></script>
 </head><body><main id="main">
 
-<section class="sec"><div class="wrap"><p class="eyebrow">Shop</p><h1 style="font-size:clamp(36px,6vw,72px)">Alle Produkte.</h1><p class="lead">Laufräder und Teile von CUNUMA. Preise inkl. MwSt.</p>
-<div class="grid3" id="list" style="margin-top:34px"></div></div></section>
+<section class="sec"><div class="wrap"><p class="eyebrow">Shop</p><h1 style="font-size:clamp(36px,6vw,72px)">Laufräder.</h1><p class="lead">Von Hand eingespeicht, vermessen und mit Prüfprotokoll. Preise inkl. MwSt.</p>
+<div class="grid3" id="list" style="margin-top:34px"></div><h2 style="font-size:24px;margin-top:56px">Demnächst</h2><div class="soon" id="soon"></div></div></section>
 </main><script>
-const S=SITE; const L=S.C.produkte.filter(p=>true); document.getElementById('list').innerHTML=L.length?L.map(S.cardHtml).join(''):'<p class="note">Noch keine Produkte.</p>';
+const S=SITE; const L=S.C.produkte.filter(p=>p.status!=='bald'); document.getElementById('list').innerHTML=L.length?L.map(S.cardHtml).join(''):'<p class="note">Noch keine Produkte.</p>'; const so=document.getElementById('soon'); if(so) so.innerHTML=S.C.produkte.filter(p=>p.status==='bald').map(p=>`<a href="product.html?id=${encodeURIComponent(p.id)}"><b>${S.esc(p.name)}</b><div class="note">${S.esc(p.kurz)}</div></a>`).join('');
 </script>
 </body></html>

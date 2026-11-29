@@ -18,7 +18,7 @@ else{
   const sh=p.sicherheit;
   const canBuy=p.preis!=null&&p.status==='lieferbar';
   el.innerHTML=`<div class="grid2" style="align-items:start">
-   <div>${pics.length?pics.map((u,i)=>`<div class="hero-img" style="margin-bottom:12px"><img src="${S.esc(u)}" alt="${S.esc(p.name)} – Bild ${i+1}" ${i?'loading="lazy"':''} onerror="this.parentNode.remove()"></div>`).join(''):'<div class="hero-img" style="aspect-ratio:4/3;display:grid;place-items:center;color:#888">Foto folgt</div>'}</div>
+   <div class="gal">${pics.length?pics.map((u,i)=>`<div class="shot"><img src="${S.esc(u)}" alt="${S.esc(p.name)} – Bild ${i+1}" ${i?'loading="lazy"':''} onerror="this.parentNode.remove()"></div>`).join(''):'<div class="shot" style="display:grid;place-items:center;color:#888">Foto folgt</div>'}</div>
    <div><p class="eyebrow">${S.esc(p.bereich==='teile'?'Teile':p.bereich.toUpperCase())}</p><h1 style="font-size:clamp(32px,5vw,52px)">${S.esc(p.name)}</h1><p class="lead" style="font-size:18px">${S.esc(p.kurz)}</p>
     <div style="margin:18px 0">${S.priceLine(p)}</div>${S.statusTag(p)}
     <p>${S.esc(p.text)}</p>
@@ -32,7 +32,7 @@ else{
       <option value="-">Campagnolo</option></select>
       <p class="note" id="fhr"></p><p class="note">Richtwert – im Zweifel schreib uns Modell und Kassette, wir prüfen es.</p></details>`:''}
     ${canBuy&&p.bestand!=null&&p.bestand<=3?`<p class="note" style="margin-top:12px"><b>Nur noch ${p.bestand} verfügbar.</b></p>`:''}
-    ${canBuy?`<p class="note" style="margin-top:16px">Lieferzeit: ${S.val(S.C.versand.lieferzeit)}</p><div class="btns"><button class="btn" id="add">In den Warenkorb</button><a class="btn ghost" href="warenkorb.html">Zum Warenkorb</a></div><p class="note" id="added" hidden>Im Warenkorb.</p>`:`<div class="btns"><a class="btn ghost" href="kontakt.html?betreff=${encodeURIComponent(p.name)}">Bei Verfügbarkeit benachrichtigen</a></div>`}
+    ${canBuy?`<p class="note" style="margin-top:16px">Lieferzeit: ${S.val(S.C.versand.lieferzeit)}</p><div class="btns"><button class="btn" id="add">In den Warenkorb</button><a class="btn ghost" href="warenkorb.html">Zum Warenkorb</a></div><p class="note" id="added" hidden>Im Warenkorb.</p>${S.C.shopOpen?'':'<p class="note">Die Online-Bestellung startet in Kürze. Fragen oder Vormerkung gern per <a href="kontakt.html?betreff=G50">Kontakt</a>.</p>'}`:`<div class="btns"><a class="btn ghost" href="kontakt.html?betreff=${encodeURIComponent(p.name)}">Bei Verfügbarkeit benachrichtigen</a></div>`}
     <ul class="trust">${p.bereich==='teile'?'<li>Eigener 3D-Druck</li><li>Vor Verkauf geprüft</li>':'<li>Von Hand eingespeicht</li><li>Prüfprotokoll mit Seriennummer</li><li>Versandkostenfrei</li>'}<li>14 Tage Widerrufsrecht</li><li>Gesetzliche Gewährleistung</li></ul>
    </div></div>
    ${p.daten&&p.daten.length?`<div class="grid2" style="margin-top:50px;align-items:start"><div><h2 style="font-size:26px">Technische Daten</h2><table class="spec">${p.daten.map(([k,v])=>`<tr><td>${S.esc(k)}</td><td>${S.val(v)}</td></tr>`).join('')}</table><p class="note">Alle Angaben nach Herstellerangabe.</p></div>

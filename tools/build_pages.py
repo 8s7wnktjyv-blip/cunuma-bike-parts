@@ -21,19 +21,36 @@ def page(name, title, desc, body, script=""):
     open(os.path.join(ROOT, name), "w", encoding="utf-8").write(s)
 
 # ---------------- Startseite ----------------
-page("index.html", "CUNUMA — Carbon-Laufräder, von Hand eingespeicht", "CUNUMA G50: Carbon-Laufradsatz für Gravel, 28 Zoll, 50 mm Felgenhöhe, 30 mm Maulweite, von Hand in Deutschland eingespeicht und geprüft.", """
-<section class="sec"><div class="wrap grid2">
-  <div><p class="eyebrow">Carbon-Laufräder · Gravel · bald Road</p><h1>ENGINEERED<br>FOR THE RIDE.</h1>
-  <p class="lead">Carbon-Laufräder, von Hand eingespeicht und Laufrad für Laufrad geprüft – mit Protokoll und Seriennummer.</p>
-  <div class="btns"><a class="btn" href="product.html?id=cunuma-g50">Zum G50</a><a class="btn ghost" href="technik.html">Wie wir bauen</a></div></div>
-  <div class="hero-img" id="heroimg"></div>
+page("index.html", "CUNUMA G50 — Carbon-Gravel-Laufradsatz, von Hand eingespeicht", "CUNUMA G50: Carbon-Laufradsatz für Gravel, 28 Zoll, 50 mm Felgenhöhe, 30 mm Maulweite, von Hand in Uttenreuth eingespeicht und mit Prüfprotokoll.", """
+<section class="hero"><div class="media"><img src="assets/img/g50-felge.jpg" alt="CUNUMA Carbonfelge"></div>
+<div class="wrap"><div class="txt">
+  <p class="eyebrow">Carbon-Laufradsatz · Gravel</p><h1>CUNUMA G50</h1>
+  <p class="lead">50 mm Felgenhöhe, 30 mm Maulweite, 36T-Freilauf. Von Hand eingespeicht und vermessen in Uttenreuth.</p>
+  <div id="heroprice"></div>
+  <div class="btns"><a class="btn" href="product.html?id=cunuma-g50">Jetzt ansehen</a><a class="btn ghost" href="technik.html">So bauen wir</a></div>
+</div></div></section>
+
+<section class="sec"><div class="wrap"><div class="figs">
+  <div><b>50 mm</b><span>Felgenhöhe</span></div><div><b>30 mm</b><span>Maulweite innen</span></div>
+  <div><b>1.410 g</b><span>Gewicht Satz</span></div><div><b>36T</b><span>Ratchet-Freilauf</span></div>
+</div><p class="note" style="margin-top:18px">Herstellerangaben der verbauten Teile.</p></div></section>
+
+<section class="sec soft"><div class="wrap grid2">
+  <div class="photo"><img src="assets/img/g50.jpg" alt="CUNUMA G50 Laufradsatz, Vorder- und Hinterrad" loading="lazy"></div>
+  <div><p class="eyebrow">Der Laufradsatz</p><h2>Für lange Tage und Wege, die sich ändern.</h2>
+  <p class="lead" style="font-size:17px">Carbonfelge mit 36 mm Außenbreite für moderne Gravelreifen, 24 Speichen pro Laufrad, Tubeless-Ventile im Lieferumfang. Nur für Scheibenbremse.</p>
+  <div class="chips"><span>SRAM XDR</span><span>Shimano Micro Spline</span><span>Shimano HG</span></div>
+  <div id="g50price" style="margin:22px 0 0"></div>
+  <div class="btns"><a class="btn" href="product.html?id=cunuma-g50">Details &amp; Bestellen</a></div></div>
 </div></section>
-<section class="sec soft"><div class="wrap">
-  <p class="eyebrow">Das Produkt</p><h2>Ein Laufrad. Der G50.</h2>
-  <div class="grid2" style="margin-top:26px"><div id="g50img" class="hero-img"></div>
-  <div><h3>28 Zoll. 50 Millimeter. 36 Zähne.</h3><p class="lead" style="font-size:17px">Carbonfelge mit 50 mm Höhe und 30 mm Maulweite, 24 Speichen, 36T-Ratchet-Freilauf. Mit XDR-, Micro-Spline- oder HG-Freilaufkörper.</p>
-  <div id="g50price" style="margin:18px 0"></div><div class="btns"><a class="btn" href="product.html?id=cunuma-g50">Details &amp; Bestellen</a></div></div></div>
+
+<section class="sec dark"><div class="wrap grid2">
+  <div><p class="eyebrow">Naben</p><h2>36 Zähne. Schnell im Eingriff.</h2>
+  <p class="lead" style="font-size:17px">Der 36T-Ratchet-Freilauf greift alle 10 Grad. Den Freilaufkörper wählst du passend zu deiner Schaltung – wir helfen, wenn du unsicher bist.</p>
+  <div class="btns"><a class="btn ghost" href="product.html?id=cunuma-g50">Freilauf wählen</a></div></div>
+  <div class="photo"><img src="assets/img/g50-naben.jpg" alt="CUNUMA Naben vorne und hinten" loading="lazy"></div>
 </div></section>
+
 <section class="sec"><div class="wrap">
   <p class="eyebrow">Was CUNUMA anders macht</p><h2>Gekauft wird kein Versprechen. Sondern ein Protokoll.</h2>
   <div class="grid3" style="margin-top:26px">
@@ -42,14 +59,24 @@ page("index.html", "CUNUMA — Carbon-Laufräder, von Hand eingespeicht", "CUNUM
     <div><h3>Protokoll &amp; Seriennummer</h3><p class="note">Jeder Satz bekommt ein Prüfprotokoll mit Seriennummer und eine deutsche Anleitung mit den Grenzwerten des Felgenherstellers.</p></div>
   </div>
 </div></section>
-<section class="sec soft"><div class="wrap grid2">
-  <div><img src="assets/img/rider.jpg" alt="Rennradfahrer auf einer Küstenstraße (Symbolbild)" loading="lazy" style="border-radius:4px"><p class="caption">Symbolbild</p></div>
-  <div><p class="eyebrow">Road</p><h2>Das erste Rennrad-Laufrad ist in Entwicklung.</h2><p class="lead" style="font-size:17px">Gleicher Aufbau, gleiche Prüfung wie beim G50. Daten und Preis folgen, sobald sie feststehen.</p><div class="btns"><a class="btn ghost" href="road.html">Mehr zu Road</a></div></div>
+
+<section class="band"><img src="assets/img/rider.jpg" alt="" loading="lazy"><div class="wrap">
+  <p class="eyebrow" style="color:#ddd">Demnächst</p><h2>Road-Laufradsatz &amp; Teile aus eigenem 3D-Druck.</h2>
+  <p class="lead">Ein Rennrad-Laufradsatz mit gleichem Aufbau und gleicher Prüfung. Dazu leichte Lenkerendstopfen und Flaschenhalter.</p>
+  <div class="btns"><a class="btn ghost" href="road.html">Road</a><a class="btn ghost" href="teile.html">Teile</a></div>
+  <p class="caption">Symbolbild</p></div></section>
+
+<section class="sec"><div class="wrap" style="max-width:820px">
+  <h2>Häufige Fragen</h2>
+  <details><summary>Welcher Freilaufkörper passt zu meiner Schaltung?</summary><p>SRAM 12- und 13-fach mit 10er-Ritzel: XDR. Shimano MTB 12-fach und GRX 1×12: Micro Spline. Shimano Rennrad 11/12-fach und 8- bis 11-fach mit 11er-Ritzel: HG. Auf der Produktseite gibt es dafür einen Helfer.</p></details>
+  <details><summary>Was steht im Prüfprotokoll?</summary><p>Seriennummer, Speichenspannung, Rund- und Seitenschlag deines Satzes – gemessen bei uns in der Werkstatt, bevor er verschickt wird.</p></details>
+  <details><summary>Was kostet der Versand?</summary><p>Laufradsätze verschicken wir versandkostenfrei innerhalb Deutschlands mit DHL. Du hast 14 Tage Widerrufsrecht und die gesetzliche Gewährleistung.</p></details>
+  <div class="btns"><a class="btn ghost" href="faq.html">Alle Fragen</a><a class="btn ghost" href="kontakt.html">Frage stellen</a></div>
 </div></section>
 """, """
 const S=SITE, p=S.prod('cunuma-g50');
-const put=(id,i)=>{ const u=S.img(p,i); if(u) document.getElementById(id).innerHTML=`<img src="${S.esc(u)}" alt="CUNUMA G50 Laufradsatz" onerror="this.remove()">`; };
-put('heroimg',0); put('g50img',1); document.getElementById('g50price').innerHTML=S.priceLine(p);
+document.getElementById('heroprice').innerHTML=`<p style="margin:6px 0 0"><span class="price">${S.eur(p.preis)}</span> <span class="pnote">${S.mwstHinweis()} · versandkostenfrei</span></p>`;
+document.getElementById('g50price').innerHTML=S.priceLine(p);
 """)
 
 # ---------------- Listen: Shop, Gravel, Road, Teile ----------------
@@ -57,9 +84,10 @@ def listpage(name, title, eyebrow, h1, lead, filt, extra=""):
     page(name, title + " — CUNUMA", lead, f"""
 <section class="sec"><div class="wrap"><p class="eyebrow">{eyebrow}</p><h1 style="font-size:clamp(36px,6vw,72px)">{h1}</h1><p class="lead">{lead}</p>
 <div class="grid3" id="list" style="margin-top:34px"></div>{extra}</div></section>""",
-    f"const S=SITE; const L=S.C.produkte.filter({filt}); document.getElementById('list').innerHTML=L.length?L.map(S.cardHtml).join(''):'<p class=\"note\">Noch keine Produkte.</p>';")
+    f"const S=SITE; const L=S.C.produkte.filter({filt}); document.getElementById('list').innerHTML=L.length?L.map(S.cardHtml).join(''):'<p class=\"note\">Noch keine Produkte.</p>'; const so=document.getElementById('soon'); if(so) so.innerHTML=S.C.produkte.filter(p=>p.status==='bald').map(p=>`<a href=\"product.html?id=${{encodeURIComponent(p.id)}}\"><b>${{S.esc(p.name)}}</b><div class=\"note\">${{S.esc(p.kurz)}}</div></a>`).join('');")
 
-listpage("shop.html", "Shop", "Shop", "Alle Produkte.", "Laufräder und Teile von CUNUMA. Preise inkl. MwSt.", "p=>true")
+listpage("shop.html", "Shop", "Shop", "Laufräder.", "Von Hand eingespeicht, vermessen und mit Prüfprotokoll. Preise inkl. MwSt.", "p=>p.status!=='bald'",
+ """<h2 style="font-size:24px;margin-top:56px">Demnächst</h2><div class="soon" id="soon"></div>""")
 listpage("gravel.html", "Gravel", "Gravel", "Für Wege, die sich ändern.", "Der G50: 28 Zoll, 50 mm Felgenhöhe, 30 mm Maulweite innen, 24 Speichen.", "p=>p.bereich==='gravel'")
 listpage("road.html", "Road", "Road", "In Entwicklung.", "Das erste Rennrad-Laufrad folgt nach dem G50 – gleicher Aufbau, gleiche Prüfung. Daten und Preis veröffentlichen wir, sobald sie feststehen.", "p=>p.bereich==='road'",
  """<div class="box" style="margin-top:30px;max-width:560px"><h3>Benachrichtigen lassen</h3><p class="note">Schreib uns eine kurze E-Mail – wir melden uns, sobald der Rennrad-Laufradsatz verfügbar ist. Wir speichern deine Adresse nur dafür.</p><a class="btn ghost" href="kontakt.html?betreff=Rennrad-Laufradsatz">Per E-Mail vormerken</a></div>""")
@@ -76,7 +104,7 @@ else{
   const sh=p.sicherheit;
   const canBuy=p.preis!=null&&p.status==='lieferbar';
   el.innerHTML=`<div class="grid2" style="align-items:start">
-   <div>${pics.length?pics.map((u,i)=>`<div class="hero-img" style="margin-bottom:12px"><img src="${S.esc(u)}" alt="${S.esc(p.name)} – Bild ${i+1}" ${i?'loading="lazy"':''} onerror="this.parentNode.remove()"></div>`).join(''):'<div class="hero-img" style="aspect-ratio:4/3;display:grid;place-items:center;color:#888">Foto folgt</div>'}</div>
+   <div class="gal">${pics.length?pics.map((u,i)=>`<div class="shot"><img src="${S.esc(u)}" alt="${S.esc(p.name)} – Bild ${i+1}" ${i?'loading="lazy"':''} onerror="this.parentNode.remove()"></div>`).join(''):'<div class="shot" style="display:grid;place-items:center;color:#888">Foto folgt</div>'}</div>
    <div><p class="eyebrow">${S.esc(p.bereich==='teile'?'Teile':p.bereich.toUpperCase())}</p><h1 style="font-size:clamp(32px,5vw,52px)">${S.esc(p.name)}</h1><p class="lead" style="font-size:18px">${S.esc(p.kurz)}</p>
     <div style="margin:18px 0">${S.priceLine(p)}</div>${S.statusTag(p)}
     <p>${S.esc(p.text)}</p>
@@ -90,7 +118,7 @@ else{
       <option value="-">Campagnolo</option></select>
       <p class="note" id="fhr"></p><p class="note">Richtwert – im Zweifel schreib uns Modell und Kassette, wir prüfen es.</p></details>`:''}
     ${canBuy&&p.bestand!=null&&p.bestand<=3?`<p class="note" style="margin-top:12px"><b>Nur noch ${p.bestand} verfügbar.</b></p>`:''}
-    ${canBuy?`<p class="note" style="margin-top:16px">Lieferzeit: ${S.val(S.C.versand.lieferzeit)}</p><div class="btns"><button class="btn" id="add">In den Warenkorb</button><a class="btn ghost" href="warenkorb.html">Zum Warenkorb</a></div><p class="note" id="added" hidden>Im Warenkorb.</p>`:`<div class="btns"><a class="btn ghost" href="kontakt.html?betreff=${encodeURIComponent(p.name)}">Bei Verfügbarkeit benachrichtigen</a></div>`}
+    ${canBuy?`<p class="note" style="margin-top:16px">Lieferzeit: ${S.val(S.C.versand.lieferzeit)}</p><div class="btns"><button class="btn" id="add">In den Warenkorb</button><a class="btn ghost" href="warenkorb.html">Zum Warenkorb</a></div><p class="note" id="added" hidden>Im Warenkorb.</p>${S.C.shopOpen?'':'<p class="note">Die Online-Bestellung startet in Kürze. Fragen oder Vormerkung gern per <a href="kontakt.html?betreff=G50">Kontakt</a>.</p>'}`:`<div class="btns"><a class="btn ghost" href="kontakt.html?betreff=${encodeURIComponent(p.name)}">Bei Verfügbarkeit benachrichtigen</a></div>`}
     <ul class="trust">${p.bereich==='teile'?'<li>Eigener 3D-Druck</li><li>Vor Verkauf geprüft</li>':'<li>Von Hand eingespeicht</li><li>Prüfprotokoll mit Seriennummer</li><li>Versandkostenfrei</li>'}<li>14 Tage Widerrufsrecht</li><li>Gesetzliche Gewährleistung</li></ul>
    </div></div>
    ${p.daten&&p.daten.length?`<div class="grid2" style="margin-top:50px;align-items:start"><div><h2 style="font-size:26px">Technische Daten</h2><table class="spec">${p.daten.map(([k,v])=>`<tr><td>${S.esc(k)}</td><td>${S.val(v)}</td></tr>`).join('')}</table><p class="note">Alle Angaben nach Herstellerangabe.</p></div>

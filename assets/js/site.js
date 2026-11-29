@@ -6,7 +6,9 @@ const LOGO='<svg viewBox="0 0 880 175" role="img" aria-label="CUNUMA"><g fill="c
 const esc=s=>String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const open=v=>typeof v!=='string'||/^EINTRAGEN/.test(v)||!v.trim();
 /* Wert anzeigen; offene Platzhalter erscheinen gelb als „wird ergänzt“ */
-const val=v=>open(v)?'<span class="missing">wird ergänzt</span>':esc(v);
+/* Prüfmodus: Seite mit ?check=1 öffnen, dann sind offene Punkte gelb sichtbar (bleibt für die Sitzung). */
+let CHECK=false; try{ const q=new URLSearchParams(location.search).get('check'); if(q==='1') sessionStorage.setItem('cunuma:check','1'); if(q==='0') sessionStorage.removeItem('cunuma:check'); CHECK=sessionStorage.getItem('cunuma:check')==='1'; }catch(e){}
+const val=v=>open(v)?(CHECK?'<span class="missing">wird ergänzt</span>':'<span class="tbd">auf Anfrage</span>'):esc(v);
 const eur=n=>n==null?'':n.toLocaleString('de-DE',{style:'currency',currency:'EUR'});
 const prod=id=>C.produkte.find(p=>p.id===id);
 const img=(p,i)=>{ const b=(p.bilder||[])[i||0]; if(!b) return ''; return /^https?:/.test(b)?b:(C.produktBildQuelle||'assets/img/')+b; };
@@ -42,30 +44,30 @@ function missingList(){ const m=[];
 /* ---------- Kopf und Fuß ---------- */
 function chrome(){
   const here=(location.pathname.split('/').pop()||'index.html');
-  const nav=[['gravel.html','Gravel'],['road.html','Road'],['teile.html','Teile'],['shop.html','Shop'],['technik.html','Technik'],['about.html','Über uns'],['faq.html','FAQ'],['kontakt.html','Kontakt']];
+  const nav=[['shop.html','Shop'],['gravel.html','Gravel'],['technik.html','So bauen wir'],['about.html','Über uns'],['faq.html','FAQ'],['kontakt.html','Kontakt']];
   const hd=document.createElement('div');
   hd.innerHTML=`<a class="skip" href="#main">Zum Inhalt springen</a>
-  ${C.shopOpen?'':`<div class="demo"><div class="wrap">Der Shop öffnet in Kürze. Bestellungen sind noch nicht möglich – Fragen gern über <a href="kontakt.html">Kontakt</a>.</div></div>`}
+  <div class="usp"><div class="wrap"><span>Versandkostenfrei</span><span>Prüfprotokoll</span><span>14 Tage Widerruf</span></div></div>
   <header class="hd"><div class="wrap">
     <a class="logo" href="index.html" aria-label="CUNUMA Startseite">${LOGO}</a>
     <nav class="nav" id="nav">${nav.map(([h,t])=>`<a href="${h}"${h===here?' aria-current="page"':''}>${t}</a>`).join('')}</nav>
     <a class="cartlink" href="warenkorb.html">Warenkorb<b data-cartn hidden>0</b></a>
     <button class="burger" aria-label="Menü" aria-controls="nav" aria-expanded="false">☰</button>
   </div></header>`;
-  document.body.prepend(hd);
+  document.body.prepend(hd); if(CHECK) document.body.classList.add('check');
   const bg=hd.querySelector('.burger'), nv=hd.querySelector('#nav');
   bg.onclick=()=>{ const o=nv.classList.toggle('open'); bg.setAttribute('aria-expanded',o); };
   const m=missingList();
   const ft=document.createElement('footer'); ft.className='ft';
   ft.innerHTML=`<div class="wrap"><div class="cols">
     <div><a class="logo" href="index.html" style="color:var(--ink)">${LOGO}</a><p style="margin-top:12px">Carbon-Laufräder, von Hand eingespeicht in ${esc(F.plzOrt.replace(/^\d+\s*/,''))}.</p>
-      <p>${esc(F.inhaber)}<br>${val(F.strasse)}<br>${esc(F.plzOrt)}<br>${open(F.email)?val(F.email):`<a href="mailto:${esc(F.email)}" style="display:inline">${esc(F.email)}</a>`}${F.telefon?`<br>${esc(F.telefon)}`:''}</p></div>
+      <p>${esc(F.inhaber)}<br>${open(F.strasse)&&!CHECK?'':val(F.strasse)+'<br>'}${esc(F.plzOrt)}${open(F.email)?(CHECK?'<br>'+val(F.email):''):`<br><a href="mailto:${esc(F.email)}" style="display:inline">${esc(F.email)}</a>`}${F.telefon?`<br>${esc(F.telefon)}`:''}</p></div>
     <div><h4>Produkte</h4><a href="gravel.html">Gravel</a><a href="road.html">Road</a><a href="teile.html">Teile</a><a href="shop.html">Alle Produkte</a></div>
     <div><h4>Marke</h4><a href="technik.html">Technik &amp; Qualität</a><a href="about.html">Über CUNUMA</a><a href="faq.html">FAQ</a><a href="kontakt.html">Kontakt</a></div>
     <div><h4>Service</h4><a href="versand.html">Versand &amp; Zahlung</a><a href="agb.html">AGB</a><a href="widerruf.html">Widerrufsbelehrung</a><a href="datenschutz.html">Datenschutz</a><a href="impressum.html">Impressum</a></div>
   </div>
-  ${!C.shopOpen&&m.length?`<div class="check-list"><b>Startklar-Check</b> (verschwindet, wenn der Shop geöffnet ist) – vor dem Verkauf noch offen:<ul>${m.map(x=>`<li>${esc(x)}</li>`).join('')}</ul></div>`:''}
-  <div class="base"><span>© ${new Date().getFullYear()} CUNUMA · ${esc(F.inhaber)}</span><span>Technische Angaben nach Herstellerangabe. Preise ${mwstHinweis()}.</span></div></div>`;
+  ${CHECK&&m.length?`<div class="check-list"><b>Startklar-Check</b> (nur für dich sichtbar, Prüfmodus beenden: ?check=0) – vor dem Verkauf noch offen:<ul>${m.map(x=>`<li>${esc(x)}</li>`).join('')}</ul></div>`:''}
+  <div class="base"><span>© ${new Date().getFullYear()} CUNUMA · ${esc(F.inhaber)}</span><span>Technische Angaben nach Herstellerangabe. Preise ${mwstHinweis()}</span></div></div>`;
   document.body.append(ft); badge();
 }
 
@@ -78,6 +80,6 @@ function cardHtml(p){ const im=img(p,0);
   return `<a class="card" href="product.html?id=${encodeURIComponent(p.id)}"><div class="ph">${im?`<img src="${esc(im)}" alt="${esc(p.name)}" loading="lazy" onerror="this.remove()">`:'Foto folgt'}</div>
   <div class="bd">${statusTag(p)}<h3 style="margin-top:10px">${esc(p.name)}</h3><p class="note" style="margin:0 0 10px">${esc(p.kurz)}</p>${p.preis!=null?`<span class="price">${eur(p.preis)}</span>`:''}</div></a>`; }
 
-window.SITE={C,F,esc,open,val,eur,prod,img,cart,priceLine,statusTag,cardHtml,mwstHinweis,missingList};
+window.SITE={CHECK,C,F,esc,open,val,eur,prod,img,cart,priceLine,statusTag,cardHtml,mwstHinweis,missingList};
 document.addEventListener('DOMContentLoaded',chrome);
 })();

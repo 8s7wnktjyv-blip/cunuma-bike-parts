@@ -43,7 +43,7 @@ window.CUNUMA = {
 
   /* Bilder der echten Produkte liegen noch bei FreeMilk.
      Sobald du sie in diesen Ordner hochlädst (assets/img/), hier '' eintragen. */
-  produktBildQuelle: 'https://cunuma-vbjv.freemilk.app/assets/img/',
+  produktBildQuelle: '',
 
   produkte: [
     {
@@ -52,7 +52,7 @@ window.CUNUMA = {
       bestand: 2,
       kurz: '28 Zoll. 50 Millimeter. 36 Zähne.',
       text: 'Der G50 ist das erste Laufrad von CUNUMA: Carbonfelge mit 50 Millimetern Höhe, 30 Millimetern Maulweite und 36 Millimetern Außenbreite, 24 Speichen und ein 36T-Ratchet-Freilauf – für Gravel, für lange Tage und für Untergründe, die sich ändern.',
-      bilder: ['g50.jpg', 'g50-felge.png', 'g50-naben.jpg'],
+      bilder: ['g50.jpg', 'g50-felge.jpg', 'g50-naben.jpg'],
       optionen: { titel: 'Freilaufkörper', werte: ['SRAM XDR', 'Shimano Micro Spline', 'Shimano HG'] },
       daten: [
         ['Laufradgröße', '28 Zoll (700C)'], ['Felgenhöhe', '50 mm'], ['Maulweite innen', '30 mm'],
