@@ -40,7 +40,7 @@ In `config.js` kommen nur **öffentliche** Werte, nie Passwörter oder geheime S
 | PayPal (auch Karte, Lastschrift, Später bezahlen) | PayPal-Geschäftskonto | `methoden.paypal.clientId` (Live-Client-ID aus developer.paypal.com → Apps & Credentials) |
 | Stripe (Karte, Apple Pay, Google Pay, Klarna, SEPA) | Stripe-Konto | `methoden.stripe.aktiv: true` und beim Produkt unter `stripe` je Freilaufkörper einen Payment Link |
 
-Stripe Payment Link anlegen: Stripe-Dashboard → Payment Links → Neu → Produkt „CUNUMA G50 (SRAM XDR)“, 790 €,
+Stripe Payment Link anlegen: Stripe-Dashboard → Payment Links → Neu → Produkt „CUNUMA CG50 (SRAM XDR)“, 790 €,
 „Lieferadresse erfassen“ an (nur Deutschland), Bestätigungsseite: Weiterleitung auf
 `https://8s7wnktjyv-blip.github.io/cunuma-bike-parts/danke.html?bezahlt=stripe`. Für jeden Freilaufkörper einen eigenen Link.
 Stripe geht pro Bestellung für genau einen Artikel; mehrere Artikel laufen über PayPal oder Vorkasse.

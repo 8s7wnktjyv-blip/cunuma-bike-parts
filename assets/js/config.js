@@ -67,12 +67,12 @@ window.CUNUMA = {
 
   produkte: [
     {
-      id: 'cunuma-g50', name: 'CUNUMA G50 Laufradsatz', bereich: 'gravel', preis: 790.00,
+      id: 'cunuma-g50', name: 'CUNUMA CG50 Laufradsatz', bereich: 'gravel', preis: 790.00,
       status: 'lieferbar',             // lieferbar | bald | ausverkauft
       bestand: 2,
       stripe: { 'SRAM XDR': '', 'Shimano Micro Spline': '', 'Shimano HG': '' },  // Stripe-Payment-Links je Freilaufkörper
       kurz: '28 Zoll. 50 Millimeter. 36 Zähne.',
-      text: 'Der G50 ist das erste Laufrad von CUNUMA: Carbonfelge mit 50 Millimetern Höhe, 30 Millimetern Maulweite und 36 Millimetern Außenbreite, 24 Speichen und ein 36T-Ratchet-Freilauf – für Gravel, für lange Tage und für Untergründe, die sich ändern.',
+      text: 'Der CG50 ist das erste Laufrad von CUNUMA: Carbonfelge mit 50 Millimetern Höhe, 30 Millimetern Maulweite und 36 Millimetern Außenbreite, 24 Speichen und ein 36T-Ratchet-Freilauf – für Gravel, für lange Tage und für Untergründe, die sich ändern.',
       bilder: ['g50.jpg', 'g50-felge.jpg', 'g50-naben.jpg'],
       optionen: { titel: 'Freilaufkörper', werte: ['SRAM XDR', 'Shimano Micro Spline', 'Shimano HG'] },
       daten: [
@@ -92,7 +92,7 @@ window.CUNUMA = {
     {
       id: 'cunuma-road', name: 'CUNUMA Rennrad-Laufradsatz', bereich: 'road', preis: null,
       status: 'bald', kurz: 'In Entwicklung.',
-      text: 'Das erste ROAD-Laufrad folgt nach dem G50 – gleicher Aufbau, gleiche Prüfung. Daten und Preis veröffentlichen wir, sobald sie feststehen.',
+      text: 'Das erste ROAD-Laufrad folgt nach dem CG50 – gleicher Aufbau, gleiche Prüfung. Daten und Preis veröffentlichen wir, sobald sie feststehen.',
       bilder: [], daten: []
     },
     {
