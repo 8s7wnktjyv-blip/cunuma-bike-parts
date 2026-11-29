@@ -1,0 +1,4 @@
+User-agent: *
+Disallow: /warenkorb.html
+Disallow: /danke.html
+Sitemap: https://8s7wnktjyv-blip.github.io/cunuma-bike-parts/sitemap.xml

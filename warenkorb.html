@@ -41,10 +41,12 @@ function render(){
    <p class="note">Nach dem Klick öffnet sich dein E-Mail-Programm mit der fertigen Bestellung. Erst mit dem Absenden der E-Mail ist die Bestellung bei uns. Du bekommst eine Bestätigung mit Bankverbindung.</p>
   </div></div>`;
   el.querySelectorAll('[data-m]').forEach(b=>b.onclick=()=>{ S.cart.qty(+b.dataset.m,-1); render(); });
-  el.querySelectorAll('[data-p]').forEach(b=>b.onclick=()=>{ S.cart.qty(+b.dataset.p,1); render(); });
+  el.querySelectorAll('[data-p]').forEach(b=>b.onclick=()=>{ const x=S.cart.get()[+b.dataset.p], p=S.prod(x.id); const have=S.cart.get().filter(y=>y.id===x.id).reduce((n,y)=>n+y.qty,0);
+    if(p.bestand!=null&&have>=p.bestand){ alertBox('Mehr als '+p.bestand+' Stück sind gerade nicht verfügbar.'); return; } S.cart.qty(+b.dataset.p,1); render(); });
   el.querySelectorAll('[data-d]').forEach(b=>b.onclick=()=>{ S.cart.del(+b.dataset.d); render(); });
   document.getElementById('buy').onclick=buy;
 }
+function alertBox(t){ const m=document.getElementById('msg'); if(m) m.textContent=t; }
 function buy(){
   const msg=document.getElementById('msg'), v=id=>document.getElementById(id).value.trim();
   if(!C.shopOpen){ msg.textContent='Der Shop ist noch nicht geöffnet.'; return; }
