@@ -42,6 +42,7 @@ function missingList(){ const m=[];
   const Z=C.zahlung.methoden||{};
   if(!(Z.paypal&&Z.paypal.clientId)) m.push('Zahlung: PayPal nicht verbunden (Client ID fehlt)');
   if(!(Z.stripe&&Z.stripe.aktiv)) m.push('Zahlung: Stripe nicht verbunden (Karte, Apple Pay, Google Pay, Klarna)');
+  m.push('Lenkerendstopfen: vorläufige Bilder durch eigene Fotos ersetzen, Lizenz der Druckmodelle prüfen');
   m.push('AGB-Text und Datenschutzerklärung aus dem Rechtstexte-Dienst einsetzen');
   return m; }
 
