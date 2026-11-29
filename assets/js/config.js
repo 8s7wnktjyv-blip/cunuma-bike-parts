@@ -109,6 +109,14 @@ window.CUNUMA = {
       bilder: ['endstopfen-grip.jpg'], daten: [['Material', 'EINTRAGEN Material'], ['Gewicht', 'EINTRAGEN g je Paar'], ['Passend für', 'EINTRAGEN Lenker-Innendurchmesser']]
     },
     {
+      id: 'cunuma-decals-ral', name: 'Felgen-Decals in Wunschfarbe (RAL)', bereich: 'teile', preis: 34.99,
+      status: 'lieferbar', kurz: 'CUNUMA-Schriftzüge für einen Laufradsatz, in deiner RAL-Farbe.',
+      text: 'Decal-Satz für einen kompletten Laufradsatz: vier CUNUMA-Schriftzüge, zwei je Felge, passend für 50 mm Felgenhöhe. Du gibst die RAL-Farbe an, wir fertigen den Satz für dich an.',
+      eingabe: { titel: 'RAL-Farbe', platzhalter: 'z. B. RAL 3020 Verkehrsrot', muster: '^RAL\\s?\\d{4}', fehler: 'Bitte eine RAL-Nummer angeben, z. B. RAL 3020.' },
+      massanfertigung: true,           // nach Kundenwunsch → kein Widerrufsrecht (§ 312g Abs. 2 Nr. 1 BGB)
+      bilder: [], daten: [['Inhalt', '4 Schriftzüge (2 je Felge)'], ['Passend für', 'Felgen mit 50 mm Höhe, z. B. CUNUMA CG50'], ['Farbe', 'nach RAL-Wunsch'], ['Material', 'EINTRAGEN Material'], ['Anfertigung', 'EINTRAGEN Werktage']]
+    },
+    {
       id: 'cunuma-flaschenhalter', name: 'Flaschenhalter', bereich: 'teile', preis: 19.99,
       status: 'bald', kurz: 'Dezent, leicht, aus dem 3D-Drucker.',
       text: 'Flaschenhalter aus technischem Kunststoff, im eigenen 3D-Druck gefertigt. Vor dem Verkauf unter Vibration und Wärme geprüft.',

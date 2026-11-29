@@ -117,6 +117,8 @@ else{
     <div style="margin:18px 0">${S.priceLine(p)}</div>${S.statusTag(p)}
     <p>${S.esc(p.text)}</p>
     ${p.optionen?`<label>${S.esc(p.optionen.titel)}</label><div class="opt">${p.optionen.werte.map((w,i)=>`<label><input type="radio" name="opt" value="${S.esc(w)}" ${i?'':'checked'}><span>${S.esc(w)}</span></label>`).join('')}</div>`:''}
+    ${p.eingabe?`<label for="eg">${S.esc(p.eingabe.titel)} *</label><input id="eg" placeholder="${S.esc(p.eingabe.platzhalter||'')}" autocomplete="off" maxlength="40"><p class="note">Farbübersicht: <a href="https://www.ral-farben.de/alle-ral-farben" target="_blank" rel="noopener">RAL-Farben</a>. Bildschirmfarben weichen leicht vom Original ab.</p>`:''}
+    ${p.massanfertigung?`<p class="note"><b>Anfertigung nach deinem Wunsch:</b> Dieser Artikel ist vom Widerrufsrecht ausgeschlossen (§ 312g Abs. 2 Nr. 1 BGB). Die gesetzliche Gewährleistung gilt.</p>`:''}
     ${p.optionen&&p.bereich!=='teile'?`<details style="margin-top:10px"><summary>Welcher Freilaufkörper passt zu meiner Schaltung?</summary>
       <label for="fh">Deine Schaltung</label><select id="fh"><option value="">Bitte wählen</option>
       <option value="SRAM XDR">SRAM 12-fach / 13-fach (AXS, XPLR, Eagle) mit 10er-Ritzel</option>
@@ -127,7 +129,7 @@ else{
       <p class="note" id="fhr"></p><p class="note">Richtwert – im Zweifel schreib uns Modell und Kassette, wir prüfen es.</p></details>`:''}
     ${canBuy&&p.bestand!=null&&p.bestand<=3?`<p class="note" style="margin-top:12px"><b>Nur noch ${p.bestand} verfügbar.</b></p>`:''}
     ${canBuy?`<p class="note" style="margin-top:16px">Lieferzeit: ${S.val(S.C.versand.lieferzeit)}</p><div class="btns"><button class="btn" id="add">In den Warenkorb</button><a class="btn ghost" href="warenkorb.html">Zum Warenkorb</a></div><p class="note" id="added" hidden>Im Warenkorb.</p>${S.C.shopOpen?'':'<p class="note">Die Online-Bestellung startet in Kürze. Fragen oder Vormerkung gern per <a href="kontakt.html?betreff=CG50">Kontakt</a>.</p>'}`:`<div class="btns"><a class="btn ghost" href="kontakt.html?betreff=${encodeURIComponent(p.name)}">Bei Verfügbarkeit benachrichtigen</a></div>`}
-    <ul class="trust">${p.bereich==='teile'?'<li>Eigener 3D-Druck</li><li>Vor Verkauf geprüft</li>':'<li>Von Hand eingespeicht</li><li>Prüfprotokoll mit Seriennummer</li><li>Versandkostenfrei</li>'}<li>14 Tage Widerrufsrecht</li><li>Gesetzliche Gewährleistung</li></ul>
+    <ul class="trust">${p.massanfertigung?'<li>Nach deinem Wunsch gefertigt</li>':(p.bereich==='teile'?'<li>Eigener 3D-Druck</li><li>Vor Verkauf geprüft</li>':'<li>Von Hand eingespeicht</li><li>Prüfprotokoll mit Seriennummer</li><li>Versandkostenfrei</li>')}${p.massanfertigung?'':'<li>14 Tage Widerrufsrecht</li>'}<li>Gesetzliche Gewährleistung</li></ul>
    </div></div>
    ${p.daten&&p.daten.length?`<div class="grid2" style="margin-top:50px;align-items:start"><div><h2 style="font-size:26px">Technische Daten</h2><table class="spec">${p.daten.map(([k,v])=>`<tr><td>${S.esc(k)}</td><td>${S.val(v)}</td></tr>`).join('')}</table><p class="note">Alle Angaben nach Herstellerangabe.</p></div>
    <div>${p.lieferumfang?`<h2 style="font-size:26px">Lieferumfang</h2><ul>${p.lieferumfang.map(x=>`<li>${S.esc(x)}</li>`).join('')}</ul>`:''}
@@ -136,8 +138,11 @@ else{
      <tr><td>Max. Reifendruck</td><td>${S.val(sh.reifendruck)}</td></tr><tr><td>Empfohlene Reifenbreite</td><td>${S.val(sh.reifenbreite)}</td></tr>
      <tr><td>Tubeless-ready</td><td>${S.val(sh.tubeless)}</td></tr></table><p class="note">${S.esc(sh.hinweis)}</p>
      <p class="note"><b>Hersteller:</b> ${S.esc(S.F.marke)}, ${S.esc(S.F.inhaber)}, ${S.val(S.F.strasse)}, ${S.esc(S.F.plzOrt)}, ${S.val(S.F.email)}</p>`:''}</div></div>`:''}`;
-  const b=document.getElementById('add'); if(b) b.onclick=()=>{ const o=(document.querySelector('input[name=opt]:checked')||{}).value||'';
+  const b=document.getElementById('add'); if(b) b.onclick=()=>{ let o=(document.querySelector('input[name=opt]:checked')||{}).value||'';
     const have=S.cart.get().filter(x=>x.id===p.id).reduce((n,x)=>n+x.qty,0); const ad=document.getElementById('added');
+    if(p.eingabe){ const f=document.getElementById('eg'), v=f.value.trim().replace(/^ral/i,'RAL').replace(/\s+/g,' ');
+      if(!new RegExp(p.eingabe.muster||'.','i').test(v)){ ad.textContent=p.eingabe.fehler||'Bitte ausfüllen.'; ad.hidden=false; f.focus(); return; }
+      o=(o?o+', ':'')+v.replace(/^RAL(\d)/,'RAL $1'); }
     if(p.bestand!=null&&have>=p.bestand){ ad.textContent='Mehr als '+p.bestand+' Stück sind gerade nicht verfügbar.'; ad.hidden=false; return; }
     S.cart.add(p.id,o,1); ad.innerHTML='Im Warenkorb. <a href="warenkorb.html">Zur Kasse</a>'; ad.hidden=false; };
   const fh=document.getElementById('fh'); if(fh) fh.onchange=()=>{ const v=fh.value, r=document.getElementById('fhr');
@@ -179,6 +184,7 @@ function render(){
    <h3 style="font-size:17px;margin:22px 0 8px">Zahlungsart</h3>
    <div class="pay">${S.payMethods().map((m,i)=>`<label class="${m.ok?'':'off'}"><input type="radio" name="pay" value="${m.id}" ${m.ok?'':'disabled'} ${m.id===payPick()?'checked':''}><span><b>${S.esc(m.name)}</b><small>${m.ok?S.esc(m.info):'Noch nicht verbunden (nur im Prüfmodus sichtbar)'}</small></span></label>`).join('')}</div>
    <p class="note">Lieferzeit: ${S.val(C.versand.lieferzeit)}.</p>
+   ${T.items.some(x=>S.prod(x.id).massanfertigung)?'<p class="note"><b>Hinweis:</b> Artikel nach deinem Wunsch (z. B. Decals in RAL-Farbe) sind vom Widerrufsrecht ausgeschlossen (§ 312g Abs. 2 Nr. 1 BGB).</p>':''}
    <label class="check"><input type="checkbox" id="agb"> <span>Ich habe die <a href="agb.html" target="_blank">AGB</a> gelesen und akzeptiere sie. *</span></label>
    <p class="note">Informationen zum <a href="widerruf.html" target="_blank">Widerrufsrecht</a> und zum <a href="datenschutz.html" target="_blank">Datenschutz</a>.</p>
    <button class="btn" id="buy" style="width:100%;margin-top:8px" ${C.shopOpen?'':'disabled'}>Zahlungspflichtig bestellen</button>

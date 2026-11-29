@@ -36,6 +36,7 @@ function render(){
    <h3 style="font-size:17px;margin:22px 0 8px">Zahlungsart</h3>
    <div class="pay">${S.payMethods().map((m,i)=>`<label class="${m.ok?'':'off'}"><input type="radio" name="pay" value="${m.id}" ${m.ok?'':'disabled'} ${m.id===payPick()?'checked':''}><span><b>${S.esc(m.name)}</b><small>${m.ok?S.esc(m.info):'Noch nicht verbunden (nur im Prüfmodus sichtbar)'}</small></span></label>`).join('')}</div>
    <p class="note">Lieferzeit: ${S.val(C.versand.lieferzeit)}.</p>
+   ${T.items.some(x=>S.prod(x.id).massanfertigung)?'<p class="note"><b>Hinweis:</b> Artikel nach deinem Wunsch (z. B. Decals in RAL-Farbe) sind vom Widerrufsrecht ausgeschlossen (§ 312g Abs. 2 Nr. 1 BGB).</p>':''}
    <label class="check"><input type="checkbox" id="agb"> <span>Ich habe die <a href="agb.html" target="_blank">AGB</a> gelesen und akzeptiere sie. *</span></label>
    <p class="note">Informationen zum <a href="widerruf.html" target="_blank">Widerrufsrecht</a> und zum <a href="datenschutz.html" target="_blank">Datenschutz</a>.</p>
    <button class="btn" id="buy" style="width:100%;margin-top:8px" ${C.shopOpen?'':'disabled'}>Zahlungspflichtig bestellen</button>
