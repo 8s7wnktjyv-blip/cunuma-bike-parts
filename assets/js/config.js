@@ -86,7 +86,7 @@ window.CUNUMA = {
         systemgewicht: 'EINTRAGEN max. Systemgewicht in kg (Prüfbericht Felge)',
         reifendruck: 'EINTRAGEN max. Reifendruck in bar (Prüfbericht Felge)',
         reifenbreite: 'EINTRAGEN empfohlene Reifenbreite in mm',
-        tubeless: 'EINTRAGEN ja/nein',
+        tubeless: 'ja (Tubeless-ready, Ventile im Lieferumfang)',
         hinweis: 'Nur für Scheibenbremsen. Vor der ersten Fahrt die Anleitung lesen; Reifendruck und Systemgewicht nicht überschreiten.'
       }
     },
