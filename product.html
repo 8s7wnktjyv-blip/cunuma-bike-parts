@@ -7,48 +7,63 @@
 <script src="assets/js/config.js"></script><script src="assets/js/site.js"></script>
 </head><body><main id="main">
 
-<section class="sec"><div class="wrap" id="pd"><p class="note">Produkt wird geladen …</p></div></section>
+<section class="sec" style="padding-top:40px"><div class="wrap" id="pd"><p class="note">Produkt wird geladen …</p></div></section>
 </main><script>
 
 const S=SITE, id=new URLSearchParams(location.search).get('id')||'cunuma-g50', p=S.prod(id), el=document.getElementById('pd');
-if(!p){ el.innerHTML='<h1 style="font-size:40px">Produkt nicht gefunden</h1><a class="btn" href="shop.html">Zum Shop</a>'; }
+if(!p){ el.innerHTML='<h1 style="font-size:44px">Produkt nicht gefunden.</h1><div class="btns"><a class="btn" href="shop.html">Zum Shop</a></div>'; }
 else{
   document.title=p.name+' — CUNUMA';
   const pics=(p.bilder||[]).map((b,i)=>S.img(p,i)).filter(Boolean);
-  const sh=p.sicherheit;
-  const canBuy=p.preis!=null&&p.status==='lieferbar';
-  el.innerHTML=`<div class="grid2" style="align-items:start">
-   <div>${pics.length?pics.map((u,i)=>`<div class="hero-img" style="margin-bottom:12px"><img src="${S.esc(u)}" alt="${S.esc(p.name)} – Bild ${i+1}" ${i?'loading="lazy"':''} onerror="this.parentNode.remove()"></div>`).join(''):'<div class="hero-img" style="aspect-ratio:4/3;display:grid;place-items:center;color:#888">Foto folgt</div>'}</div>
-   <div><p class="eyebrow">${S.esc(p.bereich==='teile'?'Teile':p.bereich.toUpperCase())}</p><h1 style="font-size:clamp(32px,5vw,52px)">${S.esc(p.name)}</h1><p class="lead" style="font-size:18px">${S.esc(p.kurz)}</p>
-    <div style="margin:18px 0">${S.priceLine(p)}</div>${S.statusTag(p)}
-    <p>${S.esc(p.text)}</p>
-    ${p.optionen?`<label>${S.esc(p.optionen.titel)}</label><div class="opt">${p.optionen.werte.map((w,i)=>`<label><input type="radio" name="opt" value="${S.esc(w)}" ${i?'':'checked'}><span>${S.esc(w)}</span></label>`).join('')}</div>`:''}
-    ${p.optionen&&p.bereich!=='teile'?`<details style="margin-top:10px"><summary>Welcher Freilaufkörper passt zu meiner Schaltung?</summary>
+  const sh=p.sicherheit, canBuy=p.preis!=null&&p.status==='lieferbar';
+  const bereich={gravel:'Gravel',road:'Road',teile:'Teile'}[p.bereich]||'';
+  el.innerHTML=`<p class="note" style="margin-bottom:18px"><a href="shop.html">Shop</a> / <a href="${p.bereich}.html">${bereich}</a></p>
+  <div class="pd">
+   <div class="gal">${pics.length?`<div class="scroller" id="sc">${pics.map((u,i)=>`<img src="${S.esc(u)}" alt="${S.esc(p.name)}, Bild ${i+1} von ${pics.length}" ${i?'loading="lazy"':''} onerror="this.remove()">`).join('')}</div>
+     ${pics.length>1?`<div class="thumbs">${pics.map((u,i)=>`<button data-i="${i}" ${i?'':'aria-current="true"'} aria-label="Bild ${i+1} zeigen"><img src="${S.esc(u)}" alt="" loading="lazy" onerror="this.parentNode.remove()"></button>`).join('')}</div>`:''}`
+     :'<div class="empty">Foto folgt</div>'}</div>
+   <div class="buy">${S.statusTag(p)}<h1>${S.esc(p.name)}</h1><p class="lead" style="font-size:19px">${S.esc(p.kurz)}</p>
+    <div style="margin:22px 0 6px">${S.priceLine(p)}</div>
+    <p style="margin-top:18px">${S.esc(p.text)}</p>
+    ${p.optionen?`<label id="optl">${S.esc(p.optionen.titel)}</label><div class="opt" role="radiogroup" aria-labelledby="optl">${p.optionen.werte.map((w,i)=>`<label><input type="radio" name="opt" value="${S.esc(w)}" ${i?'':'checked'}>${S.esc(w)}</label>`).join('')}</div>
+    <details style="margin-top:12px;border-top:1px solid var(--nabe)"><summary style="font-size:16px">Welcher Freilaufkörper passt zu meiner Schaltung?</summary><div>
       <label for="fh">Deine Schaltung</label><select id="fh"><option value="">Bitte wählen</option>
-      <option value="SRAM XDR">SRAM 12-fach / 13-fach (AXS, XPLR, Eagle) mit 10er-Ritzel</option>
-      <option value="Shimano HG">Shimano Rennrad 11- und 12-fach (105, Ultegra, Dura-Ace, GRX 2-fach)</option>
-      <option value="Shimano Micro Spline">Shimano MTB 12-fach (Deore, SLX, XT, XTR) und GRX 1×12</option>
-      <option value="Shimano HG">Shimano oder SRAM 8- bis 11-fach mit 11er-Ritzel</option>
+      <option value="SRAM XDR">SRAM 12- oder 13-fach mit 10er-Ritzel (AXS, XPLR, Eagle)</option>
+      <option value="Shimano HG">Shimano Rennrad 11- und 12-fach, GRX 2-fach</option>
+      <option value="Shimano Micro Spline">Shimano MTB 12-fach (Deore bis XTR), GRX 1×12</option>
+      <option value="Shimano HG">8- bis 11-fach mit 11er-Ritzel (Shimano oder SRAM)</option>
       <option value="-">Campagnolo</option></select>
-      <p class="note" id="fhr"></p><p class="note">Richtwert – im Zweifel schreib uns Modell und Kassette, wir prüfen es.</p></details>`:''}
-    ${canBuy&&p.bestand!=null&&p.bestand<=3?`<p class="note" style="margin-top:12px"><b>Nur noch ${p.bestand} verfügbar.</b></p>`:''}
-    ${canBuy?`<p class="note" style="margin-top:16px">Lieferzeit: ${S.val(S.C.versand.lieferzeit)}</p><div class="btns"><button class="btn" id="add">In den Warenkorb</button><a class="btn ghost" href="warenkorb.html">Zum Warenkorb</a></div><p class="note" id="added" hidden>Im Warenkorb.</p>`:`<div class="btns"><a class="btn ghost" href="kontakt.html?betreff=${encodeURIComponent(p.name)}">Bei Verfügbarkeit benachrichtigen</a></div>`}
-    <ul class="trust">${p.bereich==='teile'?'<li>Eigener 3D-Druck</li><li>Vor Verkauf geprüft</li>':'<li>Von Hand eingespeicht</li><li>Prüfprotokoll mit Seriennummer</li><li>Versandkostenfrei</li>'}<li>14 Tage Widerrufsrecht</li><li>Gesetzliche Gewährleistung</li></ul>
+      <p id="fhr" style="margin-top:8px"></p><p class="note">Richtwert. Im Zweifel schick uns Modell und Kassette – wir prüfen es.</p></div></details>`:''}
+    ${canBuy&&p.bestand!=null&&p.bestand<=3?`<p style="margin-top:18px"><b>Nur noch ${p.bestand} verfügbar.</b></p>`:''}
+    ${canBuy?`<p class="note" style="margin-top:8px">Lieferzeit: ${S.val(S.C.versand.lieferzeit)}</p><div class="btns" style="margin-top:16px"><button class="btn full" id="add">In den Warenkorb</button></div>`
+      :`<div class="btns"><a class="btn ghost" href="kontakt.html?betreff=${encodeURIComponent(p.name+' vormerken')}">Vormerken lassen</a></div>`}
+    <ul class="trust">${p.bereich==='teile'?'<li>Eigener 3D-Druck</li><li>Vor dem Verkauf geprüft</li>':'<li>Von Hand eingespeicht</li><li>Prüfprotokoll mit Seriennummer</li><li>Versandkostenfrei</li>'}<li>14 Tage Widerrufsrecht</li><li>2 Jahre Gewährleistung</li></ul>
    </div></div>
-   ${p.daten&&p.daten.length?`<div class="grid2" style="margin-top:50px;align-items:start"><div><h2 style="font-size:26px">Technische Daten</h2><table class="spec">${p.daten.map(([k,v])=>`<tr><td>${S.esc(k)}</td><td>${S.val(v)}</td></tr>`).join('')}</table><p class="note">Alle Angaben nach Herstellerangabe.</p></div>
-   <div>${p.lieferumfang?`<h2 style="font-size:26px">Lieferumfang</h2><ul>${p.lieferumfang.map(x=>`<li>${S.esc(x)}</li>`).join('')}</ul>`:''}
-   ${sh?`<h2 style="font-size:26px;margin-top:26px">Sicherheit &amp; Grenzwerte</h2><table class="spec">
+   ${p.daten&&p.daten.length?`<div class="split" style="margin-top:70px;align-items:start"><div><h2 style="font-size:34px">Technische Daten</h2><table class="spec">${p.daten.map(([k,v])=>`<tr><td>${S.esc(k)}</td><td>${S.val(v)}</td></tr>`).join('')}</table><p class="note" style="margin-top:10px">Angaben nach Herstellerangabe der Teile.</p>
+    ${p.lieferumfang?`<h2 style="font-size:34px;margin-top:40px">Lieferumfang</h2><table class="spec">${p.lieferumfang.map(x=>`<tr><td colspan="2" style="color:inherit;width:auto">${S.esc(x)}</td></tr>`).join('')}</table>`:''}</div>
+   <div>${sh?`<h2 style="font-size:34px">Sicherheit und Grenzwerte</h2><table class="spec">
      <tr><td>Max. Systemgewicht (Fahrer, Rad, Gepäck)</td><td>${S.val(sh.systemgewicht)}</td></tr>
      <tr><td>Max. Reifendruck</td><td>${S.val(sh.reifendruck)}</td></tr><tr><td>Empfohlene Reifenbreite</td><td>${S.val(sh.reifenbreite)}</td></tr>
-     <tr><td>Tubeless-ready</td><td>${S.val(sh.tubeless)}</td></tr></table><p class="note">${S.esc(sh.hinweis)}</p>
-     <p class="note"><b>Hersteller:</b> ${S.esc(S.F.marke)}, ${S.esc(S.F.inhaber)}, ${S.val(S.F.strasse)}, ${S.esc(S.F.plzOrt)}, ${S.val(S.F.email)}</p>`:''}</div></div>`:''}`;
-  const b=document.getElementById('add'); if(b) b.onclick=()=>{ const o=(document.querySelector('input[name=opt]:checked')||{}).value||'';
-    const have=S.cart.get().filter(x=>x.id===p.id).reduce((n,x)=>n+x.qty,0); const ad=document.getElementById('added');
-    if(p.bestand!=null&&have>=p.bestand){ ad.textContent='Mehr als '+p.bestand+' Stück sind gerade nicht verfügbar.'; ad.hidden=false; return; }
-    S.cart.add(p.id,o,1); ad.innerHTML='Im Warenkorb. <a href="warenkorb.html">Zur Kasse</a>'; ad.hidden=false; };
+     <tr><td>Tubeless-ready</td><td>${S.val(sh.tubeless)}</td></tr></table><p class="note" style="margin-top:10px">${S.esc(sh.hinweis)}</p>
+     <h3 style="margin-top:30px">Hersteller</h3><p class="muted">${S.esc(S.F.marke)}, ${S.esc(S.F.inhaber)}<br>${S.val(S.F.strasse)}, ${S.esc(S.F.plzOrt)}<br>${S.val(S.F.email)}</p>`:''}</div></div>`:''}
+  ${canBuy?`<div class="stickybuy" id="sb"><div><b>${S.eur(p.preis)}</b><div class="note" style="font-size:12px">${S.mwstHinweis()}</div></div><button class="btn" id="add2">In den Warenkorb</button></div>`:''}`;
+  /* Galerie: Wischen und Vorschaubilder */
+  const sc=document.getElementById('sc'), th=[...document.querySelectorAll('.thumbs button')];
+  th.forEach(b=>b.onclick=()=>{ sc.scrollTo({left:sc.clientWidth*(+b.dataset.i),behavior:'smooth'}); });
+  if(sc) sc.addEventListener('scroll',()=>{ const i=Math.round(sc.scrollLeft/Math.max(1,sc.clientWidth)); th.forEach((b,k)=>b.toggleAttribute('aria-current',k===i)); },{passive:true});
+  /* In den Warenkorb */
+  const add=()=>{ const o=(document.querySelector('input[name=opt]:checked')||{}).value||'';
+    const have=S.cart.get().filter(x=>x.id===p.id).reduce((n,x)=>n+x.qty,0);
+    if(p.bestand!=null&&have>=p.bestand){ S.toast('Mehr als '+p.bestand+' Stück sind gerade nicht verfügbar.'); return; }
+    S.cart.add(p.id,o,1); S.toast(`${S.esc(p.name)}${o?' ('+S.esc(o)+')':''} liegt im Warenkorb. <a href="warenkorb.html">Zur Kasse</a>`); };
+  ['add','add2'].forEach(i=>{ const b=document.getElementById(i); if(b) b.onclick=add; });
+  /* Kaufleiste am Handy, sobald der Hauptknopf aus dem Bild ist */
+  const sb=document.getElementById('sb'), mainBtn=document.getElementById('add');
+  if(sb&&mainBtn&&'IntersectionObserver' in window){ document.body.classList.add('has-sticky'); new IntersectionObserver(e=>sb.classList.toggle('show',!e[0].isIntersecting&&e[0].boundingClientRect.top<0)).observe(mainBtn); }
+  /* Freilauf-Helfer */
   const fh=document.getElementById('fh'); if(fh) fh.onchange=()=>{ const v=fh.value, r=document.getElementById('fhr');
     if(!v){ r.textContent=''; return; } if(v==='-'){ r.textContent='Für Campagnolo bieten wir derzeit keinen Freilaufkörper an.'; return; }
-    r.innerHTML='Passend: <b>'+S.esc(v)+'</b>'; const i=[...document.querySelectorAll('input[name=opt]')].find(x=>x.value===v); if(i) i.checked=true; };
+    r.innerHTML='Passend: <b>'+S.esc(v)+'</b> – ist oben ausgewählt.'; const i=[...document.querySelectorAll('input[name=opt]')].find(x=>x.value===v); if(i) i.checked=true; };
   /* Suchmaschinen: Produktdaten */
   if(p.preis!=null){ const ld=document.createElement('script'); ld.type='application/ld+json';
     ld.textContent=JSON.stringify({'@context':'https://schema.org','@type':'Product',name:p.name,description:p.text,brand:{'@type':'Brand',name:'CUNUMA'},image:pics,sku:p.id,
