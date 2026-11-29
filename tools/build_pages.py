@@ -2,7 +2,7 @@
 """Erzeugt die HTML-Seiten der CUNUMA-Website (einmalig bzw. nach Textänderungen hier).
 Daten wie Firma, Preise, Versand stehen NICHT hier, sondern in assets/js/config.js.
 Aufruf: python3 tools/build_pages.py"""
-import os
+import os, hashlib
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 
 HEAD = """<!DOCTYPE html>
@@ -10,14 +10,17 @@ HEAD = """<!DOCTYPE html>
 <title>{title}</title><meta name="description" content="{desc}">
 <meta name="theme-color" content="#ffffff"><link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
 <meta property="og:title" content="{title}"><meta property="og:description" content="{desc}"><meta property="og:type" content="website">
-<link rel="stylesheet" href="assets/css/site.css">
-<script src="assets/js/config.js"></script><script src="assets/js/site.js"></script>
+<link rel="stylesheet" href="assets/css/site.css?v={VER}">
+<script src="assets/js/config.js?v={VER}"></script><script src="assets/js/site.js?v={VER}"></script>
 </head><body><main id="main">
 """
 FOOT = "\n</main>{script}</body></html>\n"
 
+_R = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+VER = hashlib.sha1(b"".join(open(os.path.join(_R, f), "rb").read() for f in ["assets/js/config.js", "assets/js/site.js", "assets/css/site.css"])).hexdigest()[:8]
+
 def page(name, title, desc, body, script=""):
-    s = HEAD.format(title=title, desc=desc) + body + FOOT.format(script=("<script>\n" + script + "\n</script>\n") if script else "")
+    s = HEAD.format(title=title, desc=desc, VER=VER) + body + FOOT.format(script=("<script>\n" + script + "\n</script>\n") if script else "")
     open(os.path.join(ROOT, name), "w", encoding="utf-8").write(s)
 
 # ---------------- Startseite (Aufbau wie die FreeMilk-Seite) ----------------

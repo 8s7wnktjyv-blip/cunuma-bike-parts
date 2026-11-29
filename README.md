@@ -47,3 +47,6 @@ Stripe geht pro Bestellung für genau einen Artikel; mehrere Artikel laufen übe
 
 Wichtig vor dem Versand: Den Betrag immer im PayPal- bzw. Stripe-Konto prüfen. Die Seite hat keinen eigenen Server,
 deshalb ist der Zahlungseingang beim Anbieter maßgeblich.
+
+Hinweis Zwischenspeicher: Nach `python3 tools/build_pages.py` bekommen CSS/JS eine neue Versionsnummer, damit Browser sofort die neue Fassung laden.
+Änderst du nur `config.js` direkt auf GitHub, kann es bis zu 10 Minuten dauern, bis Besucher die Änderung sehen.
