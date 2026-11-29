@@ -96,9 +96,15 @@ window.CUNUMA = {
       bilder: [], daten: []
     },
     {
-      id: 'cunuma-endstopfen', name: 'Lenkerendstopfen (Paar)', bereich: 'teile', preis: 8.00,
-      status: 'bald', kurz: 'Leicht, mattschwarz, aus dem 3D-Drucker.',
-      text: 'Lenkerendstopfen für Rennrad- und Gravellenker, gefertigt im eigenen 3D-Druck aus technischem Kunststoff. Jedes Modell vor dem Verkauf auf festen Sitz geprüft.',
+      id: 'cunuma-endstopfen-light', name: 'Lenkerendstopfen Light (Paar)', bereich: 'teile', preis: 8.99,
+      status: 'bald', kurz: 'Geschlitzt und besonders leicht, aus dem 3D-Drucker.',
+      text: 'Leichte Lenkerendstopfen mit geschlitztem Klemmkörper für Rennrad- und Gravellenker, gefertigt im eigenen 3D-Druck. Jedes Modell vor dem Verkauf auf festen Sitz geprüft.',
+      bilder: [], daten: [['Material', 'EINTRAGEN Material'], ['Gewicht', 'EINTRAGEN g je Paar'], ['Passend für', 'EINTRAGEN Lenker-Innendurchmesser']]
+    },
+    {
+      id: 'cunuma-endstopfen-grip', name: 'Lenkerendstopfen Grip (Paar)', bereich: 'teile', preis: 8.99,
+      status: 'bald', kurz: 'Gerippt für festen Halt, aus dem 3D-Drucker.',
+      text: 'Lenkerendstopfen mit gerippter Steckhülse für festen Halt in Rennrad- und Gravellenkern, gefertigt im eigenen 3D-Druck. Jedes Modell vor dem Verkauf auf festen Sitz geprüft.',
       bilder: [], daten: [['Material', 'EINTRAGEN Material'], ['Gewicht', 'EINTRAGEN g je Paar'], ['Passend für', 'EINTRAGEN Lenker-Innendurchmesser']]
     },
     {
