@@ -42,17 +42,15 @@ function missingList(){ const m=[];
 /* ---------- Kopf und Fuß ---------- */
 function chrome(){
   const here=(location.pathname.split('/').pop()||'index.html');
-  const nav=[['shop.html','Shop'],['gravel.html','Gravel'],['road.html','Road'],['teile.html','Teile'],['technik.html','So bauen wir'],['about.html','Über uns'],['faq.html','Fragen'],['kontakt.html','Kontakt']];
-  const ICART='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M3 4h2l2.4 11.2a1.5 1.5 0 0 0 1.5 1.2h8.6a1.5 1.5 0 0 0 1.5-1.1L21 8H6.2"/><circle cx="9.5" cy="20" r="1.2"/><circle cx="17.5" cy="20" r="1.2"/></svg>';
-  const IMENU='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M3 7h18M3 12h18M3 17h18"/></svg>';
+  const nav=[['gravel.html','Gravel'],['road.html','Road'],['teile.html','Teile'],['shop.html','Shop'],['technik.html','Technik'],['about.html','Über uns'],['faq.html','FAQ'],['kontakt.html','Kontakt']];
   const hd=document.createElement('div');
   hd.innerHTML=`<a class="skip" href="#main">Zum Inhalt springen</a>
-  ${C.shopOpen?'':`<div class="demo"><div class="wrap">Der Shop öffnet in Kürze. Bestellen ist noch nicht möglich – <a href="kontakt.html">schreib uns</a>, wenn du vormerken möchtest.</div></div>`}
+  ${C.shopOpen?'':`<div class="demo"><div class="wrap">Der Shop öffnet in Kürze. Bestellungen sind noch nicht möglich – Fragen gern über <a href="kontakt.html">Kontakt</a>.</div></div>`}
   <header class="hd"><div class="wrap">
     <a class="logo" href="index.html" aria-label="CUNUMA Startseite">${LOGO}</a>
     <nav class="nav" id="nav">${nav.map(([h,t])=>`<a href="${h}"${h===here?' aria-current="page"':''}>${t}</a>`).join('')}</nav>
-    <a class="cartlink" href="warenkorb.html" aria-label="Warenkorb">${ICART}<span class="cl-t">Warenkorb</span><b data-cartn hidden>0</b></a>
-    <button class="burger" aria-label="Menü öffnen" aria-controls="nav" aria-expanded="false">${IMENU}</button>
+    <a class="cartlink" href="warenkorb.html">Warenkorb<b data-cartn hidden>0</b></a>
+    <button class="burger" aria-label="Menü" aria-controls="nav" aria-expanded="false">☰</button>
   </div></header>`;
   document.body.prepend(hd);
   const bg=hd.querySelector('.burger'), nv=hd.querySelector('#nav');
@@ -60,10 +58,10 @@ function chrome(){
   const m=missingList();
   const ft=document.createElement('footer'); ft.className='ft';
   ft.innerHTML=`<div class="wrap"><div class="cols">
-    <div><a class="logo" href="index.html">${LOGO}</a><p style="margin-top:16px">Carbon-Laufräder, von Hand eingespeicht in ${esc(F.plzOrt.replace(/^\d+\s*/,''))}.</p>
+    <div><a class="logo" href="index.html" style="color:var(--ink)">${LOGO}</a><p style="margin-top:12px">Carbon-Laufräder, von Hand eingespeicht in ${esc(F.plzOrt.replace(/^\d+\s*/,''))}.</p>
       <p>${esc(F.inhaber)}<br>${val(F.strasse)}<br>${esc(F.plzOrt)}<br>${open(F.email)?val(F.email):`<a href="mailto:${esc(F.email)}" style="display:inline">${esc(F.email)}</a>`}${F.telefon?`<br>${esc(F.telefon)}`:''}</p></div>
     <div><h4>Produkte</h4><a href="gravel.html">Gravel</a><a href="road.html">Road</a><a href="teile.html">Teile</a><a href="shop.html">Alle Produkte</a></div>
-    <div><h4>Marke</h4><a href="technik.html">So bauen wir</a><a href="about.html">Über CUNUMA</a><a href="faq.html">Fragen &amp; Antworten</a><a href="kontakt.html">Kontakt</a></div>
+    <div><h4>Marke</h4><a href="technik.html">Technik &amp; Qualität</a><a href="about.html">Über CUNUMA</a><a href="faq.html">FAQ</a><a href="kontakt.html">Kontakt</a></div>
     <div><h4>Service</h4><a href="versand.html">Versand &amp; Zahlung</a><a href="agb.html">AGB</a><a href="widerruf.html">Widerrufsbelehrung</a><a href="datenschutz.html">Datenschutz</a><a href="impressum.html">Impressum</a></div>
   </div>
   ${!C.shopOpen&&m.length?`<div class="check-list"><b>Startklar-Check</b> (verschwindet, wenn der Shop geöffnet ist) – vor dem Verkauf noch offen:<ul>${m.map(x=>`<li>${esc(x)}</li>`).join('')}</ul></div>`:''}
@@ -72,16 +70,14 @@ function chrome(){
 }
 
 /* ---------- Bausteine für Seiten ---------- */
-function priceLine(p){ if(p.preis==null) return '<span class="status">In Entwicklung</span>';
+function priceLine(p){ if(p.preis==null) return '<span class="tag">in Entwicklung</span>';
   const ship=(p.bereich==='gravel'||p.bereich==='road')&&C.versand.laufradFrei?'versandkostenfrei in Deutschland':`zzgl. ${eur(C.versand.kleinteilePreis)} Versand (frei ab ${eur(C.versand.frei_ab)})`;
-  return `<span class="price" style="font-size:28px">${eur(p.preis)}</span><div class="note">${mwstHinweis()}, ${ship}. <a href="versand.html">Versand und Zahlung</a></div>`; }
-function statusTag(p){ return p.status==='lieferbar'?'<span class="status ok">Sofort lieferbar</span>':p.status==='ausverkauft'?'<span class="status">Ausverkauft</span>':'<span class="status">Bald verfügbar</span>'; }
+  return `<span class="price">${eur(p.preis)}</span><div class="note">${mwstHinweis()}, ${ship}. <a href="versand.html">Versand &amp; Zahlung</a></div>`; }
+function statusTag(p){ return p.status==='lieferbar'?'<span class="tag ok">lieferbar</span>':p.status==='ausverkauft'?'<span class="tag">ausverkauft</span>':'<span class="tag">bald verfügbar</span>'; }
 function cardHtml(p){ const im=img(p,0);
   return `<a class="card" href="product.html?id=${encodeURIComponent(p.id)}"><div class="ph">${im?`<img src="${esc(im)}" alt="${esc(p.name)}" loading="lazy" onerror="this.remove()">`:'Foto folgt'}</div>
-  <div class="bd"><h3>${esc(p.name)}</h3><p class="note" style="margin:0">${esc(p.kurz)}</p><div class="row">${p.preis!=null?`<span class="price">${eur(p.preis)}</span>`:'<span></span>'}${statusTag(p)}</div></div></a>`; }
-function toast(html){ let t=document.querySelector('.toast'); if(!t){ t=document.createElement('div'); t.className='toast'; t.setAttribute('role','status'); document.body.append(t); }
-  t.innerHTML=html; requestAnimationFrame(()=>t.classList.add('show')); clearTimeout(t._h); t._h=setTimeout(()=>t.classList.remove('show'),4500); }
+  <div class="bd">${statusTag(p)}<h3 style="margin-top:10px">${esc(p.name)}</h3><p class="note" style="margin:0 0 10px">${esc(p.kurz)}</p>${p.preis!=null?`<span class="price">${eur(p.preis)}</span>`:''}</div></a>`; }
 
-window.SITE={C,F,esc,open,val,eur,prod,img,cart,priceLine,statusTag,cardHtml,mwstHinweis,missingList,toast};
+window.SITE={C,F,esc,open,val,eur,prod,img,cart,priceLine,statusTag,cardHtml,mwstHinweis,missingList};
 document.addEventListener('DOMContentLoaded',chrome);
 })();

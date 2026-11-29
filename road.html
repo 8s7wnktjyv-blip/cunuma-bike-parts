@@ -7,7 +7,7 @@
 <script src="assets/js/config.js"></script><script src="assets/js/site.js"></script>
 </head><body><main id="main">
 
-<section class="sec"><div class="wrap"><p class="kicker">Road</p><h1>In Entwicklung.</h1><p class="lead">Das erste Rennrad-Laufrad folgt nach dem G50 – gleicher Aufbau, gleiche Prüfung. Daten und Preis veröffentlichen wir, sobald sie feststehen.</p>
+<section class="sec"><div class="wrap"><p class="eyebrow">Road</p><h1 style="font-size:clamp(36px,6vw,72px)">In Entwicklung.</h1><p class="lead">Das erste Rennrad-Laufrad folgt nach dem G50 – gleicher Aufbau, gleiche Prüfung. Daten und Preis veröffentlichen wir, sobald sie feststehen.</p>
 <div class="grid3" id="list" style="margin-top:34px"></div><div class="box" style="margin-top:30px;max-width:560px"><h3>Benachrichtigen lassen</h3><p class="note">Schreib uns eine kurze E-Mail – wir melden uns, sobald der Rennrad-Laufradsatz verfügbar ist. Wir speichern deine Adresse nur dafür.</p><a class="btn ghost" href="kontakt.html?betreff=Rennrad-Laufradsatz">Per E-Mail vormerken</a></div></div></section>
 </main><script>
 const S=SITE; const L=S.C.produkte.filter(p=>p.bereich==='road'); document.getElementById('list').innerHTML=L.length?L.map(S.cardHtml).join(''):'<p class="note">Noch keine Produkte.</p>';
