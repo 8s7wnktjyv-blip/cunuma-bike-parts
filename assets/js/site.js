@@ -38,7 +38,7 @@ function missingList(){ const m=[];
   if(open(C.versand.lieferzeit)) m.push('Versand: Lieferzeit');
   C.produkte.filter(p=>p.status==='lieferbar').forEach(p=>{ const LB={systemgewicht:'max. Systemgewicht',reifendruck:'max. Reifendruck',reifenbreite:'Reifenbreite',tubeless:'Tubeless ja/nein'}; Object.entries(p.sicherheit||{}).forEach(([k,v])=>{ if(open(v)) m.push(p.name+': '+(LB[k]||k)); }); });
   if(C.produktBildQuelle) m.push('Produktbilder liegen noch bei FreeMilk – in assets/img hochladen');
-  m.push('Startseite: 3 Bilder (road-rider, gravel-rider, carbon-weave) kommen noch von FreeMilk');
+  m.push('Startseite: 2 Bilder (road-rider, gravel-rider) kommen noch von FreeMilk');
   const Z=C.zahlung.methoden||{};
   if(!(Z.paypal&&Z.paypal.clientId)) m.push('Zahlung: PayPal nicht verbunden (Client ID fehlt)');
   if(!(Z.stripe&&Z.stripe.aktiv)) m.push('Zahlung: Stripe nicht verbunden (Karte, Apple Pay, Google Pay, Klarna)');

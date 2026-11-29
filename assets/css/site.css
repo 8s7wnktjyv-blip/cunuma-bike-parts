@@ -135,8 +135,8 @@ details{border-bottom:1px solid var(--line);padding:14px 0}summary{cursor:pointe
 .worlds span{font-size:13px;font-weight:600;letter-spacing:.16em;text-transform:uppercase}
 .more{display:inline-block;margin-top:8px;font-size:13px;font-weight:600;letter-spacing:.16em;text-transform:uppercase;text-decoration:none;border-bottom:1px solid #bbb;padding-bottom:6px}
 @media(max-width:820px){.worlds a{aspect-ratio:4/3.2}}
-.studio{display:grid;grid-template-columns:1fr 1fr;grid-template-rows:1fr 1fr;gap:16px;margin-top:30px}
-.studio figure{margin:0;position:relative;border-radius:4px;overflow:hidden;aspect-ratio:4/3}
+.studio{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:30px}
+.studio figure{margin:0;position:relative;border-radius:4px;overflow:hidden;aspect-ratio:1/1}
 .studio figure.tall{grid-row:span 2;aspect-ratio:auto}
 .studio img{width:100%;height:100%;object-fit:cover}
 .studio figcaption{position:absolute;left:14px;bottom:12px;font-size:13px;color:#e6e6e6;background:rgba(0,0,0,.45);padding:4px 10px;border-radius:99px}
@@ -151,3 +151,4 @@ details{border-bottom:1px solid var(--line);padding:14px 0}summary{cursor:pointe
 .pay input{margin-top:4px;width:auto}
 .pay b{display:block;font-size:14px}.pay small{display:block;color:var(--muted);font-size:12.5px;margin-top:2px}
 #pp{margin-top:10px;min-height:10px}
+.studio figure:first-child{background:#141414}.studio figure:first-child img{object-fit:contain}
