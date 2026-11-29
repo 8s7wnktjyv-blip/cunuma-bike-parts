@@ -20,62 +20,71 @@ def page(name, title, desc, body, script=""):
     s = HEAD.format(title=title, desc=desc) + body + FOOT.format(script=("<script>\n" + script + "\n</script>\n") if script else "")
     open(os.path.join(ROOT, name), "w", encoding="utf-8").write(s)
 
-# ---------------- Startseite ----------------
-page("index.html", "CUNUMA G50 — Carbon-Gravel-Laufradsatz, von Hand eingespeicht", "CUNUMA G50: Carbon-Laufradsatz für Gravel, 28 Zoll, 50 mm Felgenhöhe, 30 mm Maulweite, von Hand in Uttenreuth eingespeicht und mit Prüfprotokoll.", """
-<section class="hero"><div class="media"><img src="assets/img/g50-felge.jpg" alt="CUNUMA Carbonfelge"></div>
-<div class="wrap"><div class="txt">
-  <p class="eyebrow">Carbon-Laufradsatz · Gravel</p><h1>CUNUMA G50</h1>
-  <p class="lead">50 mm Felgenhöhe, 30 mm Maulweite, 36T-Freilauf. Von Hand eingespeicht und vermessen in Uttenreuth.</p>
-  <div id="heroprice"></div>
-  <div class="btns"><a class="btn" href="product.html?id=cunuma-g50">Jetzt ansehen</a><a class="btn ghost" href="technik.html">So bauen wir</a></div>
-</div></div></section>
-
-<section class="sec"><div class="wrap"><div class="figs">
-  <div><b>50 mm</b><span>Felgenhöhe</span></div><div><b>30 mm</b><span>Maulweite innen</span></div>
-  <div><b>1.410 g</b><span>Gewicht Satz</span></div><div><b>36T</b><span>Ratchet-Freilauf</span></div>
-</div><p class="note" style="margin-top:18px">Herstellerangaben der verbauten Teile.</p></div></section>
-
-<section class="sec soft"><div class="wrap grid2">
-  <div class="photo"><img src="assets/img/g50.jpg" alt="CUNUMA G50 Laufradsatz, Vorder- und Hinterrad" loading="lazy"></div>
-  <div><p class="eyebrow">Der Laufradsatz</p><h2>Für lange Tage und Wege, die sich ändern.</h2>
-  <p class="lead" style="font-size:17px">Carbonfelge mit 36 mm Außenbreite für moderne Gravelreifen, 24 Speichen pro Laufrad, Tubeless-Ventile im Lieferumfang. Nur für Scheibenbremse.</p>
-  <div class="chips"><span>SRAM XDR</span><span>Shimano Micro Spline</span><span>Shimano HG</span></div>
-  <div id="g50price" style="margin:22px 0 0"></div>
-  <div class="btns"><a class="btn" href="product.html?id=cunuma-g50">Details &amp; Bestellen</a></div></div>
+# ---------------- Startseite (Aufbau wie die FreeMilk-Seite) ----------------
+page("index.html", "CUNUMA — Carbon-Laufräder für Road & Gravel | Engineered for the Ride", "Der CUNUMA G50: Carbon-Laufradsatz für Gravel, 28 Zoll, 50 mm Felgenhöhe, 30 mm Maulweite innen, 24 Loch, 36T-Ratchet-Freilauf, 1.410 g.", """
+<section class="sec"><div class="wrap grid2">
+  <div><h1>ENGINEERED<br>FOR THE RIDE.</h1>
+  <p class="lead">Performance beginnt bei jedem Detail.</p>
+  <p class="note" style="font-size:15px">CUNUMA G50 · 28 Zoll · 50 mm Felgenhöhe<br>30 mm Maulweite · 24 Loch · <span id="heroprice"></span></p>
+  <div class="btns"><a class="btn" href="shop.html">Laufräder entdecken</a><a class="btn ghost" href="technik.html">So bauen wir</a></div></div>
+  <div class="photo"><img src="assets/img/g50.jpg" alt="CUNUMA G50 Laufradsatz, Vorder- und Hinterrad auf weißem Grund"></div>
 </div></section>
 
-<section class="sec dark"><div class="wrap grid2">
-  <div><p class="eyebrow">Naben</p><h2>36 Zähne. Schnell im Eingriff.</h2>
-  <p class="lead" style="font-size:17px">Der 36T-Ratchet-Freilauf greift alle 10 Grad. Den Freilaufkörper wählst du passend zu deiner Schaltung – wir helfen, wenn du unsicher bist.</p>
-  <div class="btns"><a class="btn ghost" href="product.html?id=cunuma-g50">Freilauf wählen</a></div></div>
-  <div class="photo"><img src="assets/img/g50-naben.jpg" alt="CUNUMA Naben vorne und hinten" loading="lazy"></div>
-</div></section>
-
-<section class="sec"><div class="wrap">
-  <p class="eyebrow">Was CUNUMA anders macht</p><h2>Gekauft wird kein Versprechen. Sondern ein Protokoll.</h2>
-  <div class="grid3" style="margin-top:26px">
-    <div><h3>Geprüfte Teile</h3><p class="note">Felgen und Naben kommen mit Prüfbericht des Herstellers. Jede Felge und jede Nabe wird vor dem Einspeichen sichtgeprüft.</p></div>
-    <div><h3>Von Hand eingespeicht</h3><p class="note">Aufgebaut von einem gelernten Fahrradmonteur: Speichenspannung mit dem Tensiometer, Rund- und Seitenschlag auf den Zehntelmillimeter.</p></div>
-    <div><h3>Protokoll &amp; Seriennummer</h3><p class="note">Jeder Satz bekommt ein Prüfprotokoll mit Seriennummer und eine deutsche Anleitung mit den Grenzwerten des Felgenherstellers.</p></div>
+<section class="sec soft"><div class="wrap">
+  <div style="display:flex;justify-content:space-between;align-items:end;gap:20px;flex-wrap:wrap"><h2>Zwei Disziplinen.<br>Eine Konstruktionssprache.</h2><a class="btn ghost" href="shop.html">Alle Laufräder</a></div>
+  <div class="worlds">
+    <a href="road.html"><img src="assets/img/rider.jpg" alt="Rennradfahrer auf einer Küstenstraße" loading="lazy"><div><b>ROAD</b><p>In Entwicklung: Das erste Road-Laufrad folgt. Der Aufbau des G50 ist die Grundlage.</p><span>Mehr zu Road</span></div></a>
+    <a href="gravel.html"><img src="assets/img/gravel.jpg" alt="Gravel-Laufrad" loading="lazy"><div><b>GRAVEL</b><p>Der G50: 28 Zoll, 50 mm Felgenhöhe, 30 mm Maulweite, 24 Loch. Das erste Laufrad von CUNUMA.</p><span>Laufräder ansehen</span></div></a>
   </div>
 </div></section>
 
-<section class="band"><img src="assets/img/rider.jpg" alt="" loading="lazy"><div class="wrap">
-  <p class="eyebrow" style="color:#ddd">Demnächst</p><h2>Road-Laufradsatz &amp; Teile aus eigenem 3D-Druck.</h2>
-  <p class="lead">Ein Rennrad-Laufradsatz mit gleichem Aufbau und gleicher Prüfung. Dazu leichte Lenkerendstopfen und Flaschenhalter.</p>
-  <div class="btns"><a class="btn ghost" href="road.html">Road</a><a class="btn ghost" href="teile.html">Teile</a></div>
-  <p class="caption">Symbolbild</p></div></section>
+<section class="sec dark"><div class="wrap">
+  <h2>Was ein Laufrad ausmacht.</h2><p class="lead">Felge und Nabe: die zwei Teile, an denen bei CUNUMA jede Entscheidung hängt.</p>
+  <div class="studio">
+    <figure class="tall"><img src="assets/img/g50-felge.jpg" alt="CUNUMA Carbonfelge" loading="lazy"><figcaption><b>Felge</b> · Carbon, 50 mm</figcaption></figure>
+    <figure><img src="assets/img/g50-naben.jpg" alt="CUNUMA Naben vorne und hinten" loading="lazy"><figcaption><b>Nabe</b> · 36T Ratchet</figcaption></figure>
+    <figure><img src="assets/img/weave.jpg" alt="Carbon-Gewebe" loading="lazy"><figcaption><b>Material</b> · Carbon</figcaption></figure>
+  </div>
+</div></section>
 
-<section class="sec"><div class="wrap" style="max-width:820px">
-  <h2>Häufige Fragen</h2>
-  <details><summary>Welcher Freilaufkörper passt zu meiner Schaltung?</summary><p>SRAM 12- und 13-fach mit 10er-Ritzel: XDR. Shimano MTB 12-fach und GRX 1×12: Micro Spline. Shimano Rennrad 11/12-fach und 8- bis 11-fach mit 11er-Ritzel: HG. Auf der Produktseite gibt es dafür einen Helfer.</p></details>
-  <details><summary>Was steht im Prüfprotokoll?</summary><p>Seriennummer, Speichenspannung, Rund- und Seitenschlag deines Satzes – gemessen bei uns in der Werkstatt, bevor er verschickt wird.</p></details>
-  <details><summary>Was kostet der Versand?</summary><p>Laufradsätze verschicken wir versandkostenfrei innerhalb Deutschlands mit DHL. Du hast 14 Tage Widerrufsrecht und die gesetzliche Gewährleistung.</p></details>
-  <div class="btns"><a class="btn ghost" href="faq.html">Alle Fragen</a><a class="btn ghost" href="kontakt.html">Frage stellen</a></div>
+<section class="sec"><div class="wrap" style="max-width:860px">
+  <h2>DESIGNED WITH PURPOSE.</h2>
+  <p class="lead">Jedes Detail erfüllt einen Zweck. Funktion, Material und Design sollen eine Einheit sein – und was wir behaupten, steht im Prüfprotokoll.</p>
+  <div class="btns"><a class="btn ghost" href="technik.html">So bauen wir</a></div>
+</div></section>
+
+<section class="sec soft"><div class="wrap">
+  <h2>Von der Auswahl zum Protokoll.</h2><p class="lead">Drei Schritte, die bei CUNUMA nicht verhandelbar sind.</p>
+  <div class="grid3" style="margin-top:30px">
+    <div><p class="eyebrow">01 / Auswahl</p><h3>Geprüfte Teile.</h3><p class="note">Felgen und Naben kommen mit Prüfbericht des Herstellers. Jede Felge und jede Nabe wird vor dem Einspeichen sichtgeprüft.</p></div>
+    <div><p class="eyebrow">02 / Aufbau</p><h3>Von Hand eingespeicht.</h3><p class="note">Ein gelernter Fahrradmonteur bringt jede Speiche mit dem Tensiometer auf Spannung und richtet Rund- und Seitenschlag aus.</p></div>
+    <div><p class="eyebrow">03 / Protokoll</p><h3>Was nicht gemessen ist, gilt nicht.</h3><p class="note">Speichenspannung, Rund- und Seitenschlag und die Seriennummer stehen im Prüfprotokoll, das jedem Satz beiliegt.</p></div>
+  </div>
+</div></section>
+
+<section class="sec"><div class="wrap">
+  <h2>Ein Laufrad. Der G50.</h2>
+  <div class="grid2" style="margin-top:24px;align-items:start">
+    <div class="photo"><img src="assets/img/g50.jpg" alt="CUNUMA G50 Laufradsatz, Paaransicht" loading="lazy"></div>
+    <div><p class="eyebrow">CUNUMA G50</p><h3 style="font-size:26px">28 Zoll. 50 Millimeter. 36 Zähne.</h3>
+    <p class="note" style="font-size:15px">Carbonfelge mit 50 Millimetern Höhe und 30 Millimetern Maulweite, 24 Speichenlöcher und ein 36T-Ratchet-Freilauf. Erhältlich mit XDR-, Micro-Spline- oder HG-Freilaufkörper.</p>
+    <table class="spec" style="margin-top:10px">
+      <tr><td>Laufradgröße</td><td>28 Zoll</td></tr><tr><td>Felgenhöhe</td><td>50 mm</td></tr><tr><td>Maulweite innen</td><td>30 mm</td></tr>
+      <tr><td>Außenbreite</td><td>36 mm</td></tr><tr><td>Speichenlöcher</td><td>24</td></tr><tr><td>Gewicht (Satz)</td><td>1.410 g</td></tr>
+      <tr><td>Freilauf</td><td>36T Ratchet</td></tr><tr><td>Freilaufkörper</td><td>XDR / Micro Spline / HG</td></tr></table>
+    <div id="g50price" style="margin:20px 0 0"></div><p class="note">Technische Angaben nach Herstellerangabe.</p>
+    <div class="btns"><a class="btn" href="product.html?id=cunuma-g50">Zum G50</a><a class="btn ghost" href="shop.html">Alle Produkte</a></div></div>
+  </div>
+</div></section>
+
+<section class="band tall"><img src="assets/img/rider.jpg" alt="Rennradfahrer auf einer Küstenstraße" loading="lazy"><div class="wrap">
+  <h2 style="font-size:clamp(30px,5vw,56px)">Ein gutes Laufrad fällt nicht auf.<br>Es arbeitet.</h2>
+  <p class="lead">CUNUMA – Engineered for the Ride.</p>
+  <div class="btns"><a class="btn" style="background:#fff;color:#111;border-color:#fff" href="shop.html">Laufräder entdecken</a><a class="btn ghost" href="about.html">Über CUNUMA</a></div>
 </div></section>
 """, """
 const S=SITE, p=S.prod('cunuma-g50');
-document.getElementById('heroprice').innerHTML=`<p style="margin:6px 0 0"><span class="price">${S.eur(p.preis)}</span> <span class="pnote">${S.mwstHinweis()} · versandkostenfrei</span></p>`;
+document.getElementById('heroprice').textContent=S.eur(p.preis).replace(',00','');
 document.getElementById('g50price').innerHTML=S.priceLine(p);
 """)
 
