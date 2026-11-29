@@ -25,9 +25,9 @@ const cart={
   clear(){ cart.set([]); },
   totals(){ const a=cart.get(); let sub=0, wheel=false;
     a.forEach(x=>{ const p=prod(x.id); sub+=p.preis*x.qty; if(p.bereich==='gravel'||p.bereich==='road') wheel=true; });
-    const v=C.versand; const ship=!a.length?0:((wheel&&v.laufradFrei)||sub>=v.frei_ab)?0:v.kleinteilePreis;
+    const v=C.versand; const ship=!a.length?0:((wheel&&v.laufradFrei)||sub>=v.frei_ab)?0:v.kleinteilePreis; const dienst=wheel?v.dienst:(v.kleinteileDienst||v.dienst);
     const total=sub+ship; const mwst=F.kleinunternehmer?0:Math.round(total/119*19*100)/100;
-    return {items:a,sub,ship,total,mwst}; }
+    return {items:a,sub,ship,total,mwst,dienst}; }
 };
 function badge(){ const n=cart.get().reduce((s,x)=>s+x.qty,0); document.querySelectorAll('[data-cartn]').forEach(e=>{ e.textContent=n; e.hidden=!n; }); }
 

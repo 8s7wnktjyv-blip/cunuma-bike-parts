@@ -30,7 +30,7 @@ function render(){
    </form></div>
   <div class="box" style="position:sticky;top:80px"><h2 style="font-size:22px">Bestellübersicht</h2>
    <table class="sum" style="width:100%">${T.items.map(x=>{ const p=S.prod(x.id); return `<tr><td>${x.qty} × ${S.esc(p.name)}${x.opt?` (${S.esc(x.opt)})`:''}</td><td>${S.eur(p.preis*x.qty)}</td></tr>`; }).join('')}
-   <tr><td>Zwischensumme</td><td>${S.eur(T.sub)}</td></tr><tr><td>Versand (${S.esc(C.versand.dienst)}, ${S.esc(C.versand.land)})</td><td>${S.eur(T.ship)}</td></tr>
+   <tr><td>Zwischensumme</td><td>${S.eur(T.sub)}</td></tr><tr><td>Versand (${S.esc(T.dienst)}, ${S.esc(C.versand.land)})</td><td>${S.eur(T.ship)}</td></tr>
    <tr class="total"><td>Gesamtpreis</td><td>${S.eur(T.total)}</td></tr>
    <tr><td class="note">${F.kleinunternehmer?S.mwstHinweis():'darin enthalten 19 % MwSt.'}</td><td class="note">${F.kleinunternehmer?'':S.eur(T.mwst)}</td></tr></table>
    <h3 style="font-size:17px;margin:22px 0 8px">Zahlungsart</h3>

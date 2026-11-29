@@ -173,7 +173,7 @@ function render(){
    </form></div>
   <div class="box" style="position:sticky;top:80px"><h2 style="font-size:22px">Bestellübersicht</h2>
    <table class="sum" style="width:100%">${T.items.map(x=>{ const p=S.prod(x.id); return `<tr><td>${x.qty} × ${S.esc(p.name)}${x.opt?` (${S.esc(x.opt)})`:''}</td><td>${S.eur(p.preis*x.qty)}</td></tr>`; }).join('')}
-   <tr><td>Zwischensumme</td><td>${S.eur(T.sub)}</td></tr><tr><td>Versand (${S.esc(C.versand.dienst)}, ${S.esc(C.versand.land)})</td><td>${S.eur(T.ship)}</td></tr>
+   <tr><td>Zwischensumme</td><td>${S.eur(T.sub)}</td></tr><tr><td>Versand (${S.esc(T.dienst)}, ${S.esc(C.versand.land)})</td><td>${S.eur(T.ship)}</td></tr>
    <tr class="total"><td>Gesamtpreis</td><td>${S.eur(T.total)}</td></tr>
    <tr><td class="note">${F.kleinunternehmer?S.mwstHinweis():'darin enthalten 19 % MwSt.'}</td><td class="note">${F.kleinunternehmer?'':S.eur(T.mwst)}</td></tr></table>
    <h3 style="font-size:17px;margin:22px 0 8px">Zahlungsart</h3>
@@ -314,8 +314,8 @@ document.getElementById('kf').onsubmit=e=>{ e.preventDefault(); const v=id=>docu
 page("versand.html", "Versand & Zahlung — CUNUMA", "Versandkosten, Lieferzeit und Zahlungsarten bei CUNUMA.", """
 <section class="sec"><div class="wrap legal"><h1 style="font-size:44px">Versand &amp; Zahlung</h1><div id="v"></div></div></section>""", r"""
 const S=SITE, C=S.C, V=C.versand;
-document.getElementById('v').innerHTML=`<h2>Lieferung</h2><p>Wir liefern nur innerhalb ${S.esc(V.land)}s mit ${S.esc(V.dienst)}.</p>
-<table class="spec"><tr><td>Laufradsätze</td><td>${V.laufradFrei?'versandkostenfrei':S.eur(V.kleinteilePreis)}</td></tr><tr><td>Kleinteile</td><td>${S.eur(V.kleinteilePreis)}, ab ${S.eur(V.frei_ab)} Warenwert versandkostenfrei</td></tr><tr><td>Lieferzeit</td><td>${S.val(V.lieferzeit)}</td></tr></table>
+document.getElementById('v').innerHTML=`<h2>Lieferung</h2><p>Wir liefern nur innerhalb ${S.esc(V.land)}s. Laufradsätze verschicken wir mit ${S.esc(V.dienst)}, Kleinteile wie Lenkerendstopfen mit ${S.esc(V.kleinteileDienst||V.dienst)}.</p>
+<table class="spec"><tr><td>Laufradsätze</td><td>${V.laufradFrei?'versandkostenfrei':S.eur(V.kleinteilePreis)}</td></tr><tr><td>Kleinteile</td><td>${S.eur(V.kleinteilePreis)} per ${S.esc(V.kleinteileDienst||V.dienst)}, ab ${S.eur(V.frei_ab)} Warenwert versandkostenfrei; zusammen mit einem Laufradsatz ohne Aufpreis</td></tr><tr><td>Lieferzeit</td><td>${S.val(V.lieferzeit)}</td></tr></table>
 <h2>Zahlung</h2><p>Du kannst so bezahlen:</p><ul>${S.payNames().map(n=>`<li>${S.esc(n)}</li>`).join('')}</ul>
 <p>Bei Vorkasse bekommst du nach der Bestellung eine Bestätigung mit Bankverbindung und Betrag. Bitte zahle innerhalb von ${C.zahlung.frist} Tagen; wir versenden nach Zahlungseingang. Bei PayPal und Stripe ist die Zahlung sofort abgeschlossen; für die Zahlung gelten zusätzlich die Bedingungen des jeweiligen Anbieters.</p>
 <h2>Preise</h2><p>Alle Preise in Euro, ${S.mwstHinweis()}.</p>

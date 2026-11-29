@@ -56,7 +56,8 @@ window.CUNUMA = {
     land: 'Deutschland',
     dienst: 'DHL',
     laufradFrei: true,                 // Laufradsätze versandkostenfrei
-    kleinteilePreis: 3.95,             // Versand nur Kleinteile (brutto)
+    kleinteilePreis: 2.49,             // Versand nur Kleinteile (brutto) – Großbrief Deutsche Post (2,35 € Porto ab 2027)
+    kleinteileDienst: 'Deutsche Post Großbrief',
     frei_ab: 50,                       // ab diesem Warenwert versandkostenfrei
     lieferzeit: 'EINTRAGEN Lieferzeit, z. B. 3–5 Werktage nach Zahlungseingang'
   },
