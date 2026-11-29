@@ -13,7 +13,8 @@
 const S=SITE, C=S.C, V=C.versand;
 document.getElementById('v').innerHTML=`<h2>Lieferung</h2><p>Wir liefern nur innerhalb ${S.esc(V.land)}s mit ${S.esc(V.dienst)}.</p>
 <table class="spec"><tr><td>Laufradsätze</td><td>${V.laufradFrei?'versandkostenfrei':S.eur(V.kleinteilePreis)}</td></tr><tr><td>Kleinteile</td><td>${S.eur(V.kleinteilePreis)}, ab ${S.eur(V.frei_ab)} Warenwert versandkostenfrei</td></tr><tr><td>Lieferzeit</td><td>${S.val(V.lieferzeit)}</td></tr></table>
-<h2>Zahlung</h2><p>${S.esc(C.zahlung.art)}. Nach deiner Bestellung bekommst du eine Bestätigung mit Bankverbindung und Betrag. Bitte zahle innerhalb von ${C.zahlung.frist} Tagen; wir versenden nach Zahlungseingang.</p>
+<h2>Zahlung</h2><p>Du kannst so bezahlen:</p><ul>${S.payNames().map(n=>`<li>${S.esc(n)}</li>`).join('')}</ul>
+<p>Bei Vorkasse bekommst du nach der Bestellung eine Bestätigung mit Bankverbindung und Betrag. Bitte zahle innerhalb von ${C.zahlung.frist} Tagen; wir versenden nach Zahlungseingang. Bei PayPal und Stripe ist die Zahlung sofort abgeschlossen; für die Zahlung gelten zusätzlich die Bedingungen des jeweiligen Anbieters.</p>
 <h2>Preise</h2><p>Alle Preise in Euro, ${S.mwstHinweis()}.</p>
 <h2>Gewährleistung</h2><p>Es gilt das gesetzliche Mängelhaftungsrecht (zwei Jahre ab Lieferung). Bei einem Mangel melde dich bitte per E-Mail mit Bestellnummer und Fotos.</p>
 <h2>Widerruf</h2><p>Als Verbraucher hast du ein 14-tägiges Widerrufsrecht. Details in der <a href="widerruf.html">Widerrufsbelehrung</a>.</p>`;

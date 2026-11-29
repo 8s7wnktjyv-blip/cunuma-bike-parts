@@ -11,7 +11,11 @@
 </main><script>
 
 const S=SITE, Z=S.C.zahlung; let o=null; try{ o=JSON.parse(sessionStorage.getItem('cunuma:last')||'null'); }catch(e){}
-document.getElementById('d').innerHTML=o?`<h1 style="font-size:44px">Fast geschafft.</h1>
+const paid=new URLSearchParams(location.search).get('bezahlt');
+if(paid){ S.cart.clear(); document.getElementById('d').innerHTML=`<h1 style="font-size:44px">Danke für deine Bestellung.</h1>
+<p class="lead">Deine Zahlung ${paid==='paypal'?'über PayPal':'über Stripe'} ist eingegangen${o&&o.nr?` – Bestellnummer <b>${S.esc(o.nr)}</b>`:''}. Du bekommst eine Zahlungsbestätigung per E-Mail.</p>
+<p>Wir bauen und prüfen deinen Satz und melden uns mit der Versandbestätigung. Fragen? <a href="kontakt.html">Kontakt</a>.</p><div class="btns"><a class="btn" href="index.html">Zur Startseite</a></div>`; }
+else document.getElementById('d').innerHTML=o?`<h1 style="font-size:44px">Fast geschafft.</h1>
 <p class="lead">Bitte sende die vorbereitete E-Mail mit deiner Bestellung <b>${S.esc(o.nr)}</b> ab. Erst dann ist sie bei uns. Wir bestätigen sie dir per E-Mail.</p>
 <div class="box"><h3>Zahlung per Überweisung</h3><table class="spec"><tr><td>Betrag</td><td><b>${S.eur(o.total)}</b></td></tr><tr><td>Kontoinhaber</td><td>${S.esc(Z.kontoinhaber)}</td></tr><tr><td>IBAN</td><td>${S.val(Z.iban)}</td></tr>${Z.bic?`<tr><td>BIC</td><td>${S.esc(Z.bic)}</td></tr>`:''}<tr><td>Bank</td><td>${S.val(Z.bank)}</td></tr><tr><td>Verwendungszweck</td><td>${S.esc(o.nr)}</td></tr></table>
 <p class="note">Bitte erst nach unserer Bestätigung überweisen. Versand nach Zahlungseingang.</p></div>

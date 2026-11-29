@@ -27,3 +27,23 @@ Texte der Seiten stehen in `tools/build_pages.py` → `python3 tools/build_pages
 
 ## Ältere Version
 Die frühere TanStack-Version liegt im Branch `tanstack-version`.
+
+## Zahlungsarten einrichten
+
+Im Warenkorb erscheint eine Zahlungsart erst, wenn sie in `assets/js/config.js` unter `zahlung.methoden` eingerichtet ist.
+Im Prüfmodus (`?check=1`) siehst du auch die noch nicht verbundenen Zahlungsarten ausgegraut.
+In `config.js` kommen nur **öffentliche** Werte, nie Passwörter oder geheime Schlüssel („Secret“).
+
+| Zahlungsart | Was du brauchst | Was du einträgst |
+|---|---|---|
+| Vorkasse | Geschäftskonto | `iban`, `bank` |
+| PayPal (auch Karte, Lastschrift, Später bezahlen) | PayPal-Geschäftskonto | `methoden.paypal.clientId` (Live-Client-ID aus developer.paypal.com → Apps & Credentials) |
+| Stripe (Karte, Apple Pay, Google Pay, Klarna, SEPA) | Stripe-Konto | `methoden.stripe.aktiv: true` und beim Produkt unter `stripe` je Freilaufkörper einen Payment Link |
+
+Stripe Payment Link anlegen: Stripe-Dashboard → Payment Links → Neu → Produkt „CUNUMA G50 (SRAM XDR)“, 790 €,
+„Lieferadresse erfassen“ an (nur Deutschland), Bestätigungsseite: Weiterleitung auf
+`https://8s7wnktjyv-blip.github.io/cunuma-bike-parts/danke.html?bezahlt=stripe`. Für jeden Freilaufkörper einen eigenen Link.
+Stripe geht pro Bestellung für genau einen Artikel; mehrere Artikel laufen über PayPal oder Vorkasse.
+
+Wichtig vor dem Versand: Den Betrag immer im PayPal- bzw. Stripe-Konto prüfen. Die Seite hat keinen eigenen Server,
+deshalb ist der Zahlungseingang beim Anbieter maßgeblich.

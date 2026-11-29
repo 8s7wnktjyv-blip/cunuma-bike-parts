@@ -1,8 +1,8 @@
 /* =====================================================================
    CUNUMA – ALLE DATEN AN EINER STELLE
    Hier trägst du Firmendaten, Preise, Versand und Sicherheitsangaben ein.
-   Alles, was mit "EINTRAGEN" beginnt, ist noch offen: Die Seite zeigt dann
-   "wird ergänzt" und der Startklar-Check (unten auf jeder Seite) listet es auf.
+   Alles, was mit "EINTRAGEN" beginnt, ist noch offen: Besucher sehen "auf Anfrage".
+   Deine offenen Punkte siehst du, wenn du die Seite mit ?check=1 am Ende öffnest.
    Bearbeiten geht auch am iPhone: GitHub → Datei öffnen → Stift-Symbol.
    ===================================================================== */
 window.CUNUMA = {
@@ -29,7 +29,27 @@ window.CUNUMA = {
     iban: 'EINTRAGEN IBAN',
     bic: '',
     bank: 'EINTRAGEN Bank',
-    frist: 7                           // Tage bis zur Zahlung
+    frist: 7,                          // Tage bis zur Zahlung
+
+    /* ZAHLUNGSARTEN – eine Zahlungsart erscheint im Warenkorb erst, wenn sie hier eingerichtet ist.
+       Alle Werte hier sind ÖFFENTLICH (keine Passwörter, keine geheimen Schlüssel eintragen!). */
+    methoden: {
+      vorkasse: true,                  // Überweisung: braucht IBAN und Bank oben
+
+      paypal: {
+        // PayPal-Geschäftskonto → developer.paypal.com → Apps & Credentials → Live → „Client ID“ (öffentlich).
+        // Deckt ab: PayPal, Kreditkarte/Debitkarte, Lastschrift und „Später bezahlen“ (je nach PayPal-Freigabe).
+        clientId: ''
+      },
+
+      stripe: {
+        // Stripe-Konto → Payment Links: pro Produkt und Freilaufkörper einen Link anlegen
+        // (Lieferadresse abfragen: an; Erfolgsseite: https://8s7wnktjyv-blip.github.io/cunuma-bike-parts/danke.html?bezahlt=stripe).
+        // Deckt ab: Kreditkarte, Apple Pay, Google Pay, Klarna, SEPA-Lastschrift (im Stripe-Dashboard einschalten).
+        // Links unten beim Produkt unter  stripe: { 'SRAM XDR': 'https://buy.stripe.com/...' }  eintragen.
+        aktiv: false
+      }
+    }
   },
 
   versand: {
@@ -50,6 +70,7 @@ window.CUNUMA = {
       id: 'cunuma-g50', name: 'CUNUMA G50 Laufradsatz', bereich: 'gravel', preis: 790.00,
       status: 'lieferbar',             // lieferbar | bald | ausverkauft
       bestand: 2,
+      stripe: { 'SRAM XDR': '', 'Shimano Micro Spline': '', 'Shimano HG': '' },  // Stripe-Payment-Links je Freilaufkörper
       kurz: '28 Zoll. 50 Millimeter. 36 Zähne.',
       text: 'Der G50 ist das erste Laufrad von CUNUMA: Carbonfelge mit 50 Millimetern Höhe, 30 Millimetern Maulweite und 36 Millimetern Außenbreite, 24 Speichen und ein 36T-Ratchet-Freilauf – für Gravel, für lange Tage und für Untergründe, die sich ändern.',
       bilder: ['g50.jpg', 'g50-felge.jpg', 'g50-naben.jpg'],

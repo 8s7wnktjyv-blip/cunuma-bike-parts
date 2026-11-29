@@ -177,28 +177,70 @@ function render(){
    <tr><td>Zwischensumme</td><td>${S.eur(T.sub)}</td></tr><tr><td>Versand (${S.esc(C.versand.dienst)}, ${S.esc(C.versand.land)})</td><td>${S.eur(T.ship)}</td></tr>
    <tr class="total"><td>Gesamtpreis</td><td>${S.eur(T.total)}</td></tr>
    <tr><td class="note">${F.kleinunternehmer?S.mwstHinweis():'darin enthalten 19 % MwSt.'}</td><td class="note">${F.kleinunternehmer?'':S.eur(T.mwst)}</td></tr></table>
-   <p class="note">Zahlung: ${S.esc(C.zahlung.art)} innerhalb von ${C.zahlung.frist} Tagen. Lieferzeit: ${S.val(C.versand.lieferzeit)}.</p>
+   <h3 style="font-size:17px;margin:22px 0 8px">Zahlungsart</h3>
+   <div class="pay">${S.payMethods().map((m,i)=>`<label class="${m.ok?'':'off'}"><input type="radio" name="pay" value="${m.id}" ${m.ok?'':'disabled'} ${m.id===payPick()?'checked':''}><span><b>${S.esc(m.name)}</b><small>${m.ok?S.esc(m.info):'Noch nicht verbunden (nur im Prüfmodus sichtbar)'}</small></span></label>`).join('')}</div>
+   <p class="note">Lieferzeit: ${S.val(C.versand.lieferzeit)}.</p>
    <label class="check"><input type="checkbox" id="agb"> <span>Ich habe die <a href="agb.html" target="_blank">AGB</a> gelesen und akzeptiere sie. *</span></label>
    <p class="note">Informationen zum <a href="widerruf.html" target="_blank">Widerrufsrecht</a> und zum <a href="datenschutz.html" target="_blank">Datenschutz</a>.</p>
    <button class="btn" id="buy" style="width:100%;margin-top:8px" ${C.shopOpen?'':'disabled'}>Zahlungspflichtig bestellen</button>
+   <div id="ppbox" hidden><p class="note">Mit Klick auf einen der Zahlungsbuttons bestellst du zahlungspflichtig.</p><div id="pp"></div></div>
    <p class="note" id="msg">${C.shopOpen?'':'Der Shop öffnet in Kürze – Bestellen ist noch nicht möglich.'}</p>
-   <p class="note">Nach dem Klick öffnet sich dein E-Mail-Programm mit der fertigen Bestellung. Erst mit dem Absenden der E-Mail ist die Bestellung bei uns. Du bekommst eine Bestätigung mit Bankverbindung.</p>
+   <p class="note" id="payhint"></p>
   </div></div>`;
   el.querySelectorAll('[data-m]').forEach(b=>b.onclick=()=>{ S.cart.qty(+b.dataset.m,-1); render(); });
   el.querySelectorAll('[data-p]').forEach(b=>b.onclick=()=>{ const x=S.cart.get()[+b.dataset.p], p=S.prod(x.id); const have=S.cart.get().filter(y=>y.id===x.id).reduce((n,y)=>n+y.qty,0);
     if(p.bestand!=null&&have>=p.bestand){ alertBox('Mehr als '+p.bestand+' Stück sind gerade nicht verfügbar.'); return; } S.cart.qty(+b.dataset.p,1); render(); });
   el.querySelectorAll('[data-d]').forEach(b=>b.onclick=()=>{ S.cart.del(+b.dataset.d); render(); });
   document.getElementById('buy').onclick=buy;
+  el.querySelectorAll('input[name=pay]').forEach(r=>r.onchange=()=>{ try{sessionStorage.setItem('cunuma:pay',r.value);}catch(e){} payUi(); });
+  payUi();
 }
+function payPick(){ const ok=S.payMethods().filter(m=>m.ok).map(m=>m.id); let v=null; try{v=sessionStorage.getItem('cunuma:pay');}catch(e){} return ok.includes(v)?v:ok[0]; }
+function payNow(){ const r=document.querySelector('input[name=pay]:checked'); return r?r.value:payPick(); }
+const HINT={vorkasse:'Nach dem Klick öffnet sich dein E-Mail-Programm mit der fertigen Bestellung. Erst mit dem Absenden der E-Mail ist die Bestellung bei uns. Du bekommst eine Bestätigung mit Bankverbindung.',
+  paypal:'Nach dem Ausfüllen erscheinen die PayPal-Buttons. Die Bestellung ist mit der Zahlung abgeschlossen.',
+  stripe:'Nach dem Klick geht es zur sicheren Zahlungsseite von Stripe. Die Bestellung ist mit der Zahlung abgeschlossen.'};
+function payUi(){ const m=payNow(), b=document.getElementById('buy'); document.getElementById('payhint').textContent=HINT[m]||'';
+  b.textContent=m==='paypal'?'Weiter zur Zahlung':(m==='stripe'?'Zahlungspflichtig bestellen und bezahlen':'Zahlungspflichtig bestellen');
+  if(m!=='paypal') document.getElementById('ppbox').hidden=true; }
+function formOk(){ const msg=document.getElementById('msg'), v=id=>document.getElementById(id).value.trim();
+  if(!C.shopOpen){ msg.textContent='Der Shop ist noch nicht geöffnet.'; return false; }
+  const bad=!v('n')?'n':!/^\S+@\S+\.\S+$/.test(v('e'))?'e':!v('s')?'s':!/^\d{5}\s+\S/.test(v('o'))?'o':null;
+  if(bad){ msg.textContent='Bitte Name, gültige E-Mail und Lieferadresse (PLZ und Ort) ausfüllen.'; const f=document.getElementById(bad); f.focus(); f.scrollIntoView({block:'center'}); return false; }
+  if(!document.getElementById('agb').checked){ msg.textContent='Bitte die AGB bestätigen.'; return false; }
+  msg.textContent=''; return true; }
+function orderNr(){ const d=new Date(); return 'CU-'+d.toISOString().slice(0,10).replace(/-/g,'')+'-'+Math.random().toString(36).slice(2,6).toUpperCase(); }
+function loadPayPal(){ return new Promise((res,rej)=>{ if(window.paypal) return res(); const sc=document.createElement('script');
+  sc.src='https://www.paypal.com/sdk/js?client-id='+encodeURIComponent(C.zahlung.methoden.paypal.clientId)+'&currency=EUR&locale=de_DE&intent=capture&enable-funding=card,sepa,paylater';
+  sc.onload=res; sc.onerror=()=>rej(new Error('PayPal konnte nicht geladen werden.')); document.head.append(sc); }); }
+async function payPayPal(){ const v=id=>document.getElementById(id).value.trim(), msg=document.getElementById('msg');
+  const T=S.cart.totals(), nr=orderNr(), o=v('o').match(/^(\d{5})\s+(.+)$/);
+  try{ await loadPayPal(); if(!window.paypal||!paypal.Buttons) throw new Error('PayPal konnte nicht geladen werden.'); }catch(e){ msg.textContent=e.message+' Bitte andere Zahlungsart wählen.'; return; }
+  const box=document.getElementById('ppbox'); box.hidden=false; document.getElementById('pp').innerHTML='';
+  const items=T.items.map(x=>{ const p=S.prod(x.id); return {name:(p.name+(x.opt?' ('+x.opt+')':'')).slice(0,127),quantity:String(x.qty),unit_amount:{currency_code:'EUR',value:p.preis.toFixed(2)},category:'PHYSICAL_GOODS'}; });
+  paypal.Buttons({ style:{layout:'vertical',shape:'pill',label:'pay'},
+    createOrder:(d,a)=>a.order.create({ purchase_units:[{ invoice_id:nr, description:'CUNUMA Bestellung '+nr,
+      amount:{currency_code:'EUR',value:T.total.toFixed(2),breakdown:{item_total:{currency_code:'EUR',value:T.sub.toFixed(2)},shipping:{currency_code:'EUR',value:T.ship.toFixed(2)}}}, items,
+      shipping:{name:{full_name:v('n')},address:{address_line_1:v('s'),postal_code:o[1],admin_area_2:o[2],country_code:'DE'}} }],
+      payer:{email_address:v('e')}, application_context:{shipping_preference:'SET_PROVIDED_ADDRESS',brand_name:'CUNUMA',locale:'de-DE'} }),
+    onApprove:(d,a)=>a.order.capture().then(r=>{ try{ sessionStorage.setItem('cunuma:last',JSON.stringify({nr,total:T.total,paid:'paypal',id:r.id})); }catch(e){} S.cart.clear(); location.href='danke.html?bezahlt=paypal'; }),
+    onCancel:()=>{ msg.textContent='Zahlung abgebrochen – deine Bestellung wurde nicht abgeschickt.'; },
+    onError:()=>{ msg.textContent='Bei der Zahlung ist ein Fehler aufgetreten. Es wurde nichts abgebucht. Bitte erneut versuchen oder andere Zahlungsart wählen.'; }
+  }).render('#pp'); box.scrollIntoView({block:'center',behavior:'smooth'}); }
+function payStripe(){ const v=id=>document.getElementById(id).value.trim(), msg=document.getElementById('msg'), T=S.cart.totals();
+  if(T.items.length!==1||T.items[0].qty!==1){ msg.textContent='Stripe geht pro Bestellung für einen Artikel. Für mehrere Artikel bitte PayPal oder Vorkasse wählen.'; return; }
+  const x=T.items[0], p=S.prod(x.id), link=(p.stripe||{})[x.opt||'']||(p.stripe||{})['*'];
+  if(!link){ msg.textContent='Für diesen Artikel ist die Kartenzahlung noch nicht eingerichtet. Bitte andere Zahlungsart wählen.'; return; }
+  const nr=orderNr(); try{ sessionStorage.setItem('cunuma:last',JSON.stringify({nr,total:T.total,paid:'stripe'})); }catch(e){}
+  location.href=link+(link.includes('?')?'&':'?')+'prefilled_email='+encodeURIComponent(v('e'))+'&client_reference_id='+encodeURIComponent(nr); }
 function alertBox(t){ const m=document.getElementById('msg'); if(m) m.textContent=t; }
 function buy(){
   const msg=document.getElementById('msg'), v=id=>document.getElementById(id).value.trim();
-  if(!C.shopOpen){ msg.textContent='Der Shop ist noch nicht geöffnet.'; return; }
-  if(!v('n')||!/^\S+@\S+\.\S+$/.test(v('e'))||!v('s')||!v('o')){ msg.textContent='Bitte Name, gültige E-Mail und Lieferadresse ausfüllen.'; return; }
-  if(!document.getElementById('agb').checked){ msg.textContent='Bitte die AGB bestätigen.'; return; }
-  const T=S.cart.totals(), d=new Date(), nr='CU-'+d.toISOString().slice(0,10).replace(/-/g,'')+'-'+Math.random().toString(36).slice(2,6).toUpperCase();
+  if(!formOk()) return;
+  const m=payNow(); if(m==='paypal') return payPayPal(); if(m==='stripe') return payStripe();
+  const T=S.cart.totals(), d=new Date(), nr=orderNr();
   const lines=T.items.map(x=>{ const p=S.prod(x.id); return `${x.qty} x ${p.name}${x.opt?' ('+x.opt+')':''} – ${S.eur(p.preis*x.qty)}`; });
-  const body=[`Bestellung ${nr}`,'',...lines,'',`Zwischensumme: ${S.eur(T.sub)}`,`Versand: ${S.eur(T.ship)}`,`Gesamtpreis: ${S.eur(T.total)} (${F.kleinunternehmer?'ohne USt.':'inkl. '+S.eur(T.mwst)+' MwSt.'})`,`Zahlung: ${C.zahlung.art}`,'',`Name: ${v('n')}`,`E-Mail: ${v('e')}`,`Adresse: ${v('s')}, ${v('o')}`,v('t')?`Telefon: ${v('t')}`:'',v('a')?`Anmerkung: ${v('a')}`:'','',`AGB akzeptiert: ja (${d.toLocaleString('de-DE')})`].filter(x=>x!==null).join('\n');
+  const body=[`Bestellung ${nr}`,'',...lines,'',`Zwischensumme: ${S.eur(T.sub)}`,`Versand: ${S.eur(T.ship)}`,`Gesamtpreis: ${S.eur(T.total)} (${F.kleinunternehmer?'ohne USt.':'inkl. '+S.eur(T.mwst)+' MwSt.'})`,'Zahlung: Vorkasse per Überweisung','',`Name: ${v('n')}`,`E-Mail: ${v('e')}`,`Adresse: ${v('s')}, ${v('o')}`,v('t')?`Telefon: ${v('t')}`:'',v('a')?`Anmerkung: ${v('a')}`:'','',`AGB akzeptiert: ja (${d.toLocaleString('de-DE')})`].filter(x=>x!==null).join('\n');
   try{ sessionStorage.setItem('cunuma:last',JSON.stringify({nr,total:T.total,body})); }catch(e){}
   location.href=`mailto:${encodeURIComponent(F.email)}?subject=${encodeURIComponent('Bestellung '+nr)}&body=${encodeURIComponent(body)}`;
   setTimeout(()=>{ S.cart.clear(); location.href='danke.html'; },1200);
@@ -208,7 +250,11 @@ render();""")
 page("danke.html", "Danke — CUNUMA", "Bestellung bei CUNUMA.", """
 <section class="sec"><div class="wrap" style="max-width:720px" id="d"></div></section>""", r"""
 const S=SITE, Z=S.C.zahlung; let o=null; try{ o=JSON.parse(sessionStorage.getItem('cunuma:last')||'null'); }catch(e){}
-document.getElementById('d').innerHTML=o?`<h1 style="font-size:44px">Fast geschafft.</h1>
+const paid=new URLSearchParams(location.search).get('bezahlt');
+if(paid){ S.cart.clear(); document.getElementById('d').innerHTML=`<h1 style="font-size:44px">Danke für deine Bestellung.</h1>
+<p class="lead">Deine Zahlung ${paid==='paypal'?'über PayPal':'über Stripe'} ist eingegangen${o&&o.nr?` – Bestellnummer <b>${S.esc(o.nr)}</b>`:''}. Du bekommst eine Zahlungsbestätigung per E-Mail.</p>
+<p>Wir bauen und prüfen deinen Satz und melden uns mit der Versandbestätigung. Fragen? <a href="kontakt.html">Kontakt</a>.</p><div class="btns"><a class="btn" href="index.html">Zur Startseite</a></div>`; }
+else document.getElementById('d').innerHTML=o?`<h1 style="font-size:44px">Fast geschafft.</h1>
 <p class="lead">Bitte sende die vorbereitete E-Mail mit deiner Bestellung <b>${S.esc(o.nr)}</b> ab. Erst dann ist sie bei uns. Wir bestätigen sie dir per E-Mail.</p>
 <div class="box"><h3>Zahlung per Überweisung</h3><table class="spec"><tr><td>Betrag</td><td><b>${S.eur(o.total)}</b></td></tr><tr><td>Kontoinhaber</td><td>${S.esc(Z.kontoinhaber)}</td></tr><tr><td>IBAN</td><td>${S.val(Z.iban)}</td></tr>${Z.bic?`<tr><td>BIC</td><td>${S.esc(Z.bic)}</td></tr>`:''}<tr><td>Bank</td><td>${S.val(Z.bank)}</td></tr><tr><td>Verwendungszweck</td><td>${S.esc(o.nr)}</td></tr></table>
 <p class="note">Bitte erst nach unserer Bestätigung überweisen. Versand nach Zahlungseingang.</p></div>
@@ -271,7 +317,8 @@ page("versand.html", "Versand & Zahlung — CUNUMA", "Versandkosten, Lieferzeit 
 const S=SITE, C=S.C, V=C.versand;
 document.getElementById('v').innerHTML=`<h2>Lieferung</h2><p>Wir liefern nur innerhalb ${S.esc(V.land)}s mit ${S.esc(V.dienst)}.</p>
 <table class="spec"><tr><td>Laufradsätze</td><td>${V.laufradFrei?'versandkostenfrei':S.eur(V.kleinteilePreis)}</td></tr><tr><td>Kleinteile</td><td>${S.eur(V.kleinteilePreis)}, ab ${S.eur(V.frei_ab)} Warenwert versandkostenfrei</td></tr><tr><td>Lieferzeit</td><td>${S.val(V.lieferzeit)}</td></tr></table>
-<h2>Zahlung</h2><p>${S.esc(C.zahlung.art)}. Nach deiner Bestellung bekommst du eine Bestätigung mit Bankverbindung und Betrag. Bitte zahle innerhalb von ${C.zahlung.frist} Tagen; wir versenden nach Zahlungseingang.</p>
+<h2>Zahlung</h2><p>Du kannst so bezahlen:</p><ul>${S.payNames().map(n=>`<li>${S.esc(n)}</li>`).join('')}</ul>
+<p>Bei Vorkasse bekommst du nach der Bestellung eine Bestätigung mit Bankverbindung und Betrag. Bitte zahle innerhalb von ${C.zahlung.frist} Tagen; wir versenden nach Zahlungseingang. Bei PayPal und Stripe ist die Zahlung sofort abgeschlossen; für die Zahlung gelten zusätzlich die Bedingungen des jeweiligen Anbieters.</p>
 <h2>Preise</h2><p>Alle Preise in Euro, ${S.mwstHinweis()}.</p>
 <h2>Gewährleistung</h2><p>Es gilt das gesetzliche Mängelhaftungsrecht (zwei Jahre ab Lieferung). Bei einem Mangel melde dich bitte per E-Mail mit Bestellnummer und Fotos.</p>
 <h2>Widerruf</h2><p>Als Verbraucher hast du ein 14-tägiges Widerrufsrecht. Details in der <a href="widerruf.html">Widerrufsbelehrung</a>.</p>`;""")
@@ -294,6 +341,9 @@ const S=SITE, F=S.F, C=S.C;
 document.getElementById('ds').innerHTML=`<h2>Verantwortlicher</h2><p>${S.esc(F.inhaber)}, ${S.val(F.strasse)}, ${S.esc(F.plzOrt)}, E-Mail: ${S.val(F.email)}</p>
 <h2>Hosting</h2><p>Diese Website wird über GitHub Pages (GitHub Inc., USA) bereitgestellt. Beim Aufruf verarbeitet der Anbieter technisch notwendige Daten wie IP-Adresse und Zeitpunkt (Art. 6 Abs. 1 lit. f DSGVO).</p>
 ${C.produktBildQuelle?`<p>Produktbilder werden derzeit von einem weiteren Server geladen (${S.esc(new URL(C.produktBildQuelle).host)}); dabei wird deine IP-Adresse an diesen Anbieter übertragen.</p>`:''}
+<p>Einige Bilder der Startseite werden von cunuma-vbjv.freemilk.app geladen; dabei wird deine IP-Adresse an diesen Anbieter übertragen.</p>
+${(C.zahlung.methoden||{}).paypal&&C.zahlung.methoden.paypal.clientId?`<h2>Zahlung mit PayPal</h2><p>Wählst du PayPal (auch Karte, Lastschrift oder Später bezahlen über PayPal), werden die Zahlungsdaten sowie Name, Adresse, E-Mail und Bestellinhalt an PayPal (Europe) S.à r.l. et Cie, S.C.A., 22–24 Boulevard Royal, L-2449 Luxemburg übermittelt. Erst bei Auswahl dieser Zahlungsart wird das PayPal-Skript geladen. Rechtsgrundlage: Art. 6 Abs. 1 lit. b DSGVO. Datenschutzhinweise von PayPal: paypal.com/de/legalhub/privacy-full.</p>`:''}
+${(C.zahlung.methoden||{}).stripe&&C.zahlung.methoden.stripe.aktiv?`<h2>Zahlung mit Stripe</h2><p>Wählst du Kreditkarte, Apple Pay, Google Pay, Klarna oder SEPA-Lastschrift, wirst du zur Zahlungsseite von Stripe Payments Europe, Ltd., 1 Grand Canal Street Lower, Dublin 2, Irland weitergeleitet. Stripe verarbeitet dort deine Zahlungs- und Lieferdaten. Rechtsgrundlage: Art. 6 Abs. 1 lit. b DSGVO. Datenschutzhinweise: stripe.com/de/privacy.</p>`:''}
 <h2>Keine Cookies, kein Tracking</h2><p>Wir setzen keine Cookies und keine Analyse- oder Werbedienste ein. Der Warenkorb wird nur in deinem Browser gespeichert (localStorage) und nicht an uns übertragen.</p>
 <h2>Bestellung und Kontakt per E-Mail</h2><p>Bestellungen und Anfragen erreichen uns per E-Mail. Wir verarbeiten deine Angaben (Name, Adresse, E-Mail, ggf. Telefon) zur Abwicklung des Vertrags bzw. deiner Anfrage (Art. 6 Abs. 1 lit. b DSGVO) und bewahren Rechnungsdaten nach den gesetzlichen Fristen auf (Art. 6 Abs. 1 lit. c DSGVO). Zur Lieferung geben wir Name und Adresse an den Versanddienstleister weiter.</p>
 <h2>Deine Rechte</h2><p>Du hast das Recht auf Auskunft, Berichtigung, Löschung, Einschränkung, Datenübertragbarkeit und Widerspruch sowie auf Beschwerde bei einer Aufsichtsbehörde, z. B. dem Bayerischen Landesamt für Datenschutzaufsicht.</p>`;""")

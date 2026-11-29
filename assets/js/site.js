@@ -38,6 +38,10 @@ function missingList(){ const m=[];
   if(open(C.versand.lieferzeit)) m.push('Versand: Lieferzeit');
   C.produkte.filter(p=>p.status==='lieferbar').forEach(p=>{ const LB={systemgewicht:'max. Systemgewicht',reifendruck:'max. Reifendruck',reifenbreite:'Reifenbreite',tubeless:'Tubeless ja/nein'}; Object.entries(p.sicherheit||{}).forEach(([k,v])=>{ if(open(v)) m.push(p.name+': '+(LB[k]||k)); }); });
   if(C.produktBildQuelle) m.push('Produktbilder liegen noch bei FreeMilk – in assets/img hochladen');
+  m.push('Startseite: 3 Bilder (road-rider, gravel-rider, carbon-weave) kommen noch von FreeMilk');
+  const Z=C.zahlung.methoden||{};
+  if(!(Z.paypal&&Z.paypal.clientId)) m.push('Zahlung: PayPal nicht verbunden (Client ID fehlt)');
+  if(!(Z.stripe&&Z.stripe.aktiv)) m.push('Zahlung: Stripe nicht verbunden (Karte, Apple Pay, Google Pay, Klarna)');
   m.push('AGB-Text und Datenschutzerklärung aus dem Rechtstexte-Dienst einsetzen');
   return m; }
 
@@ -80,6 +84,13 @@ function cardHtml(p){ const im=img(p,0);
   return `<a class="card" href="product.html?id=${encodeURIComponent(p.id)}"><div class="ph">${im?`<img src="${esc(im)}" alt="${esc(p.name)}" loading="lazy" onerror="this.remove()">`:'Foto folgt'}</div>
   <div class="bd">${statusTag(p)}<h3 style="margin-top:10px">${esc(p.name)}</h3><p class="note" style="margin:0 0 10px">${esc(p.kurz)}</p>${p.preis!=null?`<span class="price">${eur(p.preis)}</span>`:''}</div></a>`; }
 
-window.SITE={CHECK,C,F,esc,open,val,eur,prod,img,cart,priceLine,statusTag,cardHtml,mwstHinweis,missingList};
+/* ---------- Zahlungsarten ---------- */
+function payMethods(){ const Z=C.zahlung.methoden||{vorkasse:true}, L=[];
+  if(Z.vorkasse!==false) L.push({id:'vorkasse',name:'Vorkasse per Überweisung',info:'Du bekommst Betrag und Bankverbindung nach der Bestellung.',ok:true});
+  L.push({id:'paypal',name:'PayPal, Kreditkarte, Lastschrift oder Später bezahlen',info:'Sichere Zahlung über PayPal – ein PayPal-Konto ist für Karte und Lastschrift nicht nötig.',ok:!!(Z.paypal&&Z.paypal.clientId)});
+  L.push({id:'stripe',name:'Kreditkarte, Apple Pay, Google Pay, Klarna oder SEPA-Lastschrift',info:'Sichere Zahlung über Stripe.',ok:!!(Z.stripe&&Z.stripe.aktiv)});
+  return L.filter(x=>x.ok||CHECK); }
+function payNames(){ return payMethods().filter(x=>x.ok).map(x=>x.name); }
+window.SITE={CHECK,payMethods,payNames,C,F,esc,open,val,eur,prod,img,cart,priceLine,statusTag,cardHtml,mwstHinweis,missingList};
 document.addEventListener('DOMContentLoaded',chrome);
 })();
