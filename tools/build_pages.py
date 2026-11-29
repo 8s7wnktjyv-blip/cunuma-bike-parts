@@ -97,12 +97,22 @@ def listpage(name, title, eyebrow, h1, lead, filt, extra=""):
 <div class="grid3" id="list" style="margin-top:34px"></div>{extra}</div></section>""",
     f"const S=SITE; const L=S.C.produkte.filter({filt}); document.getElementById('list').innerHTML=L.length?L.map(S.cardHtml).join(''):'<p class=\"note\">Noch keine Produkte.</p>'; const so=document.getElementById('soon'); if(so) so.innerHTML=S.C.produkte.filter(p=>p.status==='bald').map(p=>`<a href=\"product.html?id=${{encodeURIComponent(p.id)}}\"><b>${{S.esc(p.name)}}</b><div class=\"note\">${{S.esc(p.kurz)}}</div></a>`).join('');")
 
-listpage("shop.html", "Shop", "Shop", "Laufräder.", "Von Hand eingespeicht, vermessen und mit Prüfprotokoll. Preise inkl. MwSt.", "p=>p.status!=='bald'",
- """<h2 style="font-size:24px;margin-top:56px">Demnächst</h2><div class="soon" id="soon"></div>""")
+page("shop.html", "Shop — CUNUMA", "Alle Produkte von CUNUMA: Carbon-Laufräder sowie Teile und Zubehör. Preise inkl. MwSt.", """
+<section class="sec"><div class="wrap"><p class="eyebrow">Shop</p><h1 style="font-size:clamp(36px,6vw,72px)">Alle Produkte.</h1><p class="lead">Laufräder, Teile und Zubehör von CUNUMA. Preise inkl. MwSt.</p>
+<nav class="jump"><a href="#laufraeder">Laufräder</a><a href="#teile">Teile &amp; Zubehör</a><a href="#bald">Demnächst</a></nav>
+<h2 id="laufraeder" class="shoph">Laufräder</h2><p class="note">Von Hand eingespeicht, vermessen und mit Prüfprotokoll.</p><div class="grid3" id="l1" style="margin-top:20px"></div>
+<h2 id="teile" class="shoph">Teile &amp; Zubehör</h2><p class="note">Lenkerendstopfen aus eigenem 3D-Druck und Felgen-Decals in deiner Wunschfarbe.</p><div class="grid3" id="l2" style="margin-top:20px"></div>
+<h2 id="bald" class="shoph">Demnächst</h2><div class="soon" id="soon"></div>
+</div></section>""", r"""
+const S=SITE, P=S.C.produkte, on=p=>p.status!=='bald', wheel=p=>p.bereich==='gravel'||p.bereich==='road';
+const fill=(id,L)=>{ const e=document.getElementById(id); e.innerHTML=L.length?L.map(S.cardHtml).join(''):'<p class="note">Gerade nichts verfügbar.</p>'; };
+fill('l1',P.filter(p=>on(p)&&wheel(p))); fill('l2',P.filter(p=>on(p)&&!wheel(p)));
+const B=P.filter(p=>!on(p)); document.getElementById('soon').innerHTML=B.map(p=>`<a href="product.html?id=${encodeURIComponent(p.id)}"><b>${S.esc(p.name)}</b><div class="note">${S.esc(p.kurz)}</div></a>`).join('');
+if(!B.length){ document.getElementById('bald').remove(); document.querySelector('.jump a[href="#bald"]').remove(); }""")
 listpage("gravel.html", "Gravel", "Gravel", "Für Wege, die sich ändern.", "Der CG50: 28 Zoll, 50 mm Felgenhöhe, 30 mm Maulweite innen, 24 Speichen.", "p=>p.bereich==='gravel'")
 listpage("road.html", "Road", "Road", "In Entwicklung.", "Das erste Rennrad-Laufrad folgt nach dem CG50 – gleicher Aufbau, gleiche Prüfung. Daten und Preis veröffentlichen wir, sobald sie feststehen.", "p=>p.bereich==='road'",
  """<div class="box" style="margin-top:30px;max-width:560px"><h3>Benachrichtigen lassen</h3><p class="note">Schreib uns eine kurze E-Mail – wir melden uns, sobald der Rennrad-Laufradsatz verfügbar ist. Wir speichern deine Adresse nur dafür.</p><a class="btn ghost" href="kontakt.html?betreff=Rennrad-Laufradsatz">Per E-Mail vormerken</a></div>""")
-listpage("teile.html", "Teile", "Teile aus dem eigenen 3D-Druck", "Leicht. Dezent. Passend.", "Lenkerendstopfen und Flaschenhalter aus technischem Kunststoff, im eigenen 3D-Druck gefertigt und vor dem Verkauf geprüft.", "p=>p.bereich==='teile'")
+listpage("teile.html", "Teile & Zubehör", "Teile & Zubehör", "Die Details.", "Lenkerendstopfen aus eigenem 3D-Druck und Felgen-Decals in deiner Wunschfarbe.", "p=>p.bereich==='teile'")
 
 # ---------------- Produktseite ----------------
 page("product.html", "Produkt — CUNUMA", "Produktdetails, technische Daten, Sicherheitsangaben und Bestellung.", """

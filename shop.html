@@ -1,15 +1,24 @@
 <!DOCTYPE html>
 <html lang="de"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Shop — CUNUMA</title><meta name="description" content="Von Hand eingespeicht, vermessen und mit Prüfprotokoll. Preise inkl. MwSt.">
+<title>Shop — CUNUMA</title><meta name="description" content="Alle Produkte von CUNUMA: Carbon-Laufräder sowie Teile und Zubehör. Preise inkl. MwSt.">
 <meta name="theme-color" content="#ffffff"><link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
-<meta property="og:title" content="Shop — CUNUMA"><meta property="og:description" content="Von Hand eingespeicht, vermessen und mit Prüfprotokoll. Preise inkl. MwSt."><meta property="og:type" content="website">
-<link rel="stylesheet" href="assets/css/site.css?v=99dbb9bf">
-<script src="assets/js/config.js?v=99dbb9bf"></script><script src="assets/js/site.js?v=99dbb9bf"></script>
+<meta property="og:title" content="Shop — CUNUMA"><meta property="og:description" content="Alle Produkte von CUNUMA: Carbon-Laufräder sowie Teile und Zubehör. Preise inkl. MwSt."><meta property="og:type" content="website">
+<link rel="stylesheet" href="assets/css/site.css?v=d3a0a45e">
+<script src="assets/js/config.js?v=d3a0a45e"></script><script src="assets/js/site.js?v=d3a0a45e"></script>
 </head><body><main id="main">
 
-<section class="sec"><div class="wrap"><p class="eyebrow">Shop</p><h1 style="font-size:clamp(36px,6vw,72px)">Laufräder.</h1><p class="lead">Von Hand eingespeicht, vermessen und mit Prüfprotokoll. Preise inkl. MwSt.</p>
-<div class="grid3" id="list" style="margin-top:34px"></div><h2 style="font-size:24px;margin-top:56px">Demnächst</h2><div class="soon" id="soon"></div></div></section>
+<section class="sec"><div class="wrap"><p class="eyebrow">Shop</p><h1 style="font-size:clamp(36px,6vw,72px)">Alle Produkte.</h1><p class="lead">Laufräder, Teile und Zubehör von CUNUMA. Preise inkl. MwSt.</p>
+<nav class="jump"><a href="#laufraeder">Laufräder</a><a href="#teile">Teile &amp; Zubehör</a><a href="#bald">Demnächst</a></nav>
+<h2 id="laufraeder" class="shoph">Laufräder</h2><p class="note">Von Hand eingespeicht, vermessen und mit Prüfprotokoll.</p><div class="grid3" id="l1" style="margin-top:20px"></div>
+<h2 id="teile" class="shoph">Teile &amp; Zubehör</h2><p class="note">Lenkerendstopfen aus eigenem 3D-Druck und Felgen-Decals in deiner Wunschfarbe.</p><div class="grid3" id="l2" style="margin-top:20px"></div>
+<h2 id="bald" class="shoph">Demnächst</h2><div class="soon" id="soon"></div>
+</div></section>
 </main><script>
-const S=SITE; const L=S.C.produkte.filter(p=>p.status!=='bald'); document.getElementById('list').innerHTML=L.length?L.map(S.cardHtml).join(''):'<p class="note">Noch keine Produkte.</p>'; const so=document.getElementById('soon'); if(so) so.innerHTML=S.C.produkte.filter(p=>p.status==='bald').map(p=>`<a href="product.html?id=${encodeURIComponent(p.id)}"><b>${S.esc(p.name)}</b><div class="note">${S.esc(p.kurz)}</div></a>`).join('');
+
+const S=SITE, P=S.C.produkte, on=p=>p.status!=='bald', wheel=p=>p.bereich==='gravel'||p.bereich==='road';
+const fill=(id,L)=>{ const e=document.getElementById(id); e.innerHTML=L.length?L.map(S.cardHtml).join(''):'<p class="note">Gerade nichts verfügbar.</p>'; };
+fill('l1',P.filter(p=>on(p)&&wheel(p))); fill('l2',P.filter(p=>on(p)&&!wheel(p)));
+const B=P.filter(p=>!on(p)); document.getElementById('soon').innerHTML=B.map(p=>`<a href="product.html?id=${encodeURIComponent(p.id)}"><b>${S.esc(p.name)}</b><div class="note">${S.esc(p.kurz)}</div></a>`).join('');
+if(!B.length){ document.getElementById('bald').remove(); document.querySelector('.jump a[href="#bald"]').remove(); }
 </script>
 </body></html>

@@ -67,7 +67,7 @@ function chrome(){
   ft.innerHTML=`<div class="wrap"><div class="cols">
     <div><a class="logo" href="index.html" style="color:var(--ink)">${LOGO}</a><p style="margin-top:12px">Carbon-Laufräder, von Hand eingespeicht in ${esc(F.plzOrt.replace(/^\d+\s*/,''))}.</p>
       <p>${esc(F.inhaber)}<br>${open(F.strasse)&&!CHECK?'':val(F.strasse)+'<br>'}${esc(F.plzOrt)}${open(F.email)?(CHECK?'<br>'+val(F.email):''):`<br><a href="mailto:${esc(F.email)}" style="display:inline">${esc(F.email)}</a>`}${F.telefon?`<br>${esc(F.telefon)}`:''}</p></div>
-    <div><h4>Produkte</h4><a href="gravel.html">Gravel</a><a href="road.html">Road</a><a href="teile.html">Teile</a><a href="shop.html">Alle Produkte</a></div>
+    <div><h4>Produkte</h4><a href="gravel.html">Gravel</a><a href="road.html">Road</a><a href="teile.html">Teile &amp; Zubehör</a><a href="shop.html">Alle Produkte</a></div>
     <div><h4>Marke</h4><a href="technik.html">Technik &amp; Qualität</a><a href="about.html">Über CUNUMA</a><a href="faq.html">FAQ</a><a href="kontakt.html">Kontakt</a></div>
     <div><h4>Service</h4><a href="versand.html">Versand &amp; Zahlung</a><a href="agb.html">AGB</a><a href="widerruf.html">Widerrufsbelehrung</a><a href="datenschutz.html">Datenschutz</a><a href="impressum.html">Impressum</a></div>
   </div>
