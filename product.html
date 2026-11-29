@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="de"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Produkt — CUNUMA</title><meta name="description" content="Produktdetails, technische Daten, Sicherheitsangaben und Bestellung.">
+<meta name="theme-color" content="#ffffff"><link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<meta property="og:title" content="Produkt — CUNUMA"><meta property="og:description" content="Produktdetails, technische Daten, Sicherheitsangaben und Bestellung."><meta property="og:type" content="website">
+<link rel="stylesheet" href="assets/css/site.css">
+<script src="assets/js/config.js"></script><script src="assets/js/site.js"></script>
+</head><body><main id="main">
+
+<section class="sec"><div class="wrap" id="pd"><p class="note">Produkt wird geladen …</p></div></section>
+</main><script>
+
+const S=SITE, id=new URLSearchParams(location.search).get('id')||'cunuma-g50', p=S.prod(id), el=document.getElementById('pd');
+if(!p){ el.innerHTML='<h1 style="font-size:40px">Produkt nicht gefunden</h1><a class="btn" href="shop.html">Zum Shop</a>'; }
+else{
+  document.title=p.name+' — CUNUMA';
+  const pics=(p.bilder||[]).map((b,i)=>S.img(p,i)).filter(Boolean);
+  const sh=p.sicherheit;
+  const canBuy=p.preis!=null&&p.status==='lieferbar';
+  el.innerHTML=`<div class="grid2" style="align-items:start">
+   <div>${pics.length?pics.map((u,i)=>`<div class="hero-img" style="margin-bottom:12px"><img src="${S.esc(u)}" alt="${S.esc(p.name)} – Bild ${i+1}" ${i?'loading="lazy"':''} onerror="this.parentNode.remove()"></div>`).join(''):'<div class="hero-img" style="aspect-ratio:4/3;display:grid;place-items:center;color:#888">Foto folgt</div>'}</div>
+   <div><p class="eyebrow">${S.esc(p.bereich==='teile'?'Teile':p.bereich.toUpperCase())}</p><h1 style="font-size:clamp(32px,5vw,52px)">${S.esc(p.name)}</h1><p class="lead" style="font-size:18px">${S.esc(p.kurz)}</p>
+    <div style="margin:18px 0">${S.priceLine(p)}</div>${S.statusTag(p)}
+    <p>${S.esc(p.text)}</p>
+    ${p.optionen?`<label>${S.esc(p.optionen.titel)}</label><div class="opt">${p.optionen.werte.map((w,i)=>`<label><input type="radio" name="opt" value="${S.esc(w)}" ${i?'':'checked'}><span>${S.esc(w)}</span></label>`).join('')}</div>`:''}
+    ${canBuy?`<p class="note" style="margin-top:16px">Lieferzeit: ${S.val(S.C.versand.lieferzeit)}</p><div class="btns"><button class="btn" id="add">In den Warenkorb</button><a class="btn ghost" href="warenkorb.html">Zum Warenkorb</a></div><p class="note" id="added" hidden>Im Warenkorb.</p>`:`<div class="btns"><a class="btn ghost" href="kontakt.html?betreff=${encodeURIComponent(p.name)}">Bei Verfügbarkeit benachrichtigen</a></div>`}
+   </div></div>
+   ${p.daten&&p.daten.length?`<div class="grid2" style="margin-top:50px;align-items:start"><div><h2 style="font-size:26px">Technische Daten</h2><table class="spec">${p.daten.map(([k,v])=>`<tr><td>${S.esc(k)}</td><td>${S.val(v)}</td></tr>`).join('')}</table><p class="note">Alle Angaben nach Herstellerangabe.</p></div>
+   <div>${p.lieferumfang?`<h2 style="font-size:26px">Lieferumfang</h2><ul>${p.lieferumfang.map(x=>`<li>${S.esc(x)}</li>`).join('')}</ul>`:''}
+   ${sh?`<h2 style="font-size:26px;margin-top:26px">Sicherheit &amp; Grenzwerte</h2><table class="spec">
+     <tr><td>Max. Systemgewicht (Fahrer, Rad, Gepäck)</td><td>${S.val(sh.systemgewicht)}</td></tr>
+     <tr><td>Max. Reifendruck</td><td>${S.val(sh.reifendruck)}</td></tr><tr><td>Empfohlene Reifenbreite</td><td>${S.val(sh.reifenbreite)}</td></tr>
+     <tr><td>Tubeless-ready</td><td>${S.val(sh.tubeless)}</td></tr></table><p class="note">${S.esc(sh.hinweis)}</p>
+     <p class="note"><b>Hersteller:</b> ${S.esc(S.F.marke)}, ${S.esc(S.F.inhaber)}, ${S.val(S.F.strasse)}, ${S.esc(S.F.plzOrt)}, ${S.val(S.F.email)}</p>`:''}</div></div>`:''}`;
+  const b=document.getElementById('add'); if(b) b.onclick=()=>{ const o=(document.querySelector('input[name=opt]:checked')||{}).value||''; S.cart.add(p.id,o,1); document.getElementById('added').hidden=false; };
+}
+</script>
+</body></html>

@@ -1,39 +1,29 @@
-# CUNUMA
+# CUNUMA – Website
 
-Öffentliche Website der Premium-Marke CUNUMA für Carbon-Laufräder (Road und Gravel).
+Statische Website (HTML, CSS, JavaScript) – läuft kostenlos auf GitHub Pages, ohne Build-Schritt.
 
-Die Anwendung läuft mit TanStack Start, React, TypeScript und Tailwind CSS. Next.js ist in dieser Veröffentlichung nicht im Einsatz: Build und Hosting sind auf TanStack Start ausgelegt. Inhalt, Seiten und Funktionen entsprechen dem Markenauftrag.
+## Das Wichtigste: eine Datei für alle Daten
+`assets/js/config.js` – Firmendaten, Bankverbindung, Versand, Lieferzeit, Produkte, Preise, Sicherheitsangaben.
+- Alles, was mit `EINTRAGEN` beginnt, ist noch offen. Die Seite zeigt dort gelb „wird ergänzt“.
+- Unten auf jeder Seite listet der **Startklar-Check**, was vor dem Verkauf noch fehlt.
+- `shopOpen: true` erst setzen, wenn das Gewerbe angemeldet ist und der Check leer ist. Bis dahin ist der Bestellknopf gesperrt.
+- Bearbeiten am iPhone: GitHub → `assets/js/config.js` → Stift-Symbol → ändern → „Commit changes“.
 
-## Lokal starten
+## Bestellung
+Warenkorb im Browser; „Zahlungspflichtig bestellen“ öffnet das E-Mail-Programm mit der fertigen Bestellung an die Shop-Adresse.
+Zahlung per Vorkasse/Überweisung. Kein Zahlungsdienst, keine Datenbank, keine Cookies.
 
-```bash
-npm install
-npm run dev
-```
+## Bilder
+Echte Produktfotos liegen noch bei FreeMilk (`produktBildQuelle` in config.js). Fotos nach `assets/img/` hochladen
+(gleiche Dateinamen: `g50.jpg`, `g50-felge.png`, `g50-naben.jpg`) und `produktBildQuelle: ''` setzen.
+Bilder mit „Symbolbild“ sind Visualisierungen, nicht das Produkt.
 
-Die Entwicklungsumgebung horcht auf Port 8080.
+## Rechtstexte
+Widerrufsbelehrung nach gesetzlichem Muster. AGB und Datenschutz sind vorläufig und werden vor dem Verkauf
+durch einen geprüften Rechtstexte-Dienst ersetzt.
 
-```bash
-npm run typecheck
-npm run build
-```
+## Seiten neu erzeugen
+Texte der Seiten stehen in `tools/build_pages.py` → `python3 tools/build_pages.py`.
 
-## Seiten
-
-- Start, Road, Gravel, Produktdetails
-- Technologie, Über CUNUMA, Kontakt, FAQ
-- Impressum und Datenschutz (mit Platzhaltern, rechtlich zu prüfen)
-- Konfigurator und Anfrageliste
-- Checkout ohne Zahlung
-
-## Ehrliche Grenzen
-
-Maße, Gewichte, Naben, Speichen, Zertifikate und Firmendaten sind Platzhalter, solange sie nicht bestätigt sind. Das Kontaktformular sendet nichts an einen Server. Es gibt keine simulierte Zahlung.
-
-## Veröffentlichung
-
-Firmendaten, eine echte Kontaktadresse und ein Zahlungsanbieter werden eingesetzt, bevor ein Shop öffnet. Hosting-Anbieter, E-Mail-Dienst und Analyse bleiben in der Datenschutzerklärung als Platzhalter, bis sie feststehen.
-
-## Repository
-
-Quellstand für [cunuma-bike-parts](https://github.com/8s7wnktjyv-blip/cunuma-bike-parts).
+## Ältere Version
+Die frühere TanStack-Version liegt im Branch `tanstack-version`.

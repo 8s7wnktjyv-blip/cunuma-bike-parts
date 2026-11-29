@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="de"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Warenkorb — CUNUMA</title><meta name="description" content="Warenkorb und Bestellung bei CUNUMA.">
+<meta name="theme-color" content="#ffffff"><link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<meta property="og:title" content="Warenkorb — CUNUMA"><meta property="og:description" content="Warenkorb und Bestellung bei CUNUMA."><meta property="og:type" content="website">
+<link rel="stylesheet" href="assets/css/site.css">
+<script src="assets/js/config.js"></script><script src="assets/js/site.js"></script>
+</head><body><main id="main">
+
+<section class="sec"><div class="wrap"><h1 style="font-size:clamp(34px,5vw,56px)">Warenkorb</h1><div id="cart"></div></div></section>
+</main><script>
+
+const S=SITE, C=S.C, F=S.F, el=document.getElementById('cart');
+function render(){
+  const T=S.cart.totals();
+  if(!T.items.length){ el.innerHTML='<p class="lead">Dein Warenkorb ist leer.</p><div class="btns"><a class="btn" href="shop.html">Zum Shop</a></div>'; return; }
+  el.innerHTML=`<div class="grid2" style="align-items:start;gap:46px">
+  <div>${T.items.map((x,i)=>{ const p=S.prod(x.id), u=S.img(p,0); return `<div class="line">${u?`<img src="${S.esc(u)}" alt="" onerror="this.remove()">`:'<div class="ph"></div>'}
+    <div><b>${S.esc(p.name)}</b>${x.opt?`<div class="note">${S.esc(x.opt)}</div>`:''}<div class="qty" style="margin-top:8px"><button data-m="${i}" aria-label="weniger">−</button><span>${x.qty}</span><button data-p="${i}" aria-label="mehr">+</button></div>
+    <button class="note" data-d="${i}" style="background:none;border:0;text-decoration:underline;cursor:pointer;margin-left:10px">entfernen</button></div><b>${S.eur(p.preis*x.qty)}</b></div>`; }).join('')}
+   <h2 style="font-size:24px;margin-top:36px">Deine Angaben</h2>
+   <form id="f" novalidate>
+    <label for="n">Vor- und Nachname *</label><input id="n" autocomplete="name" required>
+    <label for="e">E-Mail *</label><input id="e" type="email" autocomplete="email" required>
+    <label for="s">Straße und Hausnummer *</label><input id="s" autocomplete="street-address" required>
+    <label for="o">PLZ und Ort *</label><input id="o" autocomplete="postal-code" required placeholder="z. B. 91054 Erlangen">
+    <label for="t">Telefon (freiwillig, für Rückfragen zur Lieferung)</label><input id="t" type="tel" autocomplete="tel">
+    <label for="a">Anmerkung (freiwillig)</label><textarea id="a"></textarea>
+    <p class="note">Lieferung nur innerhalb ${S.esc(C.versand.land)}s.</p>
+   </form></div>
+  <div class="box" style="position:sticky;top:80px"><h2 style="font-size:22px">Bestellübersicht</h2>
+   <table class="sum" style="width:100%">${T.items.map(x=>{ const p=S.prod(x.id); return `<tr><td>${x.qty} × ${S.esc(p.name)}${x.opt?` (${S.esc(x.opt)})`:''}</td><td>${S.eur(p.preis*x.qty)}</td></tr>`; }).join('')}
+   <tr><td>Zwischensumme</td><td>${S.eur(T.sub)}</td></tr><tr><td>Versand (${S.esc(C.versand.dienst)}, ${S.esc(C.versand.land)})</td><td>${S.eur(T.ship)}</td></tr>
+   <tr class="total"><td>Gesamtpreis</td><td>${S.eur(T.total)}</td></tr>
+   <tr><td class="note">${F.kleinunternehmer?S.mwstHinweis():'darin enthalten 19 % MwSt.'}</td><td class="note">${F.kleinunternehmer?'':S.eur(T.mwst)}</td></tr></table>
+   <p class="note">Zahlung: ${S.esc(C.zahlung.art)} innerhalb von ${C.zahlung.frist} Tagen. Lieferzeit: ${S.val(C.versand.lieferzeit)}.</p>
+   <label class="check"><input type="checkbox" id="agb"> <span>Ich habe die <a href="agb.html" target="_blank">AGB</a> gelesen und akzeptiere sie. *</span></label>
+   <p class="note">Informationen zum <a href="widerruf.html" target="_blank">Widerrufsrecht</a> und zum <a href="datenschutz.html" target="_blank">Datenschutz</a>.</p>
+   <button class="btn" id="buy" style="width:100%;margin-top:8px" ${C.shopOpen?'':'disabled'}>Zahlungspflichtig bestellen</button>
+   <p class="note" id="msg">${C.shopOpen?'':'Der Shop öffnet in Kürze – Bestellen ist noch nicht möglich.'}</p>
+   <p class="note">Nach dem Klick öffnet sich dein E-Mail-Programm mit der fertigen Bestellung. Erst mit dem Absenden der E-Mail ist die Bestellung bei uns. Du bekommst eine Bestätigung mit Bankverbindung.</p>
+  </div></div>`;
+  el.querySelectorAll('[data-m]').forEach(b=>b.onclick=()=>{ S.cart.qty(+b.dataset.m,-1); render(); });
+  el.querySelectorAll('[data-p]').forEach(b=>b.onclick=()=>{ S.cart.qty(+b.dataset.p,1); render(); });
+  el.querySelectorAll('[data-d]').forEach(b=>b.onclick=()=>{ S.cart.del(+b.dataset.d); render(); });
+  document.getElementById('buy').onclick=buy;
+}
+function buy(){
+  const msg=document.getElementById('msg'), v=id=>document.getElementById(id).value.trim();
+  if(!C.shopOpen){ msg.textContent='Der Shop ist noch nicht geöffnet.'; return; }
+  if(!v('n')||!/^\S+@\S+\.\S+$/.test(v('e'))||!v('s')||!v('o')){ msg.textContent='Bitte Name, gültige E-Mail und Lieferadresse ausfüllen.'; return; }
+  if(!document.getElementById('agb').checked){ msg.textContent='Bitte die AGB bestätigen.'; return; }
+  const T=S.cart.totals(), d=new Date(), nr='CU-'+d.toISOString().slice(0,10).replace(/-/g,'')+'-'+Math.random().toString(36).slice(2,6).toUpperCase();
+  const lines=T.items.map(x=>{ const p=S.prod(x.id); return `${x.qty} x ${p.name}${x.opt?' ('+x.opt+')':''} – ${S.eur(p.preis*x.qty)}`; });
+  const body=[`Bestellung ${nr}`,'',...lines,'',`Zwischensumme: ${S.eur(T.sub)}`,`Versand: ${S.eur(T.ship)}`,`Gesamtpreis: ${S.eur(T.total)} (${F.kleinunternehmer?'ohne USt.':'inkl. '+S.eur(T.mwst)+' MwSt.'})`,`Zahlung: ${C.zahlung.art}`,'',`Name: ${v('n')}`,`E-Mail: ${v('e')}`,`Adresse: ${v('s')}, ${v('o')}`,v('t')?`Telefon: ${v('t')}`:'',v('a')?`Anmerkung: ${v('a')}`:'','',`AGB akzeptiert: ja (${d.toLocaleString('de-DE')})`].filter(x=>x!==null).join('\n');
+  try{ sessionStorage.setItem('cunuma:last',JSON.stringify({nr,total:T.total,body})); }catch(e){}
+  location.href=`mailto:${encodeURIComponent(F.email)}?subject=${encodeURIComponent('Bestellung '+nr)}&body=${encodeURIComponent(body)}`;
+  setTimeout(()=>{ S.cart.clear(); location.href='danke.html'; },1200);
+}
+render();
+</script>
+</body></html>

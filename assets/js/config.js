@@ -1,0 +1,90 @@
+/* =====================================================================
+   CUNUMA – ALLE DATEN AN EINER STELLE
+   Hier trägst du Firmendaten, Preise, Versand und Sicherheitsangaben ein.
+   Alles, was mit "EINTRAGEN" beginnt, ist noch offen: Die Seite zeigt dann
+   "wird ergänzt" und der Startklar-Check (unten auf jeder Seite) listet es auf.
+   Bearbeiten geht auch am iPhone: GitHub → Datei öffnen → Stift-Symbol.
+   ===================================================================== */
+window.CUNUMA = {
+
+  /* Shop geöffnet? Erst auf true stellen, wenn das Gewerbe angemeldet ist
+     und der Startklar-Check nichts mehr meldet. Bis dahin ist Bestellen gesperrt. */
+  shopOpen: false,
+
+  firma: {
+    marke: 'CUNUMA',
+    inhaber: 'Dominik Böhm',
+    strasse: 'EINTRAGEN Straße und Hausnummer',
+    plzOrt: '91080 Uttenreuth',
+    land: 'Deutschland',
+    email: 'EINTRAGEN E-Mail',
+    telefon: '',                       // leer lassen = wird nicht angezeigt
+    ustId: '',                         // USt-IdNr., falls vorhanden
+    kleinunternehmer: false            // false = Preise inkl. 19 % MwSt.
+  },
+
+  zahlung: {
+    art: 'Vorkasse per Überweisung',
+    kontoinhaber: 'Dominik Böhm',
+    iban: 'EINTRAGEN IBAN',
+    bic: '',
+    bank: 'EINTRAGEN Bank',
+    frist: 7                           // Tage bis zur Zahlung
+  },
+
+  versand: {
+    land: 'Deutschland',
+    dienst: 'DHL',
+    laufradFrei: true,                 // Laufradsätze versandkostenfrei
+    kleinteilePreis: 3.95,             // Versand nur Kleinteile (brutto)
+    frei_ab: 50,                       // ab diesem Warenwert versandkostenfrei
+    lieferzeit: 'EINTRAGEN Lieferzeit, z. B. 3–5 Werktage nach Zahlungseingang'
+  },
+
+  /* Bilder der echten Produkte liegen noch bei FreeMilk.
+     Sobald du sie in diesen Ordner hochlädst (assets/img/), hier '' eintragen. */
+  produktBildQuelle: 'https://cunuma-vbjv.freemilk.app/assets/img/',
+
+  produkte: [
+    {
+      id: 'cunuma-g50', name: 'CUNUMA G50 Laufradsatz', bereich: 'gravel', preis: 790.00,
+      status: 'lieferbar',             // lieferbar | bald | ausverkauft
+      bestand: 2,
+      kurz: '28 Zoll. 50 Millimeter. 36 Zähne.',
+      text: 'Der G50 ist das erste Laufrad von CUNUMA: Carbonfelge mit 50 Millimetern Höhe, 30 Millimetern Maulweite und 36 Millimetern Außenbreite, 24 Speichen und ein 36T-Ratchet-Freilauf – für Gravel, für lange Tage und für Untergründe, die sich ändern.',
+      bilder: ['g50.jpg', 'g50-felge.png', 'g50-naben.jpg'],
+      optionen: { titel: 'Freilaufkörper', werte: ['SRAM XDR', 'Shimano Micro Spline', 'Shimano HG'] },
+      daten: [
+        ['Laufradgröße', '28 Zoll (700C)'], ['Felgenhöhe', '50 mm'], ['Maulweite innen', '30 mm'],
+        ['Außenbreite', '36 mm'], ['Speichen', '24 je Laufrad'], ['Gewicht Satz', '1.410 g (Herstellerangabe)'],
+        ['Freilauf', '36T Ratchet'], ['Freilaufkörper', 'XDR / Micro Spline / HG'], ['Felge', 'Carbon'], ['Bremse', 'nur Scheibenbremse']
+      ],
+      lieferumfang: ['Laufrad vorne und hinten', 'gewählter Freilaufkörper', 'Tubeless-Ventile', 'deutsche Anleitung und Prüfprotokoll mit Seriennummer'],
+      sicherheit: {
+        systemgewicht: 'EINTRAGEN max. Systemgewicht in kg (Prüfbericht Felge)',
+        reifendruck: 'EINTRAGEN max. Reifendruck in bar (Prüfbericht Felge)',
+        reifenbreite: 'EINTRAGEN empfohlene Reifenbreite in mm',
+        tubeless: 'EINTRAGEN ja/nein',
+        hinweis: 'Nur für Scheibenbremsen. Vor der ersten Fahrt die Anleitung lesen; Reifendruck und Systemgewicht nicht überschreiten.'
+      }
+    },
+    {
+      id: 'cunuma-road', name: 'CUNUMA Rennrad-Laufradsatz', bereich: 'road', preis: null,
+      status: 'bald', kurz: 'In Entwicklung.',
+      text: 'Das erste ROAD-Laufrad folgt nach dem G50 – gleicher Aufbau, gleiche Prüfung. Daten und Preis veröffentlichen wir, sobald sie feststehen.',
+      bilder: [], daten: []
+    },
+    {
+      id: 'cunuma-endstopfen', name: 'Lenkerendstopfen (Paar)', bereich: 'teile', preis: 8.00,
+      status: 'bald', kurz: 'Leicht, mattschwarz, aus dem 3D-Drucker.',
+      text: 'Lenkerendstopfen für Rennrad- und Gravellenker, gefertigt im eigenen 3D-Druck aus technischem Kunststoff. Jedes Modell vor dem Verkauf auf festen Sitz geprüft.',
+      bilder: [], daten: [['Material', 'EINTRAGEN Material'], ['Gewicht', 'EINTRAGEN g je Paar'], ['Passend für', 'EINTRAGEN Lenker-Innendurchmesser']]
+    },
+    {
+      id: 'cunuma-flaschenhalter', name: 'Flaschenhalter', bereich: 'teile', preis: 19.99,
+      status: 'bald', kurz: 'Dezent, leicht, aus dem 3D-Drucker.',
+      text: 'Flaschenhalter aus technischem Kunststoff, im eigenen 3D-Druck gefertigt. Vor dem Verkauf unter Vibration und Wärme geprüft.',
+      bilder: [], daten: [['Material', 'EINTRAGEN Material'], ['Gewicht', 'EINTRAGEN g'], ['Flaschen', 'Standard-Trinkflaschen 74 mm']]
+    }
+  ]
+};

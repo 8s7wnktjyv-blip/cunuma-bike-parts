@@ -1,0 +1,15 @@
+<!DOCTYPE html>
+<html lang="de"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Gravel — CUNUMA</title><meta name="description" content="Der G50: 28 Zoll, 50 mm Felgenhöhe, 30 mm Maulweite innen, 24 Speichen.">
+<meta name="theme-color" content="#ffffff"><link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<meta property="og:title" content="Gravel — CUNUMA"><meta property="og:description" content="Der G50: 28 Zoll, 50 mm Felgenhöhe, 30 mm Maulweite innen, 24 Speichen."><meta property="og:type" content="website">
+<link rel="stylesheet" href="assets/css/site.css">
+<script src="assets/js/config.js"></script><script src="assets/js/site.js"></script>
+</head><body><main id="main">
+
+<section class="sec"><div class="wrap"><p class="eyebrow">Gravel</p><h1 style="font-size:clamp(36px,6vw,72px)">Für Wege, die sich ändern.</h1><p class="lead">Der G50: 28 Zoll, 50 mm Felgenhöhe, 30 mm Maulweite innen, 24 Speichen.</p>
+<div class="grid3" id="list" style="margin-top:34px"></div></div></section>
+</main><script>
+const S=SITE; const L=S.C.produkte.filter(p=>p.bereich==='gravel'); document.getElementById('list').innerHTML=L.length?L.map(S.cardHtml).join(''):'<p class="note">Noch keine Produkte.</p>';
+</script>
+</body></html>
