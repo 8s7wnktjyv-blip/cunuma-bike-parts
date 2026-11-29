@@ -33,7 +33,7 @@ page("index.html", "CUNUMA — Carbon-Laufräder für Road & Gravel | Engineered
 <section class="sec"><div class="wrap">
   <h2>Zwei Disziplinen.<br>Eine Konstruktionssprache.</h2><a class="more" href="shop.html">Alle Laufräder <span aria-hidden="true">→</span></a>
   <div class="worlds">
-    <a href="road.html"><img src="https://cunuma-vbjv.freemilk.app/assets/img/road-rider.jpg" onerror="this.onerror=null;this.src='assets/img/rider.jpg'" alt="Rennradfahrer auf der Straße" loading="lazy"><div><b>ROAD</b><p>In Entwicklung: Das erste Road-Laufrad folgt. Die Konstruktionslogik des CG50 ist die Grundlage.</p><span>Laufräder ansehen →</span></div></a>
+    <a href="road.html"><img src="assets/img/road-rider.jpg" alt="Rennradfahrer mit CUNUMA-Laufrädern auf der Landstraße" loading="lazy"><div><b>ROAD</b><p>In Entwicklung: Das erste Road-Laufrad folgt. Die Konstruktionslogik des CG50 ist die Grundlage.</p><span>Laufräder ansehen →</span></div></a>
     <a href="gravel.html"><img src="https://cunuma-vbjv.freemilk.app/assets/img/gravel-rider.jpg" onerror="this.onerror=null;this.src='assets/img/gravel.jpg'" alt="Gravelfahrer in den Bergen" loading="lazy"><div><b>GRAVEL</b><p>Der CG50: 28 Zoll, 50 mm Felgenhöhe, 30 mm Maulweite, 24 Loch. Das erste Laufrad von CUNUMA.</p><span>Laufräder ansehen →</span></div></a>
   </div>
 </div></section>
@@ -76,7 +76,7 @@ page("index.html", "CUNUMA — Carbon-Laufräder für Road & Gravel | Engineered
   </div>
 </div></section>
 
-<section class="band tall"><img src="https://cunuma-vbjv.freemilk.app/assets/img/road-rider.jpg" onerror="this.onerror=null;this.src='assets/img/rider.jpg'" alt="Rennradfahrer auf einer Küstenstraße" loading="lazy"><div class="wrap">
+<section class="band tall"><img src="assets/img/rider.jpg" alt="Rennradfahrer auf einer Küstenstraße" loading="lazy"><div class="wrap">
   <h2 style="font-size:clamp(30px,5vw,56px)">Ein gutes Laufrad fällt nicht auf.<br>Es arbeitet.</h2>
   <p class="lead">CUNUMA – Engineered for the Ride.</p>
   <div class="btns"><a class="btn" style="background:#fff;color:#111;border-color:#fff" href="shop.html">Laufräder entdecken</a><a class="btn ghost" href="about.html">Über CUNUMA</a></div>
@@ -340,7 +340,7 @@ const S=SITE, F=S.F, C=S.C;
 document.getElementById('ds').innerHTML=`<h2>Verantwortlicher</h2><p>${S.esc(F.inhaber)}, ${S.val(F.strasse)}, ${S.esc(F.plzOrt)}, E-Mail: ${S.val(F.email)}</p>
 <h2>Hosting</h2><p>Diese Website wird über GitHub Pages (GitHub Inc., USA) bereitgestellt. Beim Aufruf verarbeitet der Anbieter technisch notwendige Daten wie IP-Adresse und Zeitpunkt (Art. 6 Abs. 1 lit. f DSGVO).</p>
 ${C.produktBildQuelle?`<p>Produktbilder werden derzeit von einem weiteren Server geladen (${S.esc(new URL(C.produktBildQuelle).host)}); dabei wird deine IP-Adresse an diesen Anbieter übertragen.</p>`:''}
-<p>Einige Bilder der Startseite werden von cunuma-vbjv.freemilk.app geladen; dabei wird deine IP-Adresse an diesen Anbieter übertragen.</p>
+<p>Ein Bild der Startseite wird von cunuma-vbjv.freemilk.app geladen; dabei wird deine IP-Adresse an diesen Anbieter übertragen.</p>
 ${(C.zahlung.methoden||{}).paypal&&C.zahlung.methoden.paypal.clientId?`<h2>Zahlung mit PayPal</h2><p>Wählst du PayPal (auch Karte, Lastschrift oder Später bezahlen über PayPal), werden die Zahlungsdaten sowie Name, Adresse, E-Mail und Bestellinhalt an PayPal (Europe) S.à r.l. et Cie, S.C.A., 22–24 Boulevard Royal, L-2449 Luxemburg übermittelt. Erst bei Auswahl dieser Zahlungsart wird das PayPal-Skript geladen. Rechtsgrundlage: Art. 6 Abs. 1 lit. b DSGVO. Datenschutzhinweise von PayPal: paypal.com/de/legalhub/privacy-full.</p>`:''}
 ${(C.zahlung.methoden||{}).stripe&&C.zahlung.methoden.stripe.aktiv?`<h2>Zahlung mit Stripe</h2><p>Wählst du Kreditkarte, Apple Pay, Google Pay, Klarna oder SEPA-Lastschrift, wirst du zur Zahlungsseite von Stripe Payments Europe, Ltd., 1 Grand Canal Street Lower, Dublin 2, Irland weitergeleitet. Stripe verarbeitet dort deine Zahlungs- und Lieferdaten. Rechtsgrundlage: Art. 6 Abs. 1 lit. b DSGVO. Datenschutzhinweise: stripe.com/de/privacy.</p>`:''}
 <h2>Keine Cookies, kein Tracking</h2><p>Wir setzen keine Cookies und keine Analyse- oder Werbedienste ein. Der Warenkorb wird nur in deinem Browser gespeichert (localStorage) und nicht an uns übertragen.</p>

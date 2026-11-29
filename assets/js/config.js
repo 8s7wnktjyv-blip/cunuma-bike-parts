@@ -73,7 +73,7 @@ window.CUNUMA = {
       stripe: { 'SRAM XDR': '', 'Shimano Micro Spline': '', 'Shimano HG': '' },  // Stripe-Payment-Links je Freilaufkörper
       kurz: '28 Zoll. 50 Millimeter. 36 Zähne.',
       text: 'Der CG50 ist das erste Laufrad von CUNUMA: Carbonfelge mit 50 Millimetern Höhe, 30 Millimetern Maulweite und 36 Millimetern Außenbreite, 24 Speichen und ein 36T-Ratchet-Freilauf – für Gravel, für lange Tage und für Untergründe, die sich ändern.',
-      bilder: ['g50.jpg', 'g50-felge.jpg', 'g50-naben.jpg'],
+      bilder: ['g50.jpg', 'cg50-hinterrad.jpg', 'cg50-vorderrad.jpg', 'g50-naben.jpg'],
       optionen: { titel: 'Freilaufkörper', werte: ['SRAM XDR', 'Shimano Micro Spline', 'Shimano HG'] },
       daten: [
         ['Laufradgröße', '28 Zoll (700C)'], ['Felgenhöhe', '50 mm'], ['Maulweite innen', '30 mm'],
