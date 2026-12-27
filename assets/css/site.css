@@ -713,3 +713,13 @@ img{max-width:100%}
 .worlds p{max-width:100%;font-size:15px;line-height:1.55;overflow-wrap:break-word}
 .worlds a:nth-child(2) img{object-position:center center}
 @media(max-width:600px){.worlds div{padding:20px}.worlds p{font-size:14.5px}}
+
+/* Kacheln: Bild komplett oben, Text darunter */
+.worlds a{display:flex;flex-direction:column;aspect-ratio:auto;min-height:0;background:#111}
+.worlds a::after{display:none}
+.worlds img{position:relative;inset:auto;width:100%;height:auto;aspect-ratio:16/10;object-fit:cover;flex:none}
+.worlds a:nth-child(2) img{object-position:center center}
+.worlds div{position:relative;left:auto;right:auto;bottom:auto;width:100%;padding:22px 24px 26px;background:#111}
+.worlds p{max-width:100%}
+.worlds img{clip-path:none!important;opacity:1!important;filter:none!important}
+.worlds a{opacity:1!important;transform:none!important;clip-path:none!important}
