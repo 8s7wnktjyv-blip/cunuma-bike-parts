@@ -29,64 +29,79 @@ def page(name, title, desc, body, script=""):
     s = HEAD.format(title=title, desc=desc, VER=VER, canonical=canonical, robots=robots) + body + FOOT.format(script=("<script>\n" + script + "\n</script>\n") if script else "")
     open(os.path.join(ROOT, name), "w", encoding="utf-8").write(s)
 
-# ---------------- Startseite (Aufbau wie die FreeMilk-Seite) ----------------
+# ---------------- Startseite (Design-Paket) ----------------
 page("index.html", "CUNUMA — Carbon-Laufräder für Road & Gravel | Engineered for the Ride", "Der CUNUMA CG50: Carbon-Laufradsatz für Gravel, 28 Zoll, 50 mm Felgenhöhe, 30 mm Maulweite innen, 24 Loch, 36T-Ratchet-Freilauf, 1.410 g.", """
-<section class="sec"><div class="wrap grid2">
-  <div><h1>ENGINEERED<br>FOR THE RIDE.</h1>
-  <p class="lead">Performance beginnt bei jedem Detail.</p>
-  <p class="note" style="font-size:15px">CUNUMA CG50 · 28 Zoll · 50 mm Felgenhöhe<br>30 mm Maulweite · 24 Loch · <span id="heroprice"></span></p>
-  <div class="btns"><a class="btn" href="shop.html">Laufräder entdecken</a><a class="btn ghost" href="technik.html">So bauen wir</a></div></div>
-  <div class="photo"><img src="assets/img/g50.jpg" alt="CUNUMA CG50 Laufradsatz, Vorder- und Hinterrad auf weißem Grund" fetchpriority="high" decoding="async"></div>
-</div></section>
+<section class="hero2">
+  <div class="bg"><img src="assets/img/road-rider.jpg" alt="" fetchpriority="high" decoding="async"></div>
+  <div class="wrap">
+    <p class="eyebrow">CUNUMA CG50 · Gravel</p>
+    <h1>Engineered<br>for the <em>Ride.</em></h1>
+    <p class="lead">Carbon-Laufräder, von Hand eingespeicht und vermessen. Kein Lautsprecher-Design – ein Satz, der arbeitet, wenn der Untergrund wechselt.</p>
+    <div class="btns"><a class="btn" href="product.html?id=cunuma-g50">CG50 ansehen</a><a class="btn ghost" href="technik.html">So bauen wir</a></div>
+    <p class="heroprice">CUNUMA CG50 · <b><span id="heroprice"></span></b> inkl. MwSt., versandkostenfrei in Deutschland</p>
+    <div class="specbar">
+      <div><b>50<small> mm</small></b><span>Felgenhöhe</span></div>
+      <div><b>30<small> mm</small></b><span>Maulweite innen</span></div>
+      <div><b>1.410<small> g</small></b><span>Gewicht Satz</span></div>
+      <div><b>36<small>T</small></b><span>Ratchet-Freilauf</span></div>
+    </div>
+  </div>
+</section>
 
 <section class="sec"><div class="wrap">
-  <h2>Zwei Disziplinen.<br>Eine Konstruktionssprache.</h2><a class="more" href="shop.html">Alle Laufräder <span aria-hidden="true">→</span></a>
+  <p class="eyebrow">Zwei Disziplinen</p>
+  <h2>Eine Konstruktionssprache.</h2><a class="more" href="shop.html">Alle Laufräder <span aria-hidden="true">→</span></a>
   <div class="worlds">
-    <a href="road.html"><img src="assets/img/road-rider.jpg" alt="Rennradfahrer mit CUNUMA-Laufrädern auf der Landstraße" loading="lazy"><div><b>ROAD</b><p>In Entwicklung: Das erste Road-Laufrad folgt. Die Konstruktionslogik des CG50 ist die Grundlage.</p><span>Laufräder ansehen →</span></div></a>
+    <a href="road.html"><img src="assets/img/road-rider.jpg" alt="Rennradfahrer mit CUNUMA-Laufrädern auf der Landstraße" loading="lazy" decoding="async"><div><b>ROAD</b><p>In Entwicklung: Das erste Road-Laufrad folgt. Die Konstruktionslogik des CG50 ist die Grundlage.</p><span>Laufräder ansehen →</span></div></a>
     <a href="gravel.html"><img src="assets/img/gravel.jpg" alt="" loading="lazy" decoding="async"><div><b>GRAVEL</b><p>Der CG50: 28 Zoll, 50 mm Felgenhöhe, 30 mm Maulweite, 24 Loch. Das erste Laufrad von CUNUMA.</p><span>Laufräder ansehen →</span></div></a>
   </div>
 </div></section>
 
 <section class="sec dark"><div class="wrap">
-  <h2>Was ein Laufrad ausmacht.</h2><p class="lead">Felge und Nabe: die zwei Teile, an denen bei CUNUMA jede Entscheidung hängt.</p>
+  <p class="eyebrow">Felge &amp; Nabe</p>
+  <h2>Was ein Laufrad ausmacht.</h2><p class="lead">Die zwei Teile, an denen bei CUNUMA jede Entscheidung hängt.</p>
   <div class="studio">
-    <figure><img src="assets/img/g50-felge.jpg" alt="CUNUMA Carbonfelge" loading="lazy"><figcaption><b>Felge</b> · Carbon, 50 mm</figcaption></figure>
-    <figure><img src="assets/img/g50-naben.jpg" alt="CUNUMA Naben vorne und hinten" loading="lazy"><figcaption><b>Nabe</b> · 36T Ratchet</figcaption></figure>
+    <figure><img src="assets/img/g50-felge.jpg" alt="CUNUMA Carbonfelge" loading="lazy" decoding="async"><figcaption><b>Felge</b> · Carbon, 50 mm</figcaption></figure>
+    <figure><img src="assets/img/g50-naben.jpg" alt="CUNUMA Naben vorne und hinten" loading="lazy" decoding="async"><figcaption><b>Nabe</b> · 36T Ratchet</figcaption></figure>
   </div>
 </div></section>
 
-<section class="sec"><div class="wrap" style="max-width:860px">
-  <h2>DESIGNED WITH PURPOSE.</h2>
-  <p class="lead">Jedes Detail erfüllt einen Zweck. Funktion, Material und Design sollen eine Einheit sein – und was wir behaupten, steht im Prüfprotokoll.</p>
+<section class="sec"><div class="wrap" style="max-width:900px">
+  <p class="eyebrow">Designed with purpose</p>
+  <h2>Jedes Detail erfüllt<br>einen Zweck.</h2>
+  <p class="lead">Funktion, Material und Design sollen eine Einheit sein – und was wir behaupten, steht im Prüfprotokoll.</p>
   <div class="btns"><a class="btn ghost" href="technik.html">So bauen wir</a></div>
 </div></section>
 
 <section class="sec soft"><div class="wrap">
+  <p class="eyebrow">Der Prozess</p>
   <h2>Von der Auswahl zum Protokoll.</h2><p class="lead">Drei Schritte, die bei CUNUMA nicht verhandelbar sind.</p>
-  <div class="grid3" style="margin-top:30px">
-    <div><p class="eyebrow">01 / Auswahl</p><h3>Geprüfte Teile.</h3><p class="note">Felgen und Naben kommen mit Prüfbericht des Herstellers. Jede Felge und jede Nabe wird vor dem Einspeichen sichtgeprüft.</p></div>
-    <div><p class="eyebrow">02 / Aufbau</p><h3>Von Hand eingespeicht.</h3><p class="note">Ein gelernter Fahrradmonteur bringt jede Speiche mit dem Tensiometer auf Spannung und richtet Rund- und Seitenschlag aus.</p></div>
-    <div><p class="eyebrow">03 / Protokoll</p><h3>Was nicht gemessen ist, gilt nicht.</h3><p class="note">Speichenspannung, Rund- und Seitenschlag und die Seriennummer stehen im Prüfprotokoll, das jedem Satz beiliegt.</p></div>
+  <div class="grid3" style="margin-top:44px">
+    <div><p class="eyebrow">01 / Auswahl</p><h3>Geprüfte Teile.</h3><p class="note" style="font-size:15px">Felgen und Naben kommen mit Prüfbericht des Herstellers. Jede Felge und jede Nabe wird vor dem Einspeichen sichtgeprüft.</p></div>
+    <div><p class="eyebrow">02 / Aufbau</p><h3>Von Hand eingespeicht.</h3><p class="note" style="font-size:15px">Ein gelernter Fahrradmonteur bringt jede Speiche mit dem Tensiometer auf Spannung und richtet Rund- und Seitenschlag aus.</p></div>
+    <div><p class="eyebrow">03 / Protokoll</p><h3>Was nicht gemessen ist, gilt nicht.</h3><p class="note" style="font-size:15px">Speichenspannung, Rund- und Seitenschlag und die Seriennummer stehen im Prüfprotokoll, das jedem Satz beiliegt.</p></div>
   </div>
 </div></section>
 
 <section class="sec"><div class="wrap">
+  <p class="eyebrow">Das erste Laufrad</p>
   <h2>Ein Laufrad. Der CG50.</h2>
-  <div class="grid2" style="margin-top:24px;align-items:start">
-    <div class="photo"><img src="assets/img/g50.jpg" alt="CUNUMA CG50 Laufradsatz, Paaransicht" loading="lazy"></div>
-    <div><p class="eyebrow">CUNUMA CG50</p><h3 style="font-size:26px">28 Zoll. 50 Millimeter. 36 Zähne.</h3>
-    <p class="note" style="font-size:15px">Carbonfelge mit 50 Millimetern Höhe und 30 Millimetern Maulweite, 24 Speichenlöcher und ein 36T-Ratchet-Freilauf. Erhältlich mit XDR-, Micro-Spline- oder HG-Freilaufkörper.</p>
-    <table class="spec" style="margin-top:10px">
+  <div class="grid2" style="margin-top:36px;align-items:start">
+    <div class="photo"><img src="assets/img/g50.jpg" alt="CUNUMA CG50 Laufradsatz, Paaransicht" loading="lazy" decoding="async"></div>
+    <div class="spec-card"><p class="eyebrow">CUNUMA CG50</p><h3 style="font-size:30px;letter-spacing:-.02em">28 Zoll. 50 Millimeter. 36 Zähne.</h3>
+    <p class="note" style="font-size:15.5px">Carbonfelge mit 50 Millimetern Höhe und 30 Millimetern Maulweite, 24 Speichenlöcher und ein 36T-Ratchet-Freilauf. Erhältlich mit XDR-, Micro-Spline- oder HG-Freilaufkörper.</p>
+    <table class="spec" style="margin-top:14px">
       <tr><td>Laufradgröße</td><td>28 Zoll</td></tr><tr><td>Felgenhöhe</td><td>50 mm</td></tr><tr><td>Maulweite innen</td><td>30 mm</td></tr>
       <tr><td>Außenbreite</td><td>36 mm</td></tr><tr><td>Speichenlöcher</td><td>24</td></tr><tr><td>Gewicht (Satz)</td><td>1.410 g</td></tr>
       <tr><td>Freilauf</td><td>36T Ratchet</td></tr><tr><td>Freilaufkörper</td><td>XDR / Micro Spline / HG</td></tr></table>
-    <div id="g50price" style="margin:20px 0 0"></div><p class="note">Technische Angaben nach Herstellerangabe.</p>
+    <div id="g50price" style="margin:22px 0 0"></div><p class="note">Technische Angaben nach Herstellerangabe.</p>
     <div class="btns"><a class="btn" href="product.html?id=cunuma-g50">Zum CG50</a><a class="btn ghost" href="shop.html">Alle Produkte</a></div></div>
   </div>
 </div></section>
 
-<section class="band tall"><img src="assets/img/rider.jpg" alt="Rennradfahrer auf einer Küstenstraße" loading="lazy"><div class="wrap">
-  <h2 style="font-size:clamp(30px,5vw,56px)">Ein gutes Laufrad fällt nicht auf.<br>Es arbeitet.</h2>
+<section class="band tall"><img src="assets/img/rider.jpg" alt="Rennradfahrer auf einer Küstenstraße" loading="lazy" decoding="async"><div class="wrap">
+  <p class="eyebrow">CUNUMA</p>
+  <h2 style="font-size:clamp(34px,5.6vw,64px)">Ein gutes Laufrad fällt nicht auf.<br>Es arbeitet.</h2>
   <p class="lead">CUNUMA – Engineered for the Ride.</p>
   <div class="btns"><a class="btn" style="background:#fff;color:#111;border-color:#fff" href="shop.html">Laufräder entdecken</a><a class="btn ghost" href="about.html">Über CUNUMA</a></div>
 </div></section>
@@ -99,12 +114,12 @@ document.getElementById('g50price').innerHTML=S.priceLine(p);
 # ---------------- Listen: Shop, Gravel, Road, Teile ----------------
 def listpage(name, title, eyebrow, h1, lead, filt, extra=""):
     page(name, title + " — CUNUMA", lead, f"""
-<section class="sec"><div class="wrap"><p class="eyebrow">{eyebrow}</p><h1 style="font-size:clamp(36px,6vw,72px)">{h1}</h1><p class="lead">{lead}</p>
+<section class="sec page-hero"><div class="wrap"><p class="eyebrow">{eyebrow}</p><h1 style="font-size:clamp(36px,6vw,72px)">{h1}</h1><p class="lead">{lead}</p>
 <div class="grid3" id="list" style="margin-top:34px"></div>{extra}</div></section>""",
     f"const S=SITE; const L=S.C.produkte.filter({filt}); document.getElementById('list').innerHTML=L.length?L.map(S.cardHtml).join(''):'<p class=\"note\">Noch keine Produkte.</p>'; const so=document.getElementById('soon'); if(so) so.innerHTML=S.C.produkte.filter(p=>p.status==='bald').map(p=>`<a href=\"product.html?id=${{encodeURIComponent(p.id)}}\"><b>${{S.esc(p.name)}}</b><div class=\"note\">${{S.esc(p.kurz)}}</div></a>`).join('');")
 
 page("shop.html", "Shop — CUNUMA", "Alle Produkte von CUNUMA: Carbon-Laufräder sowie Teile und Zubehör. Preise inkl. MwSt.", """
-<section class="sec"><div class="wrap"><p class="eyebrow">Shop</p><h1 style="font-size:clamp(36px,6vw,72px)">Alle Produkte.</h1><p class="lead">Laufräder, Teile und Zubehör von CUNUMA. Preise inkl. MwSt.</p>
+<section class="sec page-hero"><div class="wrap"><p class="eyebrow">Shop</p><h1 style="font-size:clamp(36px,6vw,72px)">Alle Produkte.</h1><p class="lead">Laufräder, Teile und Zubehör von CUNUMA. Preise inkl. MwSt.</p>
 <nav class="jump"><a href="#laufraeder">Laufräder</a><a href="#teile">Teile &amp; Zubehör</a><a href="#bald">Demnächst</a></nav>
 <h2 id="laufraeder" class="shoph">Laufräder</h2><p class="note">Von Hand eingespeicht, vermessen und mit Prüfprotokoll.</p><div class="grid3" id="l1" style="margin-top:20px"></div>
 <h2 id="teile" class="shoph">Teile &amp; Zubehör</h2><p class="note">Lenkerendstopfen aus eigenem 3D-Druck und Felgen-Decals in deiner Wunschfarbe.</p><div class="grid3" id="l2" style="margin-top:20px"></div>
@@ -175,8 +190,8 @@ else{
     :`<div class="btns">${emailOk?`<a class="btn ghost" href="kontakt.html?betreff=${encodeURIComponent(p.name)}">Bei Verfügbarkeit benachrichtigen</a>`:'<p class="note">Dieser Artikel ist noch nicht bestellbar.</p>'}</div>`}
     <ul class="trust">${p.massanfertigung?'<li>Nach deinem Wunsch gefertigt</li>':(p.bereich==='teile'?'<li>Eigener 3D-Druck</li><li>Vor Verkauf geprüft</li>':'<li>Von Hand eingespeicht</li><li>Prüfprotokoll mit Seriennummer</li><li>Laufräder versandkostenfrei</li>')}${p.massanfertigung?'':'<li>14 Tage Widerrufsrecht</li>'}<li>Gesetzliche Gewährleistung</li></ul>
    </div></div>
-   ${p.daten&&p.daten.length?`<div class="grid2" style="margin-top:50px;align-items:start"><div><h2 style="font-size:26px">Technische Daten</h2><table class="spec">${p.daten.map(([k,v])=>`<tr><td>${S.esc(k)}</td><td>${S.val(v)}</td></tr>`).join('')}</table><p class="note">Alle Angaben nach Herstellerangabe, sofern nicht anders angegeben.</p></div>
-   <div>${p.lieferumfang?`<h2 style="font-size:26px">Lieferumfang</h2><ul>${p.lieferumfang.map(x=>`<li>${S.esc(x)}</li>`).join('')}</ul>${sh&&/Ventile nicht/.test(sh.tubeless||'')?'<p class="note"><b>Nicht im Lieferumfang:</b> Tubeless-Ventile.</p>':''}`:''}
+   ${p.daten&&p.daten.length?`<div class="grid2" style="margin-top:56px;align-items:start"><div class="spec-card"><h2 style="font-size:26px">Technische Daten</h2><table class="spec">${p.daten.map(([k,v])=>`<tr><td>${S.esc(k)}</td><td>${S.val(v)}</td></tr>`).join('')}</table><p class="note">Alle Angaben nach Herstellerangabe, sofern nicht anders angegeben.</p></div>
+   <div class="spec-card">${p.lieferumfang?`<h2 style="font-size:26px">Lieferumfang</h2><ul>${p.lieferumfang.map(x=>`<li>${S.esc(x)}</li>`).join('')}</ul>${sh&&/Ventile nicht/.test(sh.tubeless||'')?'<p class="note"><b>Nicht im Lieferumfang:</b> Tubeless-Ventile.</p>':''}`:''}
    ${sh?`<h2 style="font-size:26px;margin-top:26px">Sicherheit &amp; Grenzwerte</h2><table class="spec">
      <tr><td>Max. Systemgewicht (Fahrer, Rad, Gepäck)</td><td>${S.val(sh.systemgewicht)}</td></tr>
      <tr><td>Max. Reifendruck</td><td>${S.val(sh.reifendruck)}</td></tr><tr><td>Empfohlene Reifenbreite</td><td>${S.val(sh.reifenbreite)}</td></tr>
@@ -392,7 +407,7 @@ const cc=document.getElementById('clearcart'); if(cc) cc.onclick=()=>{ S.cart.cl
 
 # ---------------- Technik (ehrlich) ----------------
 page("technik.html", "Technik & Qualität — CUNUMA", "Wie CUNUMA Laufräder aufbaut und prüft: geprüfte Teile, Handarbeit, Protokoll.", """
-<section class="sec"><div class="wrap"><p class="eyebrow">Technik &amp; Qualität</p><h1 style="font-size:clamp(36px,6vw,72px)">DESIGNED<br>WITH PURPOSE.</h1>
+<section class="sec page-hero"><div class="wrap"><p class="eyebrow">Technik &amp; Qualität</p><h1 style="font-size:clamp(36px,6vw,72px)">DESIGNED<br>WITH PURPOSE.</h1>
 <p class="lead">Wir entwickeln keine Felgen im Labor. Wir wählen geprüfte Teile aus, bauen sie von Hand zu Laufrädern auf und prüfen jedes einzelne – nachvollziehbar und dokumentiert.</p></div></section>
 <section class="sec soft"><div class="wrap"><div class="grid3">
  <div><p class="eyebrow">01 / Auswahl</p><h3>Geprüfte Teile.</h3><p class="note">Carbonfelgen und Naben kaufen wir bei Herstellern ein, die für ihre Teile Prüfberichte vorlegen. Jede Felge und jede Nabe wird vor dem Aufbau auf Schäden und Maßhaltigkeit sichtgeprüft.</p></div>
@@ -404,7 +419,7 @@ page("technik.html", "Technik & Qualität — CUNUMA", "Wie CUNUMA Laufräder au
 
 # ---------------- Über uns ----------------
 page("about.html", "Über CUNUMA", "CUNUMA: Carbon-Laufräder von einem gelernten Fahrradmonteur aus Uttenreuth bei Erlangen.", """
-<section class="sec"><div class="wrap"><p class="eyebrow">Über CUNUMA</p><h1 style="font-size:clamp(36px,6vw,72px)">Präzision ist<br>eine Entscheidung.</h1>
+<section class="sec page-hero"><div class="wrap"><p class="eyebrow">Über CUNUMA</p><h1 style="font-size:clamp(36px,6vw,72px)">Präzision ist<br>eine Entscheidung.</h1>
 <p class="lead">CUNUMA baut Laufräder für Menschen, die ihr Material kennen. Nicht lauter, nicht billiger – sondern sorgfältig im Detail.</p></div></section>
 <section class="sec soft"><div class="wrap grid2"><div><h2>Wer dahintersteht.</h2><p>CUNUMA ist die Laufradmarke von Dominik Böhm, gelernter Fahrradmonteur aus Uttenreuth bei Erlangen. Er hat ein eigenes Fahrradgeschäft mit eigener Fahrradmarke geführt und baut die CUNUMA-Laufräder selbst auf.</p>
 <p>Ein guter Tag auf dem Rad lässt sich nicht kaufen. Man kann aber dafür sorgen, dass die Laufräder nicht der Grund für einen schlechten sind.</p></div>
@@ -413,7 +428,7 @@ page("about.html", "Über CUNUMA", "CUNUMA: Carbon-Laufräder von einem gelernte
 
 # ---------------- FAQ ----------------
 page("faq.html", "FAQ — CUNUMA", "Fragen zu CUNUMA Laufrädern, Bestellung, Versand, Widerruf und Pflege.", """
-<section class="sec"><div class="wrap" style="max-width:820px"><p class="eyebrow">FAQ</p><h1 style="font-size:clamp(36px,6vw,64px)">Fragen und Antworten.</h1>
+<section class="sec page-hero"><div class="wrap" style="max-width:820px"><p class="eyebrow">FAQ</p><h1 style="font-size:clamp(36px,6vw,64px)">Fragen und Antworten.</h1>
 <h3 style="margin-top:30px">Produkt</h3>
 <details><summary>Welche Daten hat der CG50?</summary><p>28 Zoll, 50 mm Felgenhöhe, 30 mm Maulweite innen, 36 mm Außenbreite, 24 Speichen, 1.410 g je Satz, 36T-Ratchet-Freilauf. Die Angaben stammen vom Hersteller der Teile. <a href="product.html?id=cunuma-g50">Zur Produktseite</a></p></details>
 <details><summary>Welche Freilaufkörper gibt es?</summary><p>SRAM XDR, Shimano Micro Spline oder Shimano HG. Du wählst ihn bei der Bestellung, er ist später wechselbar.</p></details>
@@ -434,7 +449,7 @@ document.getElementById('fv').innerHTML='Laufradsätze versandkostenfrei innerha
 
 # ---------------- Kontakt ----------------
 page("kontakt.html", "Kontakt — CUNUMA", "Kontakt zu CUNUMA.", """
-<section class="sec"><div class="wrap grid2" style="align-items:start"><div><p class="eyebrow">Kontakt</p><h1 style="font-size:clamp(36px,6vw,64px)">Schreib uns.</h1><p class="lead">Fragen zu Laufrädern, Kompatibilität oder einer Bestellung – wir antworten per E-Mail.</p><p id="adr"></p></div>
+<section class="sec page-hero"><div class="wrap grid2" style="align-items:start"><div><p class="eyebrow">Kontakt</p><h1 style="font-size:clamp(36px,6vw,64px)">Schreib uns.</h1><p class="lead">Fragen zu Laufrädern, Kompatibilität oder einer Bestellung – wir antworten per E-Mail.</p><p id="adr"></p></div>
 <form class="box" id="kf"><label for="kn">Name</label><input id="kn" autocomplete="name"><label for="kb">Betreff</label><input id="kb"><label for="km">Nachricht</label><textarea id="km" required></textarea>
 <button class="btn" id="kbtn" style="margin-top:14px">E-Mail öffnen</button><p class="note" id="kfnote">Dein E-Mail-Programm öffnet sich mit der Nachricht. Wir speichern nichts auf dieser Website.</p></form></div></section>""", r"""
 const S=SITE, F=S.F;

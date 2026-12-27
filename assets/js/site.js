@@ -67,8 +67,8 @@ function chrome(){
   <header class="hd"><div class="wrap">
     <a class="logo" href="index.html" aria-label="CUNUMA Startseite">${LOGO}</a>
     <nav class="nav" id="nav">${nav.map(([h,t])=>`<a href="${h}"${h===here?' aria-current="page"':''}>${t}</a>`).join('')}</nav>
-    <a class="cartlink" href="warenkorb.html">Warenkorb<b data-cartn hidden>0</b></a>
-    <button class="burger" aria-label="Menü" aria-controls="nav" aria-expanded="false">☰</button>
+    <a class="cartlink" href="warenkorb.html" aria-label="Warenkorb"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 8h14l-1.2 12H6.2L5 8Z"/><path d="M8.5 10V6.5a3.5 3.5 0 0 1 7 0V10"/></svg><span>Warenkorb</span><b data-cartn hidden>0</b></a>
+    <button class="burger" aria-label="Menü" aria-controls="nav" aria-expanded="false"><span></span><span></span><span></span></button>
   </div></header>`;
   document.body.prepend(hd); if(CHECK) document.body.classList.add('check');
   const bg=hd.querySelector('.burger'), nv=hd.querySelector('#nav');
@@ -96,7 +96,7 @@ function statusTag(p){ if(p.status==='ausverkauft') return '<span class="tag">au
   return C.shopOpen?'<span class="tag ok">lieferbar</span>':'<span class="tag ok">bald bestellbar</span>'; }
 function cardHtml(p){ const im=img(p,0);
   return `<a class="card" href="product.html?id=${encodeURIComponent(p.id)}"><div class="ph">${im?`<img src="${esc(im)}" alt="${esc((p.bildAlt||[])[0]||p.name)}" loading="lazy" decoding="async" onerror="this.remove()">`:'Foto folgt'}</div>
-  <div class="bd">${statusTag(p)}<h3 style="margin-top:10px">${esc(p.name)}</h3><p class="note" style="margin:0 0 10px">${esc(p.kurz)}</p>${p.preis!=null?`<span class="price">${eur(p.preis)}</span>`:''}</div></a>`; }
+  <div class="bd">${statusTag(p)}<h3 style="margin-top:12px">${esc(p.name)}</h3><p class="note" style="margin:0">${esc(p.kurz)}</p><div class="pricerow">${p.preis!=null?`<span class="price">${eur(p.preis)}</span>`:'<span></span>'}<span class="arrow" aria-hidden="true">→</span></div></div></a>`; }
 
 /* ---------- Zahlungsarten ---------- */
 function payMethods(){ const Z=C.zahlung.methoden||{vorkasse:true}, L=[];
@@ -105,6 +105,15 @@ function payMethods(){ const Z=C.zahlung.methoden||{vorkasse:true}, L=[];
   L.push({id:'stripe',name:'Kreditkarte, Apple Pay, Google Pay, Klarna oder SEPA-Lastschrift',info:'Sichere Zahlung über Stripe.',ok:!!(Z.stripe&&Z.stripe.aktiv)});
   return L.filter(x=>x.ok||CHECK); }
 function payNames(){ return payMethods().filter(x=>x.ok).map(x=>x.name); }
+/* Sanftes Einblenden beim Scrollen */
+function reveal(){ try{
+  if(matchMedia('(prefers-reduced-motion: reduce)').matches||!('IntersectionObserver' in window)) return;
+  const els=document.querySelectorAll('.sec,.card,.worlds a,.studio figure,.soon a');
+  const io=new IntersectionObserver(es=>es.forEach(e=>{ if(e.isIntersecting){ e.target.classList.add('in'); io.unobserve(e.target); } }),{threshold:.06});
+  els.forEach(el=>{ el.classList.add('reveal'); io.observe(el); });
+  setTimeout(()=>els.forEach(el=>el.classList.add('in')),1600);
+}catch(e){} }
+document.addEventListener('DOMContentLoaded',reveal);
 window.addEventListener('pageshow',badge);
 window.addEventListener('storage',e=>{ if(e.key===KEY) badge(); });
 window.SITE={CHECK,payMethods,payNames,C,F,esc,open,val,eur,prod,img,cart,priceLine,statusTag,cardHtml,mwstHinweis,missingList};
