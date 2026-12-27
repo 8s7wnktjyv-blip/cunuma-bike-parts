@@ -8,7 +8,7 @@ const open=v=>typeof v!=='string'||/^EINTRAGEN/.test(v)||!v.trim();
 /* Wert anzeigen; offene Platzhalter erscheinen gelb als „wird ergänzt“ */
 /* Prüfmodus: Seite mit ?check=1 öffnen, dann sind offene Punkte gelb sichtbar (bleibt für die Sitzung). */
 let CHECK=false; try{ const q=new URLSearchParams(location.search).get('check'); if(q==='1') sessionStorage.setItem('cunuma:check','1'); if(q==='0') sessionStorage.removeItem('cunuma:check'); CHECK=sessionStorage.getItem('cunuma:check')==='1'; }catch(e){}
-const val=v=>open(v)?(CHECK?'<span class="missing">wird ergänzt</span>':'<span class="tbd">auf Anfrage</span>'):esc(v);
+const val=v=>open(v)?(CHECK?'<span class="missing">wird ergänzt</span>':'<span class="tbd">'+(open(F.email)?'folgt vor Verkaufsstart':'auf Anfrage')+'</span>'):esc(v);
 const eur=n=>n==null?'':n.toLocaleString('de-DE',{style:'currency',currency:'EUR'});
 const prod=id=>C.produkte.find(p=>p.id===id);
 const img=(p,i)=>{ const b=(p.bilder||[])[i||0]; if(!b) return ''; return /^https?:/.test(b)?b:(C.produktBildQuelle||'assets/img/')+b; };
@@ -18,7 +18,7 @@ const mwstHinweis=()=>F.kleinunternehmer?'Kein Ausweis der Umsatzsteuer (Kleinun
 const KEY='cunuma:cart';
 const cart={
   get(){ try{ const a=JSON.parse(localStorage.getItem(KEY)||'[]'); if(!Array.isArray(a)) return [];
-    return a.filter(x=>x&&prod(x.id)&&prod(x.id).preis!=null).map(x=>{ const p=prod(x.id);
+    return a.filter(x=>x&&prod(x.id)&&prod(x.id).preis!=null&&!(prod(x.id).optionen&&prod(x.id).optionen.bestaetigt===false)).map(x=>{ const p=prod(x.id);
       const max=p.bestand!=null?p.bestand:99;
       return {id:x.id,opt:String(x.opt||'').slice(0,80),qty:Math.min(max,Math.max(1,parseInt(x.qty,10)||1))}; }); }catch(e){ return []; } },
   set(a){ try{ localStorage.setItem(KEY,JSON.stringify(a)); }catch(e){} badge(); },
@@ -54,25 +54,32 @@ function missingList(){ const m=[];
   if(C.produktBildQuelle) m.push('Produktbilder liegen extern ('+C.produktBildQuelle+') – besser in assets/img hochladen');
   m.push('Lenkerendstopfen: vorläufige Bilder durch eigene Fotos ersetzen, Lizenz der Druckmodelle prüfen');
   m.push('AGB-Text und Datenschutzerklärung aus dem Rechtstexte-Dienst einsetzen');
+  m.push('Pflicht: Seite "Vertrag widerrufen" aktiv schalten (braucht Server für automatische Eingangsbestätigung)');
+  C.produkte.filter(p=>p.optionen&&p.optionen.bestaetigt===false).forEach(p=>m.push(p.name+': Freilauf-Varianten bestätigen (optionen.bestaetigt in config.js)'));
+  C.produkte.filter(p=>p.bildHinweis).forEach(p=>m.push(p.name+': eigene Produktfotos einsetzen (aktuell: '+p.bildHinweis+')'));
   m.push('Gewerbe angemeldet? Erst dann shopOpen auf true setzen');
   return m; }
 
 /* ---------- Kopf und Fuß ---------- */
 function chrome(){
   const here=(location.pathname.split('/').pop()||'index.html');
-  const nav=[['shop.html','Shop'],['gravel.html','Gravel'],['technik.html','So bauen wir'],['about.html','Über uns'],['faq.html','FAQ'],['kontakt.html','Kontakt']];
+  const nav=[['shop.html','Shop'],['road.html','Road'],['gravel.html','Gravel'],['teile.html','Teile'],['technik.html','So bauen wir'],['about.html','Über uns'],['faq.html','FAQ'],['kontakt.html','Kontakt']];
   const hd=document.createElement('div'); hd.className='chrome';
   hd.innerHTML=`<a class="skip" href="#main">Zum Inhalt springen</a>
   <div class="usp"><div class="wrap"><span>Laufräder versandkostenfrei</span><span>Prüfprotokoll mit Seriennummer</span><span>14 Tage Widerruf</span></div></div>
   <header class="hd"><div class="wrap">
     <a class="logo" href="index.html" aria-label="CUNUMA Startseite">${LOGO}</a>
-    <nav class="nav" id="nav">${nav.map(([h,t])=>`<a href="${h}"${h===here?' aria-current="page"':''}>${t}</a>`).join('')}</nav>
+    <nav class="nav" id="nav"><button type="button" class="nav-close" aria-label="Menü schließen">×</button>${nav.map(([h,t])=>`<a href="${h}"${h===here?' aria-current="page"':''}>${t}</a>`).join('')}</nav>
     <a class="cartlink" href="warenkorb.html" aria-label="Warenkorb"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 8h14l-1.2 12H6.2L5 8Z"/><path d="M8.5 10V6.5a3.5 3.5 0 0 1 7 0V10"/></svg><span>Warenkorb</span><b data-cartn hidden>0</b></a>
     <button class="burger" aria-label="Menü" aria-controls="nav" aria-expanded="false"><span></span><span></span><span></span></button>
   </div></header>`;
   document.body.prepend(hd); if(CHECK) document.body.classList.add('check');
   const bg=hd.querySelector('.burger'), nv=hd.querySelector('#nav');
-  bg.onclick=()=>{ const o=nv.classList.toggle('open'); bg.setAttribute('aria-expanded',o); };
+  const setNav=o=>{ nv.classList.toggle('open',o); bg.setAttribute('aria-expanded',String(o)); };
+  bg.onclick=e=>{ e.stopPropagation(); setNav(!nv.classList.contains('open')); };
+  nv.querySelector('.nav-close').onclick=()=>setNav(false);
+  document.addEventListener('keydown',e=>{ if(e.key==='Escape') setNav(false); });
+  document.addEventListener('click',e=>{ if(nv.classList.contains('open')&&!nv.contains(e.target)) setNav(false); });
   const m=missingList();
   const ft=document.createElement('footer'); ft.className='ft';
   ft.innerHTML=`<div class="wrap"><div class="cols">
@@ -80,7 +87,7 @@ function chrome(){
       <p>${esc(F.inhaber)}<br>${open(F.strasse)&&!CHECK?'':val(F.strasse)+'<br>'}${esc(F.plzOrt)}${open(F.email)?(CHECK?'<br>'+val(F.email):''):`<br><a href="mailto:${esc(F.email)}" style="display:inline">${esc(F.email)}</a>`}${F.telefon?`<br>${esc(F.telefon)}`:''}</p></div>
     <div><h4>Produkte</h4><a href="gravel.html">Gravel</a><a href="road.html">Road</a><a href="teile.html">Teile &amp; Zubehör</a><a href="shop.html">Alle Produkte</a></div>
     <div><h4>Marke</h4><a href="technik.html">Technik &amp; Qualität</a><a href="about.html">Über CUNUMA</a><a href="faq.html">FAQ</a><a href="kontakt.html">Kontakt</a></div>
-    <div><h4>Service</h4><a href="versand.html">Versand &amp; Zahlung</a><a href="agb.html">AGB</a><a href="widerruf.html">Widerrufsbelehrung</a><a href="datenschutz.html">Datenschutz</a><a href="impressum.html">Impressum</a></div>
+    <div><h4>Service</h4><a class="ft-widerruf" href="vertrag-widerrufen.html">Vertrag widerrufen</a><a href="versand.html">Versand &amp; Zahlung</a><a href="agb.html">AGB</a><a href="widerruf.html">Widerrufsbelehrung</a><a href="datenschutz.html">Datenschutz</a><a href="impressum.html">Impressum</a></div>
   </div>
   ${CHECK&&m.length?`<div class="check-list"><b>Startklar-Check</b> (nur für dich sichtbar, Prüfmodus beenden: ?check=0) – vor dem Verkauf noch offen:<ul>${m.map(x=>`<li>${esc(x)}</li>`).join('')}</ul></div>`:''}
   <div class="base"><span>© ${new Date().getFullYear()} CUNUMA · ${esc(F.inhaber)}</span><span>Technische Angaben nach Herstellerangabe. Preise ${mwstHinweis()}</span></div></div>`;
@@ -88,14 +95,14 @@ function chrome(){
 }
 
 /* ---------- Bausteine für Seiten ---------- */
-function priceLine(p){ if(p.preis==null) return '<span class="tag">in Entwicklung</span>';
+function priceLine(p){ if(p.preis==null) return '<span class="tag">bald bestellbar</span>';
   const ship=(p.bereich==='gravel'||p.bereich==='road')&&C.versand.laufradFrei?'versandkostenfrei in Deutschland':`zzgl. ${eur(C.versand.kleinteilePreis)} Versand (frei ab ${eur(C.versand.frei_ab)})`;
   return `<span class="price">${eur(p.preis)}</span><div class="note">${mwstHinweis()}, ${ship}. <a href="versand.html">Versand &amp; Zahlung</a></div>`; }
 function statusTag(p){ if(p.status==='ausverkauft') return '<span class="tag">ausverkauft</span>';
   if(p.status!=='lieferbar') return '<span class="tag">bald verfügbar</span>';
   return C.shopOpen?'<span class="tag ok">lieferbar</span>':'<span class="tag ok">bald bestellbar</span>'; }
 function cardHtml(p){ const im=img(p,0);
-  return `<a class="card" href="product.html?id=${encodeURIComponent(p.id)}"><div class="ph">${im?`<img src="${esc(im)}" alt="${esc((p.bildAlt||[])[0]||p.name)}" loading="lazy" decoding="async" onerror="this.remove()">`:'Foto folgt'}</div>
+  return `<a class="card" href="product.html?id=${encodeURIComponent(p.id)}"><div class="ph ph-${esc(p.bereich)}">${im?`<img src="${esc(im)}" alt="${esc((p.bildAlt||[])[0]||p.name)}" loading="lazy" decoding="async" onerror="this.remove()">`:`<span class="foto-folgt">${LOGO}<span>Foto folgt</span></span>`}${p.bildHinweis?`<span class="bildhinweis">${esc(p.bildHinweis)}</span>`:''}</div>
   <div class="bd">${statusTag(p)}<h3 style="margin-top:12px">${esc(p.name)}</h3><p class="note" style="margin:0">${esc(p.kurz)}</p><div class="pricerow">${p.preis!=null?`<span class="price">${eur(p.preis)}</span>`:'<span></span>'}<span class="arrow" aria-hidden="true">→</span></div></div></a>`; }
 
 /* ---------- Zahlungsarten ---------- */
@@ -194,83 +201,72 @@ window.SITE={CHECK,payMethods,payNames,C,F,esc,open,val,eur,prod,img,cart,priceL
 document.addEventListener('DOMContentLoaded',chrome);
 })();
 
-/* ===== Lightbox-Viewer: drehen + zoomen (nur Produkt-Lightbox) ===== */
+/* ===== Lightbox: Wischen, Pinch-Zoom, Doppeltipp (kein 3D-Drehen) ===== */
 (function(){
-  const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
   function makeViewer(img){
     if(!img || img.dataset.viewer) return; img.dataset.viewer='1';
-    let rot=0, zoom=1, tx=0, ty=0, dragging=false, lastX=0, lastY=0, moved=0;
-    let pointers=new Map(), pinchDist=0, idle=0, raf=null, lastTap=0;
+    let zoom=1, tx=0, ty=0, pointers=new Map(), pinchDist=0, lastTap=0;
+    let startX=0, startY=0, lastX=0, lastY=0, moved=0;
     function apply(){
-      const light = 1 - Math.abs(rot)/220;
-      img.style.transform = 'perspective(1100px) rotateY('+rot+'deg) translate('+tx+'px,'+ty+'px) scale('+zoom+')';
-      img.style.filter = 'brightness('+light.toFixed(3)+') drop-shadow(0 30px 40px rgba(0,0,0,.55))';
+      img.style.transform='translate('+tx+'px,'+ty+'px) scale('+zoom+')';
     }
-    function auto(){
-      if(reduced || dragging || zoom>1.02) return;
-      idle++;
-      if(idle>140){ rot = Math.sin(Date.now()/2400)*26; apply(); }
-      raf=requestAnimationFrame(auto);
-    }
-    function startAuto(){ cancelAnimationFrame(raf); idle=0; raf=requestAnimationFrame(auto); }
+    function reset(){ zoom=1; tx=0; ty=0; apply(); }
     img.addEventListener('pointerdown', e=>{
       pointers.set(e.pointerId,{x:e.clientX,y:e.clientY});
-      dragging=true; moved=0; lastX=e.clientX; lastY=e.clientY; idle=0;
+      startX=lastX=e.clientX; startY=lastY=e.clientY; moved=0;
       try{ img.setPointerCapture(e.pointerId); }catch(_){}
       const now=Date.now();
-      if(now-lastTap<320){ zoom = zoom>1.05 ? 1 : 2.2; if(zoom===1){tx=0;ty=0;rot=0;} apply(); }
+      if(now-lastTap<320){ if(zoom>1.05) reset(); else { zoom=2.2; apply(); } }
       lastTap=now;
     });
     img.addEventListener('pointermove', e=>{
       if(!pointers.has(e.pointerId)) return;
       pointers.set(e.pointerId,{x:e.clientX,y:e.clientY});
-      idle=0;
       if(pointers.size===2){
         const pts=[...pointers.values()];
         const d=Math.hypot(pts[0].x-pts[1].x, pts[0].y-pts[1].y);
         if(pinchDist) zoom=Math.min(4,Math.max(1,zoom*d/pinchDist));
+        if(zoom===1){ tx=0; ty=0; }
         pinchDist=d; apply(); return;
       }
-      if(!dragging) return;
       const dx=e.clientX-lastX, dy=e.clientY-lastY;
       moved+=Math.abs(dx)+Math.abs(dy); lastX=e.clientX; lastY=e.clientY;
-      if(zoom>1.05){ tx+=dx; ty+=dy; }
-      else rot=Math.max(-55,Math.min(55,rot+dx*.45));
-      apply();
+      if(zoom>1.05){ tx+=dx; ty+=dy; apply(); }
     });
     function end(e){
+      const wasSingle = pointers.size===1;
       pointers.delete(e.pointerId); pinchDist=0;
-      if(pointers.size===0){ dragging=false; startAuto(); }
+      if(wasSingle && zoom<=1.05){
+        const dx=e.clientX-startX, dy=e.clientY-startY;
+        if(Math.abs(dx)>48 && Math.abs(dx)>Math.abs(dy)*1.4){
+          img.dispatchEvent(new CustomEvent('lb-swipe',{detail:{dir:dx<0?1:-1},bubbles:true}));
+        }
+      }
     }
     img.addEventListener('pointerup', end);
     img.addEventListener('pointercancel', end);
     img.addEventListener('wheel', e=>{
-      e.preventDefault(); idle=0;
+      e.preventDefault();
       zoom=Math.min(4,Math.max(1,zoom*(e.deltaY<0?1.12:.89)));
-      if(zoom===1){tx=0;ty=0;}
+      if(zoom===1){ tx=0; ty=0; }
       apply();
     }, {passive:false});
     img.addEventListener('click', e=>{ if(moved>6){ e.preventDefault(); e.stopPropagation(); } }, true);
-    apply(); startAuto();
+    img.addEventListener('lb-reset', reset);
+    apply();
   }
   document.addEventListener('DOMContentLoaded', ()=>{
     const lbImg=document.getElementById('lbImg');
     if(lbImg){
+      lbImg.draggable=false;
+      lbImg.addEventListener('dragstart',e=>e.preventDefault());
       makeViewer(lbImg);
       const bar=document.querySelector('.lbbar');
       if(bar && !bar.querySelector('.lb-hint')){
         const h=document.createElement('span'); h.className='lb-hint';
-        h.textContent='Ziehen: drehen · Pinch / Rad: zoomen · Doppeltipp: Zoom';
+        h.textContent='Wischen: Bild wechseln · Pinch: zoomen · Doppeltipp: Zoom';
         bar.insertBefore(h, bar.children[1]||null);
       }
     }
   });
 })();
-
-document.addEventListener('DOMContentLoaded',()=>{
-  document.querySelectorAll('dialog.lb img').forEach(img=>{
-    img.draggable=false;
-    img.addEventListener('dragstart',e=>e.preventDefault());
-    img.addEventListener('touchmove',e=>e.preventDefault(),{passive:false});
-  });
-});
