@@ -406,3 +406,10 @@ label{font-size:13px;letter-spacing:.04em}
 .worlds div{background:linear-gradient(0deg,rgba(8,8,8,.88) 0%,rgba(8,8,8,.45) 58%,rgba(8,8,8,0) 100%)}
 .band img{opacity:.68}
 .hd{background:rgba(253,252,249,.96)}
+
+/* Feinschliff aus Screenshot-Prüfung */
+.cartlink b[hidden]{display:none}
+.hero2 .lead,.hero2 .heroprice{text-shadow:0 1px 14px rgba(0,0,0,.45)}
+.worlds img{filter:brightness(1.12) saturate(1.05)}
+@media(max-width:600px){.usp .wrap{flex-wrap:nowrap;gap:14px}
+  .usp span{font-size:9.5px;letter-spacing:.07em;text-align:center;line-height:1.5}}
