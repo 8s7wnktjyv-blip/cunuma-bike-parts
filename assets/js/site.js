@@ -153,6 +153,40 @@ document.addEventListener('DOMContentLoaded',countUp);
       card.addEventListener('mouseleave',()=>{ card.style.transform=''; });
     }); });
 })();
+/* Wort-Stagger, Clip-Reveal, Magnet-Buttons */
+document.addEventListener('DOMContentLoaded',()=>{
+  const reduced=matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const h1=document.querySelector('.hero2 h1');
+  if(h1&&!reduced){ let i=0;
+    [...h1.childNodes].forEach(node=>{
+      if(node.nodeType===3){ const frag=document.createDocumentFragment();
+        node.textContent.split(/(\s+)/).forEach(part=>{
+          if(!part.trim()){ frag.append(part); return; }
+          const w=document.createElement('span'); w.className='w';
+          const inner=document.createElement('span'); inner.textContent=part;
+          inner.style.animationDelay=(0.12+i*0.11)+'s'; i++;
+          w.append(inner); frag.append(w); });
+        node.replaceWith(frag);
+      } else if(node.nodeType===1){ const w=document.createElement('span'); w.className='w';
+        const inner=document.createElement('span');
+        inner.style.animationDelay=(0.12+i*0.11)+'s'; i++;
+        node.replaceWith(w); inner.append(node); w.append(inner); }
+    }); }
+  if(!reduced&&'IntersectionObserver' in window){
+    const io=new IntersectionObserver(es=>es.forEach(e=>{
+      if(e.isIntersecting){ e.target.classList.add('in'); io.unobserve(e.target); } }),
+      {threshold:.18});
+    document.querySelectorAll('.worlds a,.studio figure,.photo,.claim img').forEach(el=>{
+      if(el.getBoundingClientRect().top>innerHeight*.9){ el.classList.add('clipreveal'); io.observe(el); } });
+  }
+  if(!reduced&&matchMedia('(pointer:fine)').matches)
+    document.querySelectorAll('.btn').forEach(btn=>{
+      btn.addEventListener('mousemove',e=>{ const r=btn.getBoundingClientRect();
+        btn.style.transform='translate('+((e.clientX-r.left-r.width/2)*.16)+'px,'+
+          ((e.clientY-r.top-r.height/2)*.28)+'px)'; });
+      btn.addEventListener('mouseleave',()=>{ btn.style.transform=''; });
+    });
+});
 window.addEventListener('pageshow',badge);
 window.addEventListener('storage',e=>{ if(e.key===KEY) badge(); });
 window.SITE={CHECK,payMethods,payNames,C,F,esc,open,val,eur,prod,img,cart,priceLine,statusTag,cardHtml,mwstHinweis,missingList};
