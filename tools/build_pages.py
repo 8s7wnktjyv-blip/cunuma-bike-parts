@@ -51,7 +51,7 @@ page("index.html", "CUNUMA — Carbon-Laufräder für Road & Gravel | Engineered
 
 <section class="sec"><div class="wrap">
   <p class="eyebrow">Zwei Disziplinen</p>
-  <h2>Eine Konstruktionssprache.</h2><a class="more" href="shop.html">Alle Laufräder <span aria-hidden="true">→</span></a>
+  <h2>Eine Konstruktion.<br>Zwei Welten.</h2><a class="more" href="shop.html">Alle Laufräder <span aria-hidden="true">→</span></a>
   <div class="worlds">
     <a href="road.html"><img src="assets/img/road-rider.jpg" alt="Rennradfahrer mit CUNUMA-Laufrädern auf der Landstraße" loading="lazy" decoding="async"><div><b>ROAD</b><p>In Entwicklung: Das erste Road-Laufrad folgt. Die Konstruktionslogik des CG50 ist die Grundlage.</p><span>Laufräder ansehen →</span></div></a>
     <a href="gravel.html"><img src="assets/img/gravel.jpg" alt="" loading="lazy" decoding="async"><div><b>GRAVEL</b><p>Der CG50: 28 Zoll, 50 mm Felgenhöhe, 30 mm Maulweite, 24 Loch. Das erste Laufrad von CUNUMA.</p><span>Laufräder ansehen →</span></div></a>
