@@ -53,8 +53,8 @@ page("index.html", "CUNUMA — Carbon-Laufräder für Road & Gravel | Engineered
   <p class="eyebrow">Kategorien</p>
   <h2>Wähle deine Welt.</h2><a class="more" href="shop.html">Alle Laufräder <span aria-hidden="true">→</span></a>
   <div class="worlds">
-    <a href="road.html"><img src="assets/img/road-tile.svg" width="900" height="770" alt="Rennrad mit CUNUMA-Laufrädern an einer Steinwand" loading="eager" decoding="async"><div><b>ROAD</b><p>Der CR50: 50 mm Felgenhöhe, 1.350 g, 36T-Naben. Der Rennrad-Laufradsatz von CUNUMA.</p><span>Laufräder ansehen →</span></div></a>
-    <a href="gravel.html"><img src="assets/img/gravel-tile.svg" width="864" height="670" alt="Gravelbike mit CUNUMA CG50 Laufrädern im Wald" loading="eager" decoding="async"><div><b>GRAVEL</b><p>Der CG50: 28 Zoll, 50 mm Felgenhöhe, 30 mm Maulweite, 24 Loch. Das erste Laufrad von CUNUMA.</p><span>Laufräder ansehen →</span></div></a>
+    <a href="road.html"><img src="assets/img/road-tile.svg" width="1200" height="900" alt="Rennrad mit CUNUMA-Laufrädern an einer Steinwand" loading="eager" decoding="async"><div><b>ROAD</b><p>Der CR50: 50 mm Felgenhöhe, 1.350 g, 36T-Naben. Der Rennrad-Laufradsatz von CUNUMA.</p><span>Laufräder ansehen →</span></div></a>
+    <a href="gravel.html"><img src="assets/img/gravel-tile.svg" width="1200" height="900" alt="Gravelbike mit CUNUMA CG50 Laufrädern im Wald" loading="eager" decoding="async"><div><b>GRAVEL</b><p>Der CG50: 28 Zoll, 50 mm Felgenhöhe, 30 mm Maulweite, 24 Loch. Das erste Laufrad von CUNUMA.</p><span>Laufräder ansehen →</span></div></a>
   </div>
 <nav class="jump" aria-label="Kategorien"><a href="gravel.html">Gravel</a><a href="road.html">Road</a><a href="teile.html">Teile &amp; Zubehör</a><a href="shop.html">Alles im Shop</a></nav>
 </div></section>
@@ -74,7 +74,7 @@ page("index.html", "CUNUMA — Carbon-Laufräder für Road & Gravel | Engineered
     <div class="btns"><a class="btn" href="product.html?id=cunuma-g50">Zum CG50</a><a class="btn ghost" href="shop.html">Alle Produkte</a></div></div>
   </div>
   <div class="grid2" style="margin-top:36px;align-items:start">
-    <div class="photo" style="aspect-ratio:4/3"><img style="object-fit:cover" src="assets/img/cr50-feature.svg" width="900" height="675" alt="Rennrad mit CUNUMA CR50 Laufrädern an einer Steinwand" loading="lazy" decoding="async"></div>
+    <div class="photo" style="aspect-ratio:4/3"><img style="object-fit:cover" src="assets/img/cr50-feature.svg" width="1200" height="900" alt="Rennrad mit CUNUMA CR50 Laufrädern an einer Steinwand" loading="lazy" decoding="async"></div>
     <div class="spec-card"><p class="eyebrow">CUNUMA CR50 · Road</p><h3 style="font-size:30px;letter-spacing:-.02em">50 Millimeter. 1.350 Gramm. 36 Zähne.</h3>
     <p class="note" style="font-size:15.5px">Der Rennrad-Laufradsatz von CUNUMA: Carbonfelge mit 50 Millimetern Höhe und 30 Millimetern Außenbreite, 1.350 Gramm leicht, mit 36T-Ratchet-Naben.</p>
     <table class="spec" style="margin-top:14px">
@@ -166,9 +166,9 @@ fill('l1',P.filter(p=>on(p)&&wheel(p))); fill('l2',P.filter(p=>on(p)&&!wheel(p))
 const B=P.filter(p=>!on(p)); document.getElementById('soon').innerHTML=B.map(p=>`<a href="product.html?id=${encodeURIComponent(p.id)}"><b>${S.esc(p.name)}</b><div class="note">${S.esc(p.kurz)}</div></a>`).join('');
 if(!B.length){ document.getElementById('bald').remove(); document.querySelector('.jump a[href="#bald"]').remove(); }""")
 listpage("gravel.html", "Gravel", "Gravel", "Für Wege, die sich ändern.", "Der CG50: 28 Zoll, 50 mm Felgenhöhe, 30 mm Maulweite innen, 24 Speichen.", "p=>p.bereich==='gravel'",
- figure='<figure style="margin:34px 0 0"><img src="assets/img/gravel-rider.svg" width="570" height="760" alt="Gravel-Fahrer mit CUNUMA-Laufrädern im Wald" loading="lazy" decoding="async" style="width:100%;aspect-ratio:4/3;object-fit:cover;object-position:center 30%;display:block"></figure>')
+ figure='<figure style="margin:34px 0 0;aspect-ratio:4/3"><img src="assets/img/gravel-rider.svg" width="1200" height="900" alt="Gravel-Fahrer mit CUNUMA-Laufrädern im Wald" loading="lazy" decoding="async" style="width:100%;height:auto;aspect-ratio:4/3;object-fit:cover;object-position:center;display:block"></figure>')
 listpage("road.html", "Road", "Road", "Der CR50.", "Der CR50: 50 mm Felgenhöhe, 1.350 g leicht, 36T-Ratchet-Naben, 30 mm Außenbreite – für 650 €, bald bestellbar.", "p=>p.bereich==='road'",
- figure='<figure style="margin:34px 0 0"><img src="assets/img/road-rider.svg" width="864" height="898" alt="Rennradfahrer mit CUNUMA-Laufrädern auf einer Landstraße" loading="lazy" decoding="async" style="width:100%;aspect-ratio:4/3;object-fit:cover;object-position:center 30%;display:block"></figure>')
+ figure='<figure style="margin:34px 0 0;aspect-ratio:4/3"><img src="assets/img/road-rider.svg" width="1200" height="900" alt="Rennradfahrer mit CUNUMA-Laufrädern auf einer Landstraße" loading="lazy" decoding="async" style="width:100%;height:auto;aspect-ratio:4/3;object-fit:cover;object-position:center;display:block"></figure>')
 listpage("teile.html", "Teile & Zubehör", "Teile & Zubehör", "Die Details.", "Lenkerendstopfen aus eigenem 3D-Druck und Felgen-Decals in deiner Wunschfarbe.", "p=>p.bereich==='teile'")
 
 # ---------------- Produktseite ----------------
