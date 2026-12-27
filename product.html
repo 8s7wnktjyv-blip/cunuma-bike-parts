@@ -6,8 +6,8 @@
 <meta property="og:title" content="CUNUMA CG50 Laufradsatz | Carbon Gravel 28 Zoll — CUNUMA"><meta property="og:description" content="Der CUNUMA CG50: Carbon-Laufradsatz für Gravel, 28 Zoll, 50 mm Felgenhöhe, 30 mm Maulweite innen, 24 Speichen, 36T-Ratchet-Freilauf, 790,00 € inkl. MwSt., versandkostenfrei in Deutschland."><meta property="og:type" content="website">
 <meta property="og:url" content="https://8s7wnktjyv-blip.github.io/cunuma-bike-parts/product.html?id=cunuma-g50"><meta property="og:image" content="https://8s7wnktjyv-blip.github.io/cunuma-bike-parts/assets/img/g50.jpg">
 <meta name="twitter:card" content="summary_large_image">
-<link rel="stylesheet" href="assets/css/site.css?v=cd65c75f">
-<script src="assets/js/config.js?v=cd65c75f"></script><script src="assets/js/site.js?v=cd65c75f"></script>
+<link rel="stylesheet" href="assets/css/site.css?v=85a35160">
+<script src="assets/js/config.js?v=85a35160"></script><script src="assets/js/site.js?v=85a35160"></script>
 </head><body><main id="main">
 
 <section class="sec" style="padding-top:36px"><div class="wrap" id="pd"><p class="note">Produkt wird geladen …</p>
@@ -23,7 +23,8 @@ else{
   const pics=(p.bilder||[]).map((b,i)=>S.img(p,i)).filter(Boolean);
   const alts=pics.map((u,i)=>(p.bildAlt||[])[i]||(p.name+' – Bild '+(i+1)));
   const sh=p.sicherheit;
-  const canBuy=p.preis!=null&&p.status==='lieferbar';
+  const varianteOffen=!!(p.optionen&&p.optionen.bestaetigt===false);
+  const canBuy=p.preis!=null&&p.status==='lieferbar'&&!varianteOffen;
   const bereichName=p.bereich==='teile'?'Teile & Zubehör':p.bereich.toUpperCase();
   const bereichLink=p.bereich==='teile'?'teile.html':p.bereich+'.html';
   const emailOk=!S.open(S.F.email);
@@ -38,16 +39,16 @@ else{
   <div class="grid2" style="align-items:start">
    <div class="gal">${pics.length?`
      <div class="main"><button type="button" id="galMain" aria-label="Bild vergrößern"><img id="galImg" src="${S.esc(pics[0])}" alt="${S.esc(alts[0])}" fetchpriority="high" decoding="async"></button>
-     <span class="zoomhint">Tippen zum Vergrößern</span><span class="count" id="galCount">1 / ${pics.length}</span></div>
+     <span class="zoomhint">Tippen zum Vergrößern</span><span class="count" id="galCount">1 / ${pics.length}</span>${p.bildHinweis?`<span class="bildhinweis">${S.esc(p.bildHinweis)}</span>`:''}</div>
      ${pics.length>1?`<div class="thumbs" role="group" aria-label="Produktbilder">${pics.map((u,i)=>`<button type="button" data-pic="${i}" aria-pressed="${i===0}" aria-label="Bild ${i+1} anzeigen: ${S.esc(alts[i])}"><img src="${S.esc(u)}" alt="" loading="lazy" decoding="async"></button>`).join('')}</div>`:''}`
-     :'<div class="main" style="display:grid;place-items:center;color:var(--muted)">Foto folgt</div>'}
+     :'<div class="main foto-folgt-box"><span class="foto-folgt"><span>Foto folgt</span></span></div>'}
    </div>
    <div id="buybox"><p class="eyebrow">${S.esc(bereichName)}</p><h1 style="font-size:clamp(32px,5vw,52px)">${S.esc(p.name)}</h1><p class="lead" style="font-size:18px">${S.esc(p.kurz)}</p>
     ${p.id==='cunuma-g50'?'<div class="specstrip"><div><b>1.410 g</b><span>Gewicht Satz</span></div><div><b>50 mm</b><span>Felgenhöhe</span></div><div><b>30 mm</b><span>Maulweite</span></div><div><b>700c</b><span>28 Zoll</span></div></div>':''}
     <div style="margin:18px 0 10px">${S.priceLine(p)}</div>${S.statusTag(p)}
     <p>${S.esc(p.text)}</p>
     ${!S.C.shopOpen&&canBuy?`<div class="infobox"><b>Der Shop öffnet in Kürze.</b> Du kannst dir den Artikel schon in den Warenkorb legen – bestellen geht, sobald wir öffnen.${emailOk?' Fragen oder Vormerkung gern per <a href="kontakt.html?betreff='+encodeURIComponent(p.name)+'">Kontakt</a>.':''}</div>`:''}
-    ${p.optionen?`<fieldset><legend>${S.esc(p.optionen.titel)} wählen *</legend><div class="opt" id="opts">${p.optionen.werte.map(w=>`<label><input type="radio" name="opt" value="${S.esc(w)}"><span>${S.esc(w)}</span></label>`).join('')}</div></fieldset>`:''}
+    ${p.optionen?`<fieldset ${varianteOffen?'disabled':''}><legend>${S.esc(p.optionen.titel)} wählen *</legend><div class="opt" id="opts">${p.optionen.werte.map(w=>`<label><input type="radio" name="opt" value="${S.esc(w)}" ${varianteOffen?'disabled':''}><span>${S.esc(w)}</span></label>`).join('')}</div>${varianteOffen?'<p class="note" style="margin-top:10px"><b>Variante folgt:</b> Die Freilauf-Varianten stehen noch nicht fest. Sobald sie bestätigt sind, kannst du hier wählen und den Satz in den Warenkorb legen.</p>':''}</fieldset>`:''}
     ${p.eingabe?`<label for="eg">${S.esc(p.eingabe.titel)} *</label><input id="eg" placeholder="${S.esc(p.eingabe.platzhalter||'')}" autocomplete="off" maxlength="40"><p class="note">Farbübersicht: <a href="https://www.ral-farben.de/alle-ral-farben" target="_blank" rel="noopener">RAL-Farben</a>. Bildschirmfarben weichen leicht vom Original ab.</p>`:''}
     ${p.massanfertigung?`<p class="note"><b>Anfertigung nach deinem Wunsch:</b> Dieser Artikel ist vom Widerrufsrecht ausgeschlossen (§ 312g Abs. 2 Nr. 1 BGB). Die gesetzliche Gewährleistung gilt.</p>`:''}
     ${p.optionen&&p.bereich!=='teile'?`<details style="margin-top:10px"><summary>Welcher Freilaufkörper passt zu meiner Schaltung?</summary>
@@ -59,6 +60,7 @@ else{
       <option value="-">Campagnolo</option></select>
       <div id="fhr" aria-live="polite"></div><p class="note">Richtwert – im Zweifel ${emailOk?'schreib uns Modell und Kassette, wir prüfen es':'Modell und Kassette prüfen, bevor du bestellst'}.</p></details>`:''}
     ${canBuy&&S.C.shopOpen&&p.bestand!=null&&p.bestand<=3?`<p class="note" style="margin-top:12px"><b>Nur noch ${p.bestand} verfügbar.</b></p>`:''}
+    ${varianteOffen?`<div class="btns"><button type="button" class="btn" disabled>Variante folgt</button><a class="btn ghost" href="shop.html">Alle Produkte</a></div>`:''}
     ${canBuy?`<div class="qtyrow"><label for="qty">Menge</label><select id="qty">${Array.from({length:maxQty},(_,i)=>`<option value="${i+1}">${i+1}</option>`).join('')}</select></div>
     <p class="note" style="margin-top:14px">${lieferTxt}</p>
     <div class="btns"><button type="button" class="btn" id="add">In den Warenkorb</button><a class="btn ghost" href="warenkorb.html">Zum Warenkorb</a></div>
@@ -66,7 +68,7 @@ else{
     :`<div class="btns">${emailOk?`<a class="btn ghost" href="kontakt.html?betreff=${encodeURIComponent(p.name)}">Bei Verfügbarkeit benachrichtigen</a>`:'<p class="note">Dieser Artikel ist noch nicht bestellbar.</p>'}</div>`}
     <ul class="trust">${p.massanfertigung?'<li>Nach deinem Wunsch gefertigt</li>':(p.bereich==='teile'?'<li>Eigener 3D-Druck</li><li>Vor Verkauf geprüft</li>':'<li>Von Hand eingespeicht</li><li>Prüfprotokoll mit Seriennummer</li><li>Laufräder versandkostenfrei</li>')}${p.massanfertigung?'':'<li>14 Tage Widerrufsrecht</li>'}<li>Gesetzliche Gewährleistung</li></ul>
    </div></div>
-   ${p.id==='cunuma-g50'?`<div class="purpose"><p class="eyebrow">Der Zweck</p><h2>Gebaut für den Wechsel<br>des <em>Untergrunds.</em></h2><p class="lead">Der CG50 ist kein Spezialist für eine einzige Strecke. Er ist der Satz für Fahrer, die auf Asphalt Tempo machen und auf Schotter nicht langsamer werden wollen – 50 Millimeter Höhe, 30 Millimeter Maulweite, 24 Speichen je Laufrad.</p><div class="keyfeat"><div><b>Tempo ohne Nervosität</b><p>Die tiefe Felge hält das Tempo, die breite Maulweite gibt dem Reifen die Form für Grip und Komfort.</p></div><div><b>Direkt am Pedal</b><p>36T-Ratchet-Freilauf mit XDR-, Micro-Spline- oder HG-Körper – Vortrieb ohne Leerweg.</p></div><div><b>Gemessen statt behauptet</b><p>Handaufbau mit Tensiometer, Prüfprotokoll mit Seriennummer bei jedem Satz.</p></div></div></div>`:''}
+   ${p.id==='cunuma-g50'?`<div class="purpose"><p class="eyebrow">Der Zweck</p><h2>Gebaut für den Wechsel<br>des <em>Untergrunds.</em></h2><p class="lead">Der CG50 ist kein Spezialist für eine einzige Strecke. Er ist der Satz für Fahrer, die auf Asphalt Tempo machen und auf Schotter nicht langsamer werden wollen – 50 Millimeter Höhe, 30 Millimeter Maulweite, 24 Speichen je Laufrad.</p><div class="keyfeat"><div><b>Tempo ohne Nervosität</b><p>Die tiefe Felge hält das Tempo, die breite Maulweite gibt dem Reifen die Form für Grip und Komfort.</p></div><div><b>Direkt am Pedal</b><p>36T-Ratchet-Freilauf mit XDR-, Micro-Spline- oder HG-Körper – 36 Zähne, 10° Eingriffswinkel.</p></div><div><b>Gemessen statt behauptet</b><p>Handaufbau mit Tensiometer, Prüfprotokoll mit Seriennummer bei jedem Satz.</p></div></div></div>`:''}
       ${p.daten&&p.daten.length?`<div class="grid2" style="margin-top:56px;align-items:start"><div class="spec-card"><h2 style="font-size:26px">Technische Daten</h2><table class="spec">${p.daten.map(([k,v])=>`<tr><td>${S.esc(k)}</td><td>${S.val(v)}</td></tr>`).join('')}</table><p class="note">Alle Angaben nach Herstellerangabe, sofern nicht anders angegeben.</p></div>
    <div class="spec-card">${p.lieferumfang?`<h2 style="font-size:26px">Lieferumfang</h2><ul>${p.lieferumfang.map(x=>`<li>${S.esc(x)}</li>`).join('')}</ul>${sh&&/Ventile nicht/.test(sh.tubeless||'')?'<p class="note"><b>Nicht im Lieferumfang:</b> Tubeless-Ventile.</p>':''}`:''}
    ${sh?`<h2 style="font-size:26px;margin-top:26px">Sicherheit &amp; Grenzwerte</h2><table class="spec">
@@ -95,6 +97,7 @@ else{
   const galImg=document.getElementById('galImg'), galCount=document.getElementById('galCount');
   const lb=document.getElementById('lb'), lbImg=document.getElementById('lbImg'), lbCount=document.getElementById('lbCount');
   function showPic(i){ if(!pics.length) return; cur=(i+pics.length)%pics.length;
+    if(lbImg) lbImg.dispatchEvent(new Event('lb-reset'));
     if(galImg){ galImg.src=pics[cur]; galImg.alt=alts[cur]; }
     if(galCount) galCount.textContent=(cur+1)+' / '+pics.length;
     if(lbImg){ lbImg.src=pics[cur]; lbImg.alt=alts[cur]; }
@@ -116,7 +119,7 @@ else{
     incompatible=(v==='-');
     if(!v){ r.innerHTML=''; return; }
     if(incompatible){ r.innerHTML='<p class="warnbox"><b>Für Campagnolo bieten wir derzeit keinen Freilaufkörper an.</b> Dieser Satz passt nicht an deine Schaltung – bitte nicht bestellen.</p>'; return; }
-    r.innerHTML='<p class="note">Passend: <b>'+S.esc(v)+'</b> – unten ausgewählt.</p>';
+    r.innerHTML='<p class="note">Passend: <b>'+S.esc(v)+'</b> – oben ausgewählt.'+(v==='SRAM XDR'?' Für SRAM Eagle gilt: Eine XD-Kassette passt auf den XDR-Freilaufkörper nur mit 1,85-mm-Distanzring.':'')+'</p>';
     const i=[...document.querySelectorAll('input[name=opt]')].find(x=>x.value===v); if(i) i.checked=true; };
 
   function feedback(html,warn){ const ad=document.getElementById('added'); if(!ad) return;
@@ -136,6 +139,10 @@ else{
     S.cart.add(p.id,o,qty);
     feedback('<b>✓ Im Warenkorb:</b> '+S.esc(p.name)+(o?' ('+S.esc(o)+')':'')+' × '+qty+'. <a href="warenkorb.html">Zum Warenkorb</a> · <a href="shop.html">Weiter stöbern</a>',false);
     const b=document.getElementById('add'); if(b){ const t=b.textContent; b.textContent='Im Warenkorb ✓'; setTimeout(()=>{b.textContent=t;},2200); } }
+  document.querySelectorAll('input[name=opt]').forEach(i=>i.addEventListener('change',()=>{
+    if(incompatible){ incompatible=false; const fh2=document.getElementById('fh'); if(fh2) fh2.value='';
+      const r=document.getElementById('fhr'); if(r) r.innerHTML=''; } }));
+  if(lbImg) lbImg.addEventListener('lb-swipe',e=>showPic(cur+e.detail.dir));
   const addBtn=document.getElementById('add'); if(addBtn) addBtn.onclick=addToCart;
   const stickyAdd=document.getElementById('stickyAdd'); if(stickyAdd) stickyAdd.onclick=addToCart;
   const bar=document.getElementById('stickybar'), buybox=document.getElementById('buybox');

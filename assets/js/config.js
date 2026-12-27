@@ -1,7 +1,7 @@
 /* =====================================================================
    CUNUMA – ALLE DATEN AN EINER STELLE
    Hier trägst du Firmendaten, Preise, Versand und Sicherheitsangaben ein.
-   Alles, was mit "EINTRAGEN" beginnt, ist noch offen: Besucher sehen "auf Anfrage".
+   Alles, was mit "EINTRAGEN" beginnt, ist noch offen: Besucher sehen "folgt vor Verkaufsstart".
    Deine offenen Punkte siehst du, wenn du die Seite mit ?check=1 am Ende öffnest.
    Bearbeiten geht auch am iPhone: GitHub → Datei öffnen → Stift-Symbol.
    ===================================================================== */
@@ -101,8 +101,13 @@ window.CUNUMA = {
       status: 'lieferbar', kurz: '50 Millimeter. 1.350 Gramm. 36 Zähne.',
       text: 'Der CR50 ist der Rennrad-Laufradsatz von CUNUMA: Carbonfelge mit 50 Millimetern Höhe und 30 Millimetern Außenbreite, 1.350 Gramm leicht, mit 36T-Ratchet-Naben.',
       bilder: ['g50.jpg', 'cg50-hinterrad.jpg', 'cg50-vorderrad.jpg', 'g50-naben.jpg'],
-      bildAlt: ['CUNUMA CR50 Laufradsatz, Vorder- und Hinterrad', 'CUNUMA CR50 Hinterrad mit Schriftzug',
-                'CUNUMA CR50 Vorderrad mit Schriftzug', 'CUNUMA Naben vorne und hinten mit 36T-Ratchet-Freilauf'],
+      bildAlt: ['Abbildung zeigt CG50: Laufradsatz, Vorder- und Hinterrad', 'Abbildung zeigt CG50: Hinterrad mit Schriftzug',
+                'Abbildung zeigt CG50: Vorderrad mit Schriftzug', 'Abbildung zeigt CG50: Naben vorne und hinten mit 36T-Ratchet-Freilauf'],
+      bildHinweis: 'Abbildung zeigt CG50',
+      /* Freilauf-Varianten technisch vorbereitet, aber noch nicht bestaetigt:
+         bestaetigt erst auf true setzen, wenn die Varianten feststehen.
+         Solange ist der CR50 nicht in den Warenkorb legbar ("Variante folgt"). */
+      optionen: { titel: 'Freilaufkörper', werte: ['SRAM XDR', 'Shimano Micro Spline', 'Shimano HG'], bestaetigt: false },
       daten: [
         ['Felgenhöhe', '50 mm'], ['Außenbreite', '30 mm'], ['Gewicht Satz', '1.350 g (Herstellerangabe)'],
         ['Naben', '36T Ratchet'], ['Felge', 'Carbon'],
@@ -110,7 +115,15 @@ window.CUNUMA = {
         ['Reifenbreite', 'EINTRAGEN empfohlene Reifenbreite'],
         ['Achsen', 'EINTRAGEN Achsen vorne/hinten'],
         ['Bremsscheibenaufnahme', 'EINTRAGEN Center Lock oder 6-Loch']
-      ]
+      ],
+      lieferumfang: ['Laufrad vorne und hinten', 'gewählter Freilaufkörper (Variante folgt)', 'deutsche Anleitung und Prüfprotokoll mit Seriennummer'],
+      sicherheit: {
+        systemgewicht: 'EINTRAGEN max. Systemgewicht in kg (Prüfbericht Felge)',
+        reifendruck: 'EINTRAGEN max. Reifendruck in bar (Prüfbericht Felge)',
+        reifenbreite: 'EINTRAGEN empfohlene Reifenbreite',
+        tubeless: 'EINTRAGEN Tubeless-ready ja/nein',
+        hinweis: 'Vor der ersten Fahrt die Anleitung lesen; Reifendruck und Systemgewicht nicht überschreiten.'
+      }
     },
     {
       id: 'cunuma-endstopfen-light', name: 'Lenkerendstopfen Light (Paar)', bereich: 'teile', preis: 8.99,
