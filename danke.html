@@ -2,9 +2,13 @@
 <html lang="de"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Danke — CUNUMA</title><meta name="description" content="Bestellung bei CUNUMA.">
 <meta name="theme-color" content="#ffffff"><link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="canonical" href="https://8s7wnktjyv-blip.github.io/cunuma-bike-parts/danke.html">
+<meta name="robots" content="noindex">
 <meta property="og:title" content="Danke — CUNUMA"><meta property="og:description" content="Bestellung bei CUNUMA."><meta property="og:type" content="website">
-<link rel="stylesheet" href="assets/css/site.css?v=41b69730">
-<script src="assets/js/config.js?v=41b69730"></script><script src="assets/js/site.js?v=41b69730"></script>
+<meta property="og:url" content="https://8s7wnktjyv-blip.github.io/cunuma-bike-parts/danke.html"><meta property="og:image" content="https://8s7wnktjyv-blip.github.io/cunuma-bike-parts/assets/img/g50.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="assets/css/site.css?v=447dac46">
+<script src="assets/js/config.js?v=447dac46"></script><script src="assets/js/site.js?v=447dac46"></script>
 </head><body><main id="main">
 
 <section class="sec"><div class="wrap" style="max-width:720px" id="d"></div></section>
@@ -13,13 +17,15 @@
 const S=SITE, Z=S.C.zahlung; let o=null; try{ o=JSON.parse(sessionStorage.getItem('cunuma:last')||'null'); }catch(e){}
 const paid=new URLSearchParams(location.search).get('bezahlt');
 if(paid){ S.cart.clear(); document.getElementById('d').innerHTML=`<h1 style="font-size:44px">Danke für deine Bestellung.</h1>
-<p class="lead">Deine Zahlung ${paid==='paypal'?'über PayPal':'über Stripe'} ist eingegangen${o&&o.nr?` – Bestellnummer <b>${S.esc(o.nr)}</b>`:''}. Du bekommst eine Zahlungsbestätigung per E-Mail.</p>
+<p class="lead">Deine Zahlung ${paid==='paypal'?'über PayPal':'über Stripe'} wurde übermittelt. Wir prüfen den Eingang und bestätigen dir die Bestellung per E-Mail${o&&o.nr?` – Bestellnummer <b>${S.esc(o.nr)}</b>`:''}. Du bekommst eine Zahlungsbestätigung per E-Mail.</p>
 <p>Wir bauen und prüfen deinen Satz und melden uns mit der Versandbestätigung. Fragen? <a href="kontakt.html">Kontakt</a>.</p><div class="btns"><a class="btn" href="index.html">Zur Startseite</a></div>`; }
 else document.getElementById('d').innerHTML=o?`<h1 style="font-size:44px">Fast geschafft.</h1>
 <p class="lead">Bitte sende die vorbereitete E-Mail mit deiner Bestellung <b>${S.esc(o.nr)}</b> ab. Erst dann ist sie bei uns. Wir bestätigen sie dir per E-Mail.</p>
 <div class="box"><h3>Zahlung per Überweisung</h3><table class="spec"><tr><td>Betrag</td><td><b>${S.eur(o.total)}</b></td></tr><tr><td>Kontoinhaber</td><td>${S.esc(Z.kontoinhaber)}</td></tr><tr><td>IBAN</td><td>${S.val(Z.iban)}</td></tr>${Z.bic?`<tr><td>BIC</td><td>${S.esc(Z.bic)}</td></tr>`:''}<tr><td>Bank</td><td>${S.val(Z.bank)}</td></tr><tr><td>Verwendungszweck</td><td>${S.esc(o.nr)}</td></tr></table>
 <p class="note">Bitte erst nach unserer Bestätigung überweisen. Versand nach Zahlungseingang.</p></div>
-<p class="note">Hat sich kein E-Mail-Programm geöffnet? Dann schick die Bestellung an ${S.val(S.F.email)}:</p><pre style="white-space:pre-wrap;background:#f4f4f2;padding:14px;border-radius:6px;font-size:13px">${S.esc(o.body)}</pre>`
+<p class="note">Hat sich kein E-Mail-Programm geöffnet? Dann schick die Bestellung an ${S.val(S.F.email)}:</p><pre style="white-space:pre-wrap;background:#f4f4f2;padding:14px;border-radius:6px;font-size:13px">${S.esc(o.body)}</pre>
+<p class="note">E-Mail abgeschickt? Dann kannst du den Warenkorb leeren:</p><div class="btns"><button type="button" class="btn ghost" id="clearcart">Bestellung abgeschickt – Warenkorb leeren</button></div>`
 :'<h1 style="font-size:44px">Danke.</h1><p class="lead">Keine offene Bestellung gefunden.</p><a class="btn" href="shop.html">Zum Shop</a>';
+const cc=document.getElementById('clearcart'); if(cc) cc.onclick=()=>{ S.cart.clear(); cc.textContent='Warenkorb geleert ✓'; cc.disabled=true; };
 </script>
 </body></html>

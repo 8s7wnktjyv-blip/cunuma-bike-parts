@@ -17,7 +17,10 @@ const mwstHinweis=()=>F.kleinunternehmer?'Kein Ausweis der Umsatzsteuer (Kleinun
 /* ---------- Warenkorb (bleibt im Browser) ---------- */
 const KEY='cunuma:cart';
 const cart={
-  get(){ try{ const a=JSON.parse(localStorage.getItem(KEY)||'[]'); return Array.isArray(a)?a.filter(x=>prod(x.id)&&prod(x.id).preis!=null):[]; }catch(e){ return []; } },
+  get(){ try{ const a=JSON.parse(localStorage.getItem(KEY)||'[]'); if(!Array.isArray(a)) return [];
+    return a.filter(x=>x&&prod(x.id)&&prod(x.id).preis!=null).map(x=>{ const p=prod(x.id);
+      const max=p.bestand!=null?p.bestand:99;
+      return {id:x.id,opt:String(x.opt||'').slice(0,80),qty:Math.min(max,Math.max(1,parseInt(x.qty,10)||1))}; }); }catch(e){ return []; } },
   set(a){ try{ localStorage.setItem(KEY,JSON.stringify(a)); }catch(e){} badge(); },
   add(id,opt,qty){ const a=cart.get(); const k=a.find(x=>x.id===id&&x.opt===opt); if(k) k.qty+=qty; else a.push({id,opt:opt||'',qty}); cart.set(a); },
   qty(i,d){ const a=cart.get(); if(!a[i]) return; a[i].qty=Math.max(1,a[i].qty+d); cart.set(a); },
@@ -33,26 +36,34 @@ function badge(){ const n=cart.get().reduce((s,x)=>s+x.qty,0); document.querySel
 
 /* ---------- Startklar-Check: was fehlt noch vor dem Verkauf? ---------- */
 function missingList(){ const m=[];
+  if(!C.shopOpen) m.push('Shop ist noch geschlossen (shopOpen: false in config.js)');
   [['Straße',F.strasse],['E-Mail',F.email]].forEach(([k,v])=>{ if(open(v)) m.push('Firmendaten: '+k); });
-  [['IBAN',C.zahlung.iban],['Bank',C.zahlung.bank]].forEach(([k,v])=>{ if(open(v)) m.push('Zahlung: '+k); });
-  if(open(C.versand.lieferzeit)) m.push('Versand: Lieferzeit');
-  C.produkte.filter(p=>p.status==='lieferbar').forEach(p=>{ const LB={systemgewicht:'max. Systemgewicht',reifendruck:'max. Reifendruck',reifenbreite:'Reifenbreite',tubeless:'Tubeless ja/nein'}; Object.entries(p.sicherheit||{}).forEach(([k,v])=>{ if(open(v)) m.push(p.name+': '+(LB[k]||k)); }); });
-  if(C.produktBildQuelle) m.push('Produktbilder liegen noch bei FreeMilk – in assets/img hochladen');
-  m.push('Startseite: Gravel-Bild kommt noch von FreeMilk');
+  if(!F.kleinunternehmer&&!F.ustId) m.push('Firmendaten: USt-IdNr. fehlt (oder Kleinunternehmer-Status prüfen)');
   const Z=C.zahlung.methoden||{};
-  if(!(Z.paypal&&Z.paypal.clientId)) m.push('Zahlung: PayPal nicht verbunden (Client ID fehlt)');
-  if(!(Z.stripe&&Z.stripe.aktiv)) m.push('Zahlung: Stripe nicht verbunden (Karte, Apple Pay, Google Pay, Klarna)');
+  if(Z.vorkasse!==false) [['IBAN',C.zahlung.iban],['Bank',C.zahlung.bank]].forEach(([k,v])=>{ if(open(v)) m.push('Zahlung Vorkasse: '+k); });
+  if(Z.paypal&&Z.paypal.clientId&&!/^[A-Za-z0-9_-]{20,}$/.test(Z.paypal.clientId)) m.push('Zahlung: PayPal-Client-ID sieht nicht gültig aus');
+  if(open(C.versand.lieferzeit)) m.push('Versand: Lieferzeit');
+  C.produkte.filter(p=>p.status==='lieferbar').forEach(p=>{
+    (p.daten||[]).forEach(([k,v])=>{ if(open(v)) m.push(p.name+': '+k); });
+    const LB={systemgewicht:'max. Systemgewicht',reifendruck:'max. Reifendruck',reifenbreite:'Reifenbreite',tubeless:'Tubeless ja/nein'};
+    Object.entries(p.sicherheit||{}).forEach(([k,v])=>{ if(k!=='hinweis'&&open(v)) m.push(p.name+': '+(LB[k]||k)); });
+    if(Z.stripe&&Z.stripe.aktiv){ const links=p.stripe||{};
+      const keys=p.optionen?p.optionen.werte:['*'];
+      keys.forEach(k=>{ if(!links[k]) m.push(p.name+': Stripe-Payment-Link fehlt ('+k+')'); }); }
+  });
+  if(C.produktBildQuelle) m.push('Produktbilder liegen extern ('+C.produktBildQuelle+') – besser in assets/img hochladen');
   m.push('Lenkerendstopfen: vorläufige Bilder durch eigene Fotos ersetzen, Lizenz der Druckmodelle prüfen');
   m.push('AGB-Text und Datenschutzerklärung aus dem Rechtstexte-Dienst einsetzen');
+  m.push('Gewerbe angemeldet? Erst dann shopOpen auf true setzen');
   return m; }
 
 /* ---------- Kopf und Fuß ---------- */
 function chrome(){
   const here=(location.pathname.split('/').pop()||'index.html');
   const nav=[['shop.html','Shop'],['gravel.html','Gravel'],['technik.html','So bauen wir'],['about.html','Über uns'],['faq.html','FAQ'],['kontakt.html','Kontakt']];
-  const hd=document.createElement('div');
+  const hd=document.createElement('div'); hd.className='chrome';
   hd.innerHTML=`<a class="skip" href="#main">Zum Inhalt springen</a>
-  <div class="usp"><div class="wrap"><span>Versandkostenfrei</span><span>Prüfprotokoll</span><span>14 Tage Widerruf</span></div></div>
+  <div class="usp"><div class="wrap"><span>Laufräder versandkostenfrei</span><span>Prüfprotokoll mit Seriennummer</span><span>14 Tage Widerruf</span></div></div>
   <header class="hd"><div class="wrap">
     <a class="logo" href="index.html" aria-label="CUNUMA Startseite">${LOGO}</a>
     <nav class="nav" id="nav">${nav.map(([h,t])=>`<a href="${h}"${h===here?' aria-current="page"':''}>${t}</a>`).join('')}</nav>
@@ -80,9 +91,11 @@ function chrome(){
 function priceLine(p){ if(p.preis==null) return '<span class="tag">in Entwicklung</span>';
   const ship=(p.bereich==='gravel'||p.bereich==='road')&&C.versand.laufradFrei?'versandkostenfrei in Deutschland':`zzgl. ${eur(C.versand.kleinteilePreis)} Versand (frei ab ${eur(C.versand.frei_ab)})`;
   return `<span class="price">${eur(p.preis)}</span><div class="note">${mwstHinweis()}, ${ship}. <a href="versand.html">Versand &amp; Zahlung</a></div>`; }
-function statusTag(p){ return p.status==='lieferbar'?'<span class="tag ok">lieferbar</span>':p.status==='ausverkauft'?'<span class="tag">ausverkauft</span>':'<span class="tag">bald verfügbar</span>'; }
+function statusTag(p){ if(p.status==='ausverkauft') return '<span class="tag">ausverkauft</span>';
+  if(p.status!=='lieferbar') return '<span class="tag">bald verfügbar</span>';
+  return C.shopOpen?'<span class="tag ok">lieferbar</span>':'<span class="tag ok">bald bestellbar</span>'; }
 function cardHtml(p){ const im=img(p,0);
-  return `<a class="card" href="product.html?id=${encodeURIComponent(p.id)}"><div class="ph">${im?`<img src="${esc(im)}" alt="${esc(p.name)}" loading="lazy" onerror="this.remove()">`:'Foto folgt'}</div>
+  return `<a class="card" href="product.html?id=${encodeURIComponent(p.id)}"><div class="ph">${im?`<img src="${esc(im)}" alt="${esc((p.bildAlt||[])[0]||p.name)}" loading="lazy" decoding="async" onerror="this.remove()">`:'Foto folgt'}</div>
   <div class="bd">${statusTag(p)}<h3 style="margin-top:10px">${esc(p.name)}</h3><p class="note" style="margin:0 0 10px">${esc(p.kurz)}</p>${p.preis!=null?`<span class="price">${eur(p.preis)}</span>`:''}</div></a>`; }
 
 /* ---------- Zahlungsarten ---------- */
@@ -92,6 +105,8 @@ function payMethods(){ const Z=C.zahlung.methoden||{vorkasse:true}, L=[];
   L.push({id:'stripe',name:'Kreditkarte, Apple Pay, Google Pay, Klarna oder SEPA-Lastschrift',info:'Sichere Zahlung über Stripe.',ok:!!(Z.stripe&&Z.stripe.aktiv)});
   return L.filter(x=>x.ok||CHECK); }
 function payNames(){ return payMethods().filter(x=>x.ok).map(x=>x.name); }
+window.addEventListener('pageshow',badge);
+window.addEventListener('storage',e=>{ if(e.key===KEY) badge(); });
 window.SITE={CHECK,payMethods,payNames,C,F,esc,open,val,eur,prod,img,cart,priceLine,statusTag,cardHtml,mwstHinweis,missingList};
 document.addEventListener('DOMContentLoaded',chrome);
 })();

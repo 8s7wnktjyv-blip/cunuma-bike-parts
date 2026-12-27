@@ -1,28 +1,52 @@
 <!DOCTYPE html>
 <html lang="de"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Produkt — CUNUMA</title><meta name="description" content="Produktdetails, technische Daten, Sicherheitsangaben und Bestellung.">
+<title>CUNUMA CG50 Laufradsatz | Carbon Gravel 28 Zoll — CUNUMA</title><meta name="description" content="Der CUNUMA CG50: Carbon-Laufradsatz für Gravel, 28 Zoll, 50 mm Felgenhöhe, 30 mm Maulweite innen, 24 Speichen, 36T-Ratchet-Freilauf, 790,00 € inkl. MwSt., versandkostenfrei in Deutschland.">
 <meta name="theme-color" content="#ffffff"><link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
-<meta property="og:title" content="Produkt — CUNUMA"><meta property="og:description" content="Produktdetails, technische Daten, Sicherheitsangaben und Bestellung."><meta property="og:type" content="website">
-<link rel="stylesheet" href="assets/css/site.css?v=41b69730">
-<script src="assets/js/config.js?v=41b69730"></script><script src="assets/js/site.js?v=41b69730"></script>
+<link rel="canonical" href="https://8s7wnktjyv-blip.github.io/cunuma-bike-parts/product.html?id=cunuma-g50">
+<meta property="og:title" content="CUNUMA CG50 Laufradsatz | Carbon Gravel 28 Zoll — CUNUMA"><meta property="og:description" content="Der CUNUMA CG50: Carbon-Laufradsatz für Gravel, 28 Zoll, 50 mm Felgenhöhe, 30 mm Maulweite innen, 24 Speichen, 36T-Ratchet-Freilauf, 790,00 € inkl. MwSt., versandkostenfrei in Deutschland."><meta property="og:type" content="website">
+<meta property="og:url" content="https://8s7wnktjyv-blip.github.io/cunuma-bike-parts/product.html?id=cunuma-g50"><meta property="og:image" content="https://8s7wnktjyv-blip.github.io/cunuma-bike-parts/assets/img/g50.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="assets/css/site.css?v=447dac46">
+<script src="assets/js/config.js?v=447dac46"></script><script src="assets/js/site.js?v=447dac46"></script>
 </head><body><main id="main">
 
-<section class="sec"><div class="wrap" id="pd"><p class="note">Produkt wird geladen …</p></div></section>
+<section class="sec" style="padding-top:36px"><div class="wrap" id="pd"><p class="note">Produkt wird geladen …</p>
+<noscript><h1 style="font-size:40px">CUNUMA CG50 Laufradsatz</h1>
+<p>Carbon-Laufradsatz für Gravel: 28 Zoll, 50 mm Felgenhöhe, 30 mm Maulweite innen, 24 Speichen, 36T-Ratchet-Freilauf, 790,00 € inkl. 19 % MwSt., versandkostenfrei in Deutschland.</p>
+<p>Für Variantenauswahl und Warenkorb braucht diese Seite JavaScript. Alle Produkte findest du im <a href="shop.html">Shop</a>.</p></noscript>
+</div></section>
 </main><script>
 
 const S=SITE, id=new URLSearchParams(location.search).get('id')||'cunuma-g50', p=S.prod(id), el=document.getElementById('pd');
-if(!p){ el.innerHTML='<h1 style="font-size:40px">Produkt nicht gefunden</h1><a class="btn" href="shop.html">Zum Shop</a>'; }
+if(!p){ el.innerHTML='<h1 style="font-size:40px">Produkt nicht gefunden</h1><p class="lead">Dieses Produkt gibt es nicht (mehr).</p><div class="btns"><a class="btn" href="shop.html">Zum Shop</a></div>'; }
 else{
-  document.title=p.name+' — CUNUMA';
   const pics=(p.bilder||[]).map((b,i)=>S.img(p,i)).filter(Boolean);
+  const alts=pics.map((u,i)=>(p.bildAlt||[])[i]||(p.name+' – Bild '+(i+1)));
   const sh=p.sicherheit;
   const canBuy=p.preis!=null&&p.status==='lieferbar';
-  el.innerHTML=`<div class="grid2" style="align-items:start">
-   <div class="gal">${pics.length?pics.map((u,i)=>`<div class="shot"><img src="${S.esc(u)}" alt="${S.esc(p.name)} – Bild ${i+1}" ${i?'loading="lazy"':''} onerror="this.parentNode.remove()"></div>`).join(''):'<div class="shot" style="display:grid;place-items:center;color:#888">Foto folgt</div>'}</div>
-   <div><p class="eyebrow">${S.esc(p.bereich==='teile'?'Teile':p.bereich.toUpperCase())}</p><h1 style="font-size:clamp(32px,5vw,52px)">${S.esc(p.name)}</h1><p class="lead" style="font-size:18px">${S.esc(p.kurz)}</p>
-    <div style="margin:18px 0">${S.priceLine(p)}</div>${S.statusTag(p)}
+  const bereichName=p.bereich==='teile'?'Teile & Zubehör':p.bereich.toUpperCase();
+  const bereichLink=p.bereich==='teile'?'teile.html':p.bereich+'.html';
+  const emailOk=!S.open(S.F.email);
+  const maxQty=p.bestand!=null?Math.min(p.bestand,5):5;
+  const lieferTxt=S.open(S.C.versand.lieferzeit)?'Die Lieferzeit geben wir zur Shop-Eröffnung bekannt.':'Lieferzeit: '+S.esc(S.C.versand.lieferzeit)+'.';
+  const hersteller=[S.F.marke,S.F.inhaber,S.F.strasse,S.F.plzOrt,S.F.email].filter(v=>!S.open(v)).map(v=>S.esc(v)).join(', ');
+  const sicherOffen=sh&&[sh.systemgewicht,sh.reifendruck,sh.reifenbreite].some(v=>S.open(v));
+  const cross=S.C.produkte.filter(x=>x.id!==p.id&&x.status==='lieferbar'&&x.preis!=null).slice(0,3);
+  document.title=p.name+' — CUNUMA';
+  el.innerHTML=`
+  <nav class="crumbs" aria-label="Brotkrumen"><a href="shop.html">Shop</a><span aria-hidden="true">›</span><a href="${bereichLink}">${S.esc(bereichName)}</a><span aria-hidden="true">›</span><span aria-current="page">${S.esc(p.name)}</span></nav>
+  <div class="grid2" style="align-items:start">
+   <div class="gal">${pics.length?`
+     <div class="main"><button type="button" id="galMain" aria-label="Bild vergrößern"><img id="galImg" src="${S.esc(pics[0])}" alt="${S.esc(alts[0])}" fetchpriority="high" decoding="async"></button>
+     <span class="zoomhint">Tippen zum Vergrößern</span><span class="count" id="galCount">1 / ${pics.length}</span></div>
+     ${pics.length>1?`<div class="thumbs" role="group" aria-label="Produktbilder">${pics.map((u,i)=>`<button type="button" data-pic="${i}" aria-pressed="${i===0}" aria-label="Bild ${i+1} anzeigen: ${S.esc(alts[i])}"><img src="${S.esc(u)}" alt="" loading="lazy" decoding="async"></button>`).join('')}</div>`:''}`
+     :'<div class="main" style="display:grid;place-items:center;color:var(--muted)">Foto folgt</div>'}
+   </div>
+   <div id="buybox"><p class="eyebrow">${S.esc(bereichName)}</p><h1 style="font-size:clamp(32px,5vw,52px)">${S.esc(p.name)}</h1><p class="lead" style="font-size:18px">${S.esc(p.kurz)}</p>
+    <div style="margin:18px 0 10px">${S.priceLine(p)}</div>${S.statusTag(p)}
     <p>${S.esc(p.text)}</p>
-    ${p.optionen?`<label>${S.esc(p.optionen.titel)}</label><div class="opt">${p.optionen.werte.map((w,i)=>`<label><input type="radio" name="opt" value="${S.esc(w)}" ${i?'':'checked'}><span>${S.esc(w)}</span></label>`).join('')}</div>`:''}
+    ${!S.C.shopOpen&&canBuy?`<div class="infobox"><b>Der Shop öffnet in Kürze.</b> Du kannst dir den Artikel schon in den Warenkorb legen – bestellen geht, sobald wir öffnen.${emailOk?' Fragen oder Vormerkung gern per <a href="kontakt.html?betreff='+encodeURIComponent(p.name)+'">Kontakt</a>.':''}</div>`:''}
+    ${p.optionen?`<fieldset><legend>${S.esc(p.optionen.titel)} wählen *</legend><div class="opt" id="opts">${p.optionen.werte.map(w=>`<label><input type="radio" name="opt" value="${S.esc(w)}"><span>${S.esc(w)}</span></label>`).join('')}</div></fieldset>`:''}
     ${p.eingabe?`<label for="eg">${S.esc(p.eingabe.titel)} *</label><input id="eg" placeholder="${S.esc(p.eingabe.platzhalter||'')}" autocomplete="off" maxlength="40"><p class="note">Farbübersicht: <a href="https://www.ral-farben.de/alle-ral-farben" target="_blank" rel="noopener">RAL-Farben</a>. Bildschirmfarben weichen leicht vom Original ab.</p>`:''}
     ${p.massanfertigung?`<p class="note"><b>Anfertigung nach deinem Wunsch:</b> Dieser Artikel ist vom Widerrufsrecht ausgeschlossen (§ 312g Abs. 2 Nr. 1 BGB). Die gesetzliche Gewährleistung gilt.</p>`:''}
     ${p.optionen&&p.bereich!=='teile'?`<details style="margin-top:10px"><summary>Welcher Freilaufkörper passt zu meiner Schaltung?</summary>
@@ -32,33 +56,114 @@ else{
       <option value="Shimano Micro Spline">Shimano MTB 12-fach (Deore, SLX, XT, XTR) und GRX 1×12</option>
       <option value="Shimano HG">Shimano oder SRAM 8- bis 11-fach mit 11er-Ritzel</option>
       <option value="-">Campagnolo</option></select>
-      <p class="note" id="fhr"></p><p class="note">Richtwert – im Zweifel schreib uns Modell und Kassette, wir prüfen es.</p></details>`:''}
-    ${canBuy&&p.bestand!=null&&p.bestand<=3?`<p class="note" style="margin-top:12px"><b>Nur noch ${p.bestand} verfügbar.</b></p>`:''}
-    ${canBuy?`<p class="note" style="margin-top:16px">Lieferzeit: ${S.val(S.C.versand.lieferzeit)}</p><div class="btns"><button class="btn" id="add">In den Warenkorb</button><a class="btn ghost" href="warenkorb.html">Zum Warenkorb</a></div><p class="note" id="added" hidden>Im Warenkorb.</p>${S.C.shopOpen?'':'<p class="note">Die Online-Bestellung startet in Kürze. Fragen oder Vormerkung gern per <a href="kontakt.html?betreff=CG50">Kontakt</a>.</p>'}`:`<div class="btns"><a class="btn ghost" href="kontakt.html?betreff=${encodeURIComponent(p.name)}">Bei Verfügbarkeit benachrichtigen</a></div>`}
-    <ul class="trust">${p.massanfertigung?'<li>Nach deinem Wunsch gefertigt</li>':(p.bereich==='teile'?'<li>Eigener 3D-Druck</li><li>Vor Verkauf geprüft</li>':'<li>Von Hand eingespeicht</li><li>Prüfprotokoll mit Seriennummer</li><li>Versandkostenfrei</li>')}${p.massanfertigung?'':'<li>14 Tage Widerrufsrecht</li>'}<li>Gesetzliche Gewährleistung</li></ul>
+      <div id="fhr" aria-live="polite"></div><p class="note">Richtwert – im Zweifel ${emailOk?'schreib uns Modell und Kassette, wir prüfen es':'Modell und Kassette prüfen, bevor du bestellst'}.</p></details>`:''}
+    ${canBuy&&S.C.shopOpen&&p.bestand!=null&&p.bestand<=3?`<p class="note" style="margin-top:12px"><b>Nur noch ${p.bestand} verfügbar.</b></p>`:''}
+    ${canBuy?`<div class="qtyrow"><label for="qty">Menge</label><select id="qty">${Array.from({length:maxQty},(_,i)=>`<option value="${i+1}">${i+1}</option>`).join('')}</select></div>
+    <p class="note" style="margin-top:14px">${lieferTxt}</p>
+    <div class="btns"><button type="button" class="btn" id="add">In den Warenkorb</button><a class="btn ghost" href="warenkorb.html">Zum Warenkorb</a></div>
+    <div id="added" aria-live="polite"></div>`
+    :`<div class="btns">${emailOk?`<a class="btn ghost" href="kontakt.html?betreff=${encodeURIComponent(p.name)}">Bei Verfügbarkeit benachrichtigen</a>`:'<p class="note">Dieser Artikel ist noch nicht bestellbar.</p>'}</div>`}
+    <ul class="trust">${p.massanfertigung?'<li>Nach deinem Wunsch gefertigt</li>':(p.bereich==='teile'?'<li>Eigener 3D-Druck</li><li>Vor Verkauf geprüft</li>':'<li>Von Hand eingespeicht</li><li>Prüfprotokoll mit Seriennummer</li><li>Laufräder versandkostenfrei</li>')}${p.massanfertigung?'':'<li>14 Tage Widerrufsrecht</li>'}<li>Gesetzliche Gewährleistung</li></ul>
    </div></div>
-   ${p.daten&&p.daten.length?`<div class="grid2" style="margin-top:50px;align-items:start"><div><h2 style="font-size:26px">Technische Daten</h2><table class="spec">${p.daten.map(([k,v])=>`<tr><td>${S.esc(k)}</td><td>${S.val(v)}</td></tr>`).join('')}</table><p class="note">Alle Angaben nach Herstellerangabe.</p></div>
-   <div>${p.lieferumfang?`<h2 style="font-size:26px">Lieferumfang</h2><ul>${p.lieferumfang.map(x=>`<li>${S.esc(x)}</li>`).join('')}</ul>`:''}
+   ${p.daten&&p.daten.length?`<div class="grid2" style="margin-top:50px;align-items:start"><div><h2 style="font-size:26px">Technische Daten</h2><table class="spec">${p.daten.map(([k,v])=>`<tr><td>${S.esc(k)}</td><td>${S.val(v)}</td></tr>`).join('')}</table><p class="note">Alle Angaben nach Herstellerangabe, sofern nicht anders angegeben.</p></div>
+   <div>${p.lieferumfang?`<h2 style="font-size:26px">Lieferumfang</h2><ul>${p.lieferumfang.map(x=>`<li>${S.esc(x)}</li>`).join('')}</ul>${sh&&/Ventile nicht/.test(sh.tubeless||'')?'<p class="note"><b>Nicht im Lieferumfang:</b> Tubeless-Ventile.</p>':''}`:''}
    ${sh?`<h2 style="font-size:26px;margin-top:26px">Sicherheit &amp; Grenzwerte</h2><table class="spec">
      <tr><td>Max. Systemgewicht (Fahrer, Rad, Gepäck)</td><td>${S.val(sh.systemgewicht)}</td></tr>
      <tr><td>Max. Reifendruck</td><td>${S.val(sh.reifendruck)}</td></tr><tr><td>Empfohlene Reifenbreite</td><td>${S.val(sh.reifenbreite)}</td></tr>
-     <tr><td>Tubeless-ready</td><td>${S.val(sh.tubeless)}</td></tr></table><p class="note">${S.esc(sh.hinweis)}</p>
-     <p class="note"><b>Hersteller:</b> ${S.esc(S.F.marke)}, ${S.esc(S.F.inhaber)}, ${S.val(S.F.strasse)}, ${S.esc(S.F.plzOrt)}, ${S.val(S.F.email)}</p>`:''}</div></div>`:''}`;
-  const b=document.getElementById('add'); if(b) b.onclick=()=>{ let o=(document.querySelector('input[name=opt]:checked')||{}).value||'';
-    const have=S.cart.get().filter(x=>x.id===p.id).reduce((n,x)=>n+x.qty,0); const ad=document.getElementById('added');
+     <tr><td>Tubeless-ready</td><td>${S.val(sh.tubeless)}</td></tr></table>
+     ${sicherOffen?'<p class="note"><b>Wichtig:</b> Die noch offenen Grenzwerte veröffentlichen wir vor dem Verkaufsstart hier und in der Anleitung. Vorher ist der Satz nicht bestellbar.</p>':''}
+     <p class="note">${S.esc(sh.hinweis)}</p>
+     <p class="note"><b>Hersteller:</b> ${hersteller}</p>`:''}</div></div>`:''}
+   <div style="margin-top:50px;max-width:820px"><h2 style="font-size:26px">Gut zu wissen</h2>
+   ${p.optionen&&p.bereich!=='teile'?'<details><summary>Kann ich den Freilaufkörper später wechseln?</summary><p>Ja, der Freilaufkörper ist später wechselbar. Wähle bei der Bestellung den passenden zu deiner Kassette – die Hilfe oben zeigt, welcher das ist.</p></details>':''}
+   ${sh?'<details><summary>Ist der Satz tubeless-ready?</summary><p>'+S.val(sh.tubeless)+'. Die Grenzwerte für Reifendruck und Systemgewicht stehen oben unter „Sicherheit &amp; Grenzwerte“ und in der Anleitung.</p></details>':''}
+   <details><summary>Wie läuft die Bestellung?</summary><p>${S.C.shopOpen?'In den Warenkorb legen, Angaben ausfüllen und zahlungspflichtig bestellen.':'Der Shop öffnet in Kürze. Du kannst dir den Artikel schon in den Warenkorb legen; die Bestellung wird mit der Eröffnung möglich.'} Details unter <a href="versand.html">Versand &amp; Zahlung</a>.</p></details>
+   ${p.massanfertigung?'<details><summary>Kann ich zurückgeben?</summary><p>Dieser Artikel wird nach deinem Wunsch angefertigt und ist vom Widerrufsrecht ausgeschlossen (§ 312g Abs. 2 Nr. 1 BGB). Die gesetzliche Gewährleistung gilt.</p></details>'
+     :'<details><summary>Kann ich zurückgeben?</summary><p>Als Verbraucher hast du ein 14-tägiges Widerrufsrecht. Details in der <a href="widerruf.html">Widerrufsbelehrung</a>.</p></details>'}
+   ${p.bereich!=='teile'?'<details><summary>Wer baut und prüft den Satz?</summary><p>Ein gelernter Fahrradmonteur speicht jeden Satz von Hand ein, misst Speichenspannung sowie Rund- und Seitenschlag und legt ein Prüfprotokoll mit Seriennummer bei. Mehr unter <a href="technik.html">Technik &amp; Qualität</a>.</p></details>':''}
+   </div>
+   ${cross.length?`<div style="margin-top:50px"><h2 style="font-size:26px">Passend dazu</h2><div class="grid3" style="margin-top:20px">${cross.map(S.cardHtml).join('')}</div></div>`:''}
+   ${canBuy?`<div class="stickybar" id="stickybar"><span class="p">${S.eur(p.preis)}</span><button type="button" class="btn" id="stickyAdd">In den Warenkorb</button></div>`:''}
+   ${pics.length?`<dialog class="lb" id="lb" aria-label="Produktbild groß"><img id="lbImg" src="${S.esc(pics[0])}" alt="${S.esc(alts[0])}">
+     <div class="lbbar"><button type="button" id="lbPrev" aria-label="Vorheriges Bild">‹</button><span id="lbCount">1 / ${pics.length}</span>
+     <button type="button" id="lbNext" aria-label="Nächstes Bild">›</button><button type="button" id="lbClose">Schließen</button></div></dialog>`:''}`;
+
+  /* Galerie + Lightbox */
+  let cur=0;
+  const galImg=document.getElementById('galImg'), galCount=document.getElementById('galCount');
+  const lb=document.getElementById('lb'), lbImg=document.getElementById('lbImg'), lbCount=document.getElementById('lbCount');
+  function showPic(i){ if(!pics.length) return; cur=(i+pics.length)%pics.length;
+    if(galImg){ galImg.src=pics[cur]; galImg.alt=alts[cur]; }
+    if(galCount) galCount.textContent=(cur+1)+' / '+pics.length;
+    if(lbImg){ lbImg.src=pics[cur]; lbImg.alt=alts[cur]; }
+    if(lbCount) lbCount.textContent=(cur+1)+' / '+pics.length;
+    document.querySelectorAll('[data-pic]').forEach(b=>b.setAttribute('aria-pressed',String(+b.dataset.pic===cur))); }
+  document.querySelectorAll('[data-pic]').forEach(b=>b.onclick=()=>showPic(+b.dataset.pic));
+  const galMain=document.getElementById('galMain');
+  if(galMain&&lb) galMain.onclick=()=>{ showPic(cur); if(lb.showModal) lb.showModal(); };
+  if(lb){ document.getElementById('lbClose').onclick=()=>lb.close();
+    document.getElementById('lbPrev').onclick=()=>showPic(cur-1);
+    document.getElementById('lbNext').onclick=()=>showPic(cur+1);
+    lb.addEventListener('click',e=>{ if(e.target===lb) lb.close(); });
+    lb.addEventListener('keydown',e=>{ if(e.key==='ArrowLeft') showPic(cur-1); if(e.key==='ArrowRight') showPic(cur+1); }); }
+
+  /* Freilauf-Hilfe: Inkompatibilität blockiert den Warenkorb */
+  let incompatible=false;
+  const fh=document.getElementById('fh');
+  if(fh) fh.onchange=()=>{ const v=fh.value, r=document.getElementById('fhr');
+    incompatible=(v==='-');
+    if(!v){ r.innerHTML=''; return; }
+    if(incompatible){ r.innerHTML='<p class="warnbox"><b>Für Campagnolo bieten wir derzeit keinen Freilaufkörper an.</b> Dieser Satz passt nicht an deine Schaltung – bitte nicht bestellen.</p>'; return; }
+    r.innerHTML='<p class="note">Passend: <b>'+S.esc(v)+'</b> – unten ausgewählt.</p>';
+    const i=[...document.querySelectorAll('input[name=opt]')].find(x=>x.value===v); if(i) i.checked=true; };
+
+  function feedback(html,warn){ const ad=document.getElementById('added'); if(!ad) return;
+    ad.innerHTML='<div class="addedbox'+(warn?' warn':'')+'">'+html+'</div>'; }
+  function addToCart(){
+    if(incompatible){ feedback('<b>Passt nicht zu deiner Schaltung:</b> Für Campagnolo gibt es derzeit keinen Freilaufkörper. Bitte nicht bestellen.',true);
+      document.getElementById('buybox').scrollIntoView({block:'start',behavior:'smooth'}); return; }
+    let o=(document.querySelector('input[name=opt]:checked')||{}).value||'';
+    if(p.optionen&&!o){ feedback('<b>Bitte zuerst '+(p.optionen.titel==='Freilaufkörper'?'einen Freilaufkörper':S.esc(p.optionen.titel))+' wählen.</b>',true);
+      const first=document.querySelector('input[name=opt]'); if(first){ first.focus(); first.scrollIntoView({block:'center',behavior:'smooth'}); } return; }
     if(p.eingabe){ const f=document.getElementById('eg'), v=f.value.trim().replace(/^ral/i,'RAL').replace(/\s+/g,' ');
-      if(!new RegExp(p.eingabe.muster||'.','i').test(v)){ ad.textContent=p.eingabe.fehler||'Bitte ausfüllen.'; ad.hidden=false; f.focus(); return; }
+      if(!new RegExp(p.eingabe.muster||'.','i').test(v)){ feedback('<b>'+S.esc(p.eingabe.fehler||'Bitte ausfüllen.')+'</b>',true); f.focus(); return; }
       o=(o?o+', ':'')+v.replace(/^RAL(\d)/,'RAL $1'); }
-    if(p.bestand!=null&&have>=p.bestand){ ad.textContent='Mehr als '+p.bestand+' Stück sind gerade nicht verfügbar.'; ad.hidden=false; return; }
-    S.cart.add(p.id,o,1); ad.innerHTML='Im Warenkorb. <a href="warenkorb.html">Zur Kasse</a>'; ad.hidden=false; };
-  const fh=document.getElementById('fh'); if(fh) fh.onchange=()=>{ const v=fh.value, r=document.getElementById('fhr');
-    if(!v){ r.textContent=''; return; } if(v==='-'){ r.textContent='Für Campagnolo bieten wir derzeit keinen Freilaufkörper an.'; return; }
-    r.innerHTML='Passend: <b>'+S.esc(v)+'</b>'; const i=[...document.querySelectorAll('input[name=opt]')].find(x=>x.value===v); if(i) i.checked=true; };
-  /* Suchmaschinen: Produktdaten */
+    const qty=parseInt((document.getElementById('qty')||{}).value,10)||1;
+    const have=S.cart.get().filter(x=>x.id===p.id).reduce((n,x)=>n+x.qty,0);
+    if(p.bestand!=null&&have+qty>p.bestand){ feedback('<b>Mehr als '+p.bestand+' Stück sind gerade nicht verfügbar</b> ('+have+' schon im Warenkorb).',true); return; }
+    S.cart.add(p.id,o,qty);
+    feedback('<b>✓ Im Warenkorb:</b> '+S.esc(p.name)+(o?' ('+S.esc(o)+')':'')+' × '+qty+'. <a href="warenkorb.html">Zum Warenkorb</a> · <a href="shop.html">Weiter stöbern</a>',false);
+    const b=document.getElementById('add'); if(b){ const t=b.textContent; b.textContent='Im Warenkorb ✓'; setTimeout(()=>{b.textContent=t;},2200); } }
+  const addBtn=document.getElementById('add'); if(addBtn) addBtn.onclick=addToCart;
+  const stickyAdd=document.getElementById('stickyAdd'); if(stickyAdd) stickyAdd.onclick=addToCart;
+  const bar=document.getElementById('stickybar'), buybox=document.getElementById('buybox');
+  if(bar&&buybox){ const onScroll=()=>{ const show=buybox.getBoundingClientRect().bottom<0;
+      bar.classList.toggle('show',show); document.body.classList.toggle('has-stickybar',show); };
+    window.addEventListener('scroll',onScroll,{passive:true}); onScroll(); }
+
+  /* Suchmaschinen + Teilen: echte Produktdaten statt Platzhalter */
+  const abs=u=>new URL(u,location.href).href;
+  const canon=location.origin+location.pathname+'?id='+encodeURIComponent(p.id);
+  const setMeta=(sel,attr,val)=>{ const m=document.querySelector(sel); if(m) m.setAttribute(attr,val); };
+  setMeta('meta[name="description"]','content',p.name+': '+p.kurz+(p.preis!=null?' '+S.eur(p.preis)+' inkl. MwSt.':''));
+  setMeta('meta[property="og:title"]','content',p.name+' — CUNUMA');
+  setMeta('meta[property="og:description"]','content',p.text);
+  setMeta('meta[property="og:url"]','content',canon);
+  if(pics.length) setMeta('meta[property="og:image"]','content',abs(pics[0]));
+  const cl=document.querySelector('link[rel="canonical"]'); if(cl) cl.href=canon;
   if(p.preis!=null){ const ld=document.createElement('script'); ld.type='application/ld+json';
-    ld.textContent=JSON.stringify({'@context':'https://schema.org','@type':'Product',name:p.name,description:p.text,brand:{'@type':'Brand',name:'CUNUMA'},image:pics,sku:p.id,
-      offers:{'@type':'Offer',price:p.preis.toFixed(2),priceCurrency:'EUR',availability:p.status==='lieferbar'?'https://schema.org/InStock':'https://schema.org/PreOrder',url:location.href}});
+    const offer={'@type':'Offer',price:p.preis.toFixed(2),priceCurrency:'EUR',
+      availability:(S.C.shopOpen&&p.status==='lieferbar')?'https://schema.org/InStock':'https://schema.org/PreOrder',url:canon,
+      shippingDetails:{'@type':'OfferShippingDetails',
+        shippingRate:{'@type':'MonetaryAmount',value:((p.bereich==='gravel'||p.bereich==='road')&&S.C.versand.laufradFrei)?'0.00':S.C.versand.kleinteilePreis.toFixed(2),currency:'EUR'},
+        shippingDestination:{'@type':'DefinedRegion',addressCountry:'DE'}}};
+    if(!p.massanfertigung) offer.hasMerchantReturnPolicy={'@type':'MerchantReturnPolicy',applicableCountry:'DE',
+      returnPolicyCategory:'https://schema.org/MerchantReturnFiniteReturnWindow',merchantReturnDays:14,
+      returnMethod:'https://schema.org/ReturnByMail',returnFees:'https://schema.org/ReturnShippingFees'};
+    ld.textContent=JSON.stringify({'@context':'https://schema.org','@type':'Product',name:p.name,description:p.text,
+      brand:{'@type':'Brand',name:'CUNUMA'},image:pics.map(abs),sku:p.id,offers:offer});
     document.head.append(ld); }
 }
+
 </script>
 </body></html>

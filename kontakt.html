@@ -2,19 +2,25 @@
 <html lang="de"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Kontakt — CUNUMA</title><meta name="description" content="Kontakt zu CUNUMA.">
 <meta name="theme-color" content="#ffffff"><link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="canonical" href="https://8s7wnktjyv-blip.github.io/cunuma-bike-parts/kontakt.html">
 <meta property="og:title" content="Kontakt — CUNUMA"><meta property="og:description" content="Kontakt zu CUNUMA."><meta property="og:type" content="website">
-<link rel="stylesheet" href="assets/css/site.css?v=41b69730">
-<script src="assets/js/config.js?v=41b69730"></script><script src="assets/js/site.js?v=41b69730"></script>
+<meta property="og:url" content="https://8s7wnktjyv-blip.github.io/cunuma-bike-parts/kontakt.html"><meta property="og:image" content="https://8s7wnktjyv-blip.github.io/cunuma-bike-parts/assets/img/g50.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="assets/css/site.css?v=447dac46">
+<script src="assets/js/config.js?v=447dac46"></script><script src="assets/js/site.js?v=447dac46"></script>
 </head><body><main id="main">
 
 <section class="sec"><div class="wrap grid2" style="align-items:start"><div><p class="eyebrow">Kontakt</p><h1 style="font-size:clamp(36px,6vw,64px)">Schreib uns.</h1><p class="lead">Fragen zu Laufrädern, Kompatibilität oder einer Bestellung – wir antworten per E-Mail.</p><p id="adr"></p></div>
 <form class="box" id="kf"><label for="kn">Name</label><input id="kn" autocomplete="name"><label for="kb">Betreff</label><input id="kb"><label for="km">Nachricht</label><textarea id="km" required></textarea>
-<button class="btn" style="margin-top:14px">E-Mail öffnen</button><p class="note">Dein E-Mail-Programm öffnet sich mit der Nachricht. Wir speichern nichts auf dieser Website.</p></form></div></section>
+<button class="btn" id="kbtn" style="margin-top:14px">E-Mail öffnen</button><p class="note" id="kfnote">Dein E-Mail-Programm öffnet sich mit der Nachricht. Wir speichern nichts auf dieser Website.</p></form></div></section>
 </main><script>
 
-const S=SITE, F=S.F; document.getElementById('adr').innerHTML=`${S.esc(F.inhaber)}<br>${S.val(F.strasse)}<br>${S.esc(F.plzOrt)}<br>${S.val(F.email)}${F.telefon?'<br>'+S.esc(F.telefon):''}`;
+const S=SITE, F=S.F;
+document.getElementById('adr').innerHTML=[F.inhaber,F.strasse,F.plzOrt,F.email,F.telefon].filter(v=>v&&!S.open(v)).map(v=>S.esc(v)).join('<br>');
+if(S.open(F.email)){ ['kn','kb','km','kbtn'].forEach(i=>{ document.getElementById(i).disabled=true; });
+  document.getElementById('kfnote').innerHTML='<b>Unsere E-Mail-Adresse veröffentlichen wir zur Shop-Eröffnung.</b> Bis dahin ist das Formular deaktiviert, damit keine Nachricht ins Leere läuft.'; }
 const q=new URLSearchParams(location.search).get('betreff'); if(q) document.getElementById('kb').value=q;
-document.getElementById('kf').onsubmit=e=>{ e.preventDefault(); const v=id=>document.getElementById(id).value;
+document.getElementById('kf').onsubmit=e=>{ e.preventDefault(); if(S.open(F.email)) return; const v=id=>document.getElementById(id).value;
  location.href=`mailto:${encodeURIComponent(F.email)}?subject=${encodeURIComponent(v('kb')||'Anfrage CUNUMA')}&body=${encodeURIComponent((v('km')||'')+'\n\n'+(v('kn')||''))}`; };
 </script>
 </body></html>
