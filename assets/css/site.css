@@ -676,3 +676,6 @@ details[open ] summary{color:var(--accent)}
 .specbar b{font-size:clamp(28px,3.4vw,42px)}
 .marquee{font-size:12px;letter-spacing:.22em;padding:12px 0}
 .sec{padding:clamp(56px,8vw,96px) 0}
+
+.band img{object-position:center 62%}
+.worlds a:nth-child(2) img{object-position:center 58%}
