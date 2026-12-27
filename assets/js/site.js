@@ -178,6 +178,7 @@ document.addEventListener('DOMContentLoaded',()=>{
       {threshold:.18});
     document.querySelectorAll('.worlds a,.studio figure,.photo,.claim img').forEach(el=>{
       if(el.getBoundingClientRect().top>innerHeight*.9){ el.classList.add('clipreveal'); io.observe(el); } });
+    setTimeout(()=>document.querySelectorAll('.clipreveal').forEach(el=>el.classList.add('in')),2500);
   }
   if(!reduced&&matchMedia('(pointer:fine)').matches)
     document.querySelectorAll('.btn').forEach(btn=>{
