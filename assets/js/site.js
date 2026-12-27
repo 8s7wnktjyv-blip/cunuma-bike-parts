@@ -169,6 +169,7 @@ document.addEventListener('DOMContentLoaded',()=>{
   const h1=document.querySelector('.hero2 h1');
   if(h1&&!reduced){ let i=0;
     [...h1.childNodes].forEach(node=>{
+      if(node.nodeName==='BR') return;
       if(node.nodeType===3){ const frag=document.createDocumentFragment();
         node.textContent.split(/(\s+)/).forEach(part=>{
           if(!part.trim()){ frag.append(part); return; }
@@ -186,7 +187,7 @@ document.addEventListener('DOMContentLoaded',()=>{
     const io=new IntersectionObserver(es=>es.forEach(e=>{
       if(e.isIntersecting){ e.target.classList.add('in'); io.unobserve(e.target); } }),
       {threshold:.18});
-    document.querySelectorAll('.worlds a,.studio figure,.photo,.claim img').forEach(el=>{
+    document.querySelectorAll('.worlds a,.studio figure,.photo').forEach(el=>{
       if(el.getBoundingClientRect().top>innerHeight*.9){ el.classList.add('clipreveal'); io.observe(el); } });
     setTimeout(()=>document.querySelectorAll('.clipreveal').forEach(el=>el.classList.add('in')),2500);
   }

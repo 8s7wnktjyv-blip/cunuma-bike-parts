@@ -14,14 +14,14 @@ HEAD = """<!DOCTYPE html>
 <meta property="og:title" content="{title}"><meta property="og:description" content="{desc}"><meta property="og:type" content="website">
 <meta property="og:url" content="{canonical}"><meta property="og:image" content="https://8s7wnktjyv-blip.github.io/cunuma-bike-parts/assets/img/g50.jpg">
 <meta name="twitter:card" content="summary_large_image">
-<link rel="stylesheet" href="assets/css/site.css?v={VER}">
-<script src="assets/js/config.js?v={VER}"></script><script src="assets/js/site.js?v={VER}"></script>
+<link rel="stylesheet" href="assets/css/site.css?v={VER}"><link rel="stylesheet" href="assets/css/motion.css?v={VER}">
+<script src="assets/js/config.js?v={VER}"></script><script src="assets/js/site.js?v={VER}"></script><script src="assets/js/motion.js?v={VER}"></script><script src="assets/js/rad360.js?v={VER}"></script>
 </head><body><main id="main">
 """
 FOOT = "\n</main>{script}</body></html>\n"
 
 _R = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-VER = hashlib.sha1(b"".join(open(os.path.join(_R, f), "rb").read() for f in ["assets/js/config.js", "assets/js/site.js", "assets/css/site.css"])).hexdigest()[:8]
+VER = hashlib.sha1(b"".join(open(os.path.join(_R, f), "rb").read() for f in ["assets/js/config.js", "assets/js/site.js", "assets/css/site.css", "assets/css/motion.css", "assets/js/motion.js", "assets/js/rad360.js"])).hexdigest()[:8]
 
 def page(name, title, desc, body, script=""):
     canonical = BASE if name == "index.html" else BASE + name
@@ -67,10 +67,20 @@ page("index.html", "CUNUMA — Carbon-Laufräder für Road & Gravel | Engineered
 </div></section>
 
 
+<section class="stage" aria-label="Der CUNUMA CG50 im Detail"><div class="stage-pin">
+  <canvas aria-hidden="true"></canvas>
+  <div class="stage-step"><span class="zahl">1.410<small>g</small></span><h2>Der ganze Satz.</h2><p>CUNUMA CG50: Vorder- und Hinterrad zusammen. Glänzende Carbonfelge, Straightpull-Speichen, silberne Naben.</p></div>
+  <div class="stage-step"><span class="zahl">50<small>mm</small></span><h2>Hohe Felge.</h2><p>Carbon, 50 Millimeter hoch, 30 Millimeter Maulweite innen, 36 Millimeter außen.</p></div>
+  <div class="stage-step"><span class="zahl"><span data-speichen>24</span></span><h2>Speichen je Rad.</h2><p>Von Hand eingespeicht. Jede einzelne wird mit dem Tensiometer auf Spannung gebracht.</p></div>
+  <div class="stage-step"><span class="zahl">36<small>Zähne</small></span><h2>10 Grad bis zum Griff.</h2><p>Der Ratchet-Freilauf greift nach kurzer Drehung, wenn du trittst.</p><a class="btn" href="product.html?id=cunuma-g50">CG50 ansehen</a></div>
+  <div class="stage-dots" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
+</div></section>
+
 <section class="sec"><div class="wrap">
   <p class="eyebrow">Die Laufradsätze</p>
   <h2>Zwei Laufradsätze. Ein Anspruch.</h2>
-  <div class="grid2" style="margin-top:36px;align-items:start">
+  <div class="zwei">
+    <div data-rad360><img src="assets/img/g50.jpg" width="1264" height="848" alt="CUNUMA CG50 Laufradsatz, Vorder- und Hinterrad" loading="lazy" decoding="async"></div>
     <div class="spec-card"><p class="eyebrow">CUNUMA CG50</p><h3 style="font-size:30px;letter-spacing:-.02em">28 Zoll. 50 Millimeter. 36 Zähne.</h3>
     <p class="note" style="font-size:15.5px">Carbonfelge mit 50 Millimetern Höhe und 30 Millimetern Maulweite, 24 Speichenlöcher und ein 36T-Ratchet-Freilauf. Erhältlich mit XDR-, Micro-Spline- oder HG-Freilaufkörper.</p>
     <table class="spec" style="margin-top:14px">
@@ -105,7 +115,7 @@ page("index.html", "CUNUMA — Carbon-Laufräder für Road & Gravel | Engineered
     <div><b>Prüfprotokoll</b><p>Speichenspannung, Rund- und Seitenschlag und Seriennummer – gemessen, dokumentiert, beigelegt.</p></div>
   </div>
   <div class="btns"><a class="btn" style="background:#fff;color:#111;border-color:#fff" href="product.html?id=cunuma-g50">CG50 entdecken</a></div></div>
-  <img src="assets/img/cg50-single.svg" width="1170" height="658" alt="CUNUMA CG50 Laufrad im Studio vor schwarzem Hintergrund" loading="lazy" decoding="async">
+  <div class="claimwheel"><img src="assets/img/cg50-single.svg" width="1170" height="658" alt="CUNUMA CG50 Laufrad im Studio vor schwarzem Hintergrund" loading="lazy" decoding="async"></div>
 </div></section>
 
 
