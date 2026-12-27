@@ -24,9 +24,16 @@ _R = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 VER = hashlib.sha1(b"".join(open(os.path.join(_R, f), "rb").read() for f in ["assets/js/config.js", "assets/js/site.js", "assets/css/site.css"])).hexdigest()[:8]
 
 def page(name, title, desc, body, script=""):
-    canonical = BASE if name == "index.html" else BASE + ("product.html?id=cunuma-g50" if name == "product.html" else name)
+    canonical = BASE if name == "index.html" else BASE + name
     robots = '\n<meta name="robots" content="noindex">' if name in ("404.html", "danke.html", "warenkorb.html") else ""
     s = HEAD.format(title=title, desc=desc, VER=VER, canonical=canonical, robots=robots) + body + FOOT.format(script=("<script>\n" + script + "\n</script>\n") if script else "")
+    if name == "404.html":
+        # GitHub Pages liefert 404.html auch unter verschachtelten URLs aus:
+        # Assets und Links absolut auf den Projektpfad zeigen lassen.
+        s = s.replace('href="assets/', 'href="/cunuma-bike-parts/assets/')
+        s = s.replace('href="index.html"', 'href="/cunuma-bike-parts/index.html"')
+        s = s.replace('href="shop.html"', 'href="/cunuma-bike-parts/shop.html"')
+        s = s.replace('src="assets/', 'src="/cunuma-bike-parts/assets/')
     open(os.path.join(ROOT, name), "w", encoding="utf-8").write(s)
 
 # ---------------- Startseite (Design-Paket) ----------------
@@ -53,7 +60,7 @@ page("index.html", "CUNUMA — Carbon-Laufräder für Road & Gravel | Engineered
   <p class="eyebrow">Kategorien</p>
   <h2>Wähle deine Welt.</h2><a class="more" href="shop.html">Alle Laufräder <span aria-hidden="true">→</span></a>
   <div class="worlds">
-    <a href="road.html"><span class="tile-media"><img src="assets/img/road-tile.svg" width="1200" height="900" alt="Rennrad mit CUNUMA-Laufrädern an einer Steinwand" loading="eager" decoding="async"><b class="tile-title">ROAD</b></span><div><p>Der CR50: 50 mm Felgenhöhe, 1.350 g, 36T-Naben. Der Rennrad-Laufradsatz von CUNUMA.</p><span>Laufräder ansehen →</span></div></a>
+    <a href="road.html"><span class="tile-media"><img src="assets/img/road-tile.svg" width="1200" height="900" alt="Rennrad an einer Steinwand" loading="eager" decoding="async"><b class="tile-title">ROAD</b></span><div><p>Der CR50: 50 mm Felgenhöhe, 1.350 g, 36T-Naben. Der Rennrad-Laufradsatz von CUNUMA.</p><span>Laufräder ansehen →</span></div></a>
     <a href="gravel.html"><span class="tile-media"><img src="assets/img/gravel-tile.svg" width="1200" height="900" alt="Gravelbike mit CUNUMA CG50 Laufrädern im Wald" loading="eager" decoding="async"><b class="tile-title">GRAVEL</b></span><div><p>Der CG50: 28 Zoll, 50 mm Felgenhöhe, 30 mm Maulweite, 24 Loch. Das erste Laufrad von CUNUMA.</p><span>Laufräder ansehen →</span></div></a>
   </div>
 <nav class="jump" aria-label="Kategorien"><a href="gravel.html">Gravel</a><a href="road.html">Road</a><a href="teile.html">Teile &amp; Zubehör</a><a href="shop.html">Alles im Shop</a></nav>
@@ -74,7 +81,7 @@ page("index.html", "CUNUMA — Carbon-Laufräder für Road & Gravel | Engineered
     <div class="btns"><a class="btn" href="product.html?id=cunuma-g50">Zum CG50</a><a class="btn ghost" href="shop.html">Alle Produkte</a></div></div>
   </div>
   <div class="grid2" style="margin-top:36px;align-items:start">
-    <div class="photo" style="aspect-ratio:4/3"><img style="object-fit:cover" src="assets/img/cr50-feature.svg" width="1200" height="900" alt="Fahrer mit CUNUMA-Laufrädern auf einem Waldweg" loading="lazy" decoding="async"></div>
+    <div class="photo" style="aspect-ratio:4/3"><img style="object-fit:cover" src="assets/img/cr50-feature.svg" width="1200" height="900" alt="Fahrer auf einem Waldweg" loading="lazy" decoding="async"></div>
     <div class="spec-card"><p class="eyebrow">CUNUMA CR50 · Road</p><h3 style="font-size:30px;letter-spacing:-.02em">50 Millimeter. 1.350 Gramm. 36 Zähne.</h3>
     <p class="note" style="font-size:15.5px">Der Rennrad-Laufradsatz von CUNUMA: Carbonfelge mit 50 Millimetern Höhe und 30 Millimetern Außenbreite, 1.350 Gramm leicht, mit 36T-Ratchet-Naben.</p>
     <table class="spec" style="margin-top:14px">
@@ -172,11 +179,11 @@ listpage("road.html", "Road", "Road", "Der CR50.", "Der CR50: 50 mm Felgenhöhe,
 listpage("teile.html", "Teile & Zubehör", "Teile & Zubehör", "Die Details.", "Lenkerendstopfen aus eigenem 3D-Druck und Felgen-Decals in deiner Wunschfarbe.", "p=>p.bereich==='teile'")
 
 # ---------------- Produktseite ----------------
-page("product.html", "CUNUMA CG50 Laufradsatz | Carbon Gravel 28 Zoll — CUNUMA", "Der CUNUMA CG50: Carbon-Laufradsatz für Gravel, 28 Zoll, 50 mm Felgenhöhe, 30 mm Maulweite innen, 24 Speichen, 36T-Ratchet-Freilauf, 790,00 € inkl. MwSt., versandkostenfrei in Deutschland.", """
+page("product.html", "Produkt — CUNUMA", "Carbon-Laufradsätze und Teile von CUNUMA: CR50 für Road, CG50 für Gravel, handgebaut mit Prüfprotokoll und Seriennummer.", """
 <section class="sec" style="padding-top:36px"><div class="wrap" id="pd"><p class="note">Produkt wird geladen …</p>
-<noscript><h1 style="font-size:40px">CUNUMA CG50 Laufradsatz</h1>
-<p>Carbon-Laufradsatz für Gravel: 28 Zoll, 50 mm Felgenhöhe, 30 mm Maulweite innen, 24 Speichen, 36T-Ratchet-Freilauf, 790,00 € inkl. 19 % MwSt., versandkostenfrei in Deutschland.</p>
-<p>Für Variantenauswahl und Warenkorb braucht diese Seite JavaScript. Alle Produkte findest du im <a href="shop.html">Shop</a>.</p></noscript>
+<noscript><h1 style="font-size:40px">Produkte von CUNUMA</h1>
+<p>CR50 Carbon-Laufradsatz für Road (50 mm, 1.350 g, 650,00 €) und CG50 Carbon-Laufradsatz für Gravel (28 Zoll, 50 mm, 790,00 €), Preise inkl. 19 % MwSt., Laufradsätze versandkostenfrei in Deutschland.</p>
+<p>Für Produktdetails, Variantenauswahl und Warenkorb braucht diese Seite JavaScript. Alle Produkte findest du im <a href="shop.html">Shop</a>.</p></noscript>
 </div></section>""", r"""
 const S=SITE, id=new URLSearchParams(location.search).get('id')||'cunuma-g50', p=S.prod(id), el=document.getElementById('pd');
 if(!p){ el.innerHTML='<h1 style="font-size:40px">Produkt nicht gefunden</h1><p class="lead">Dieses Produkt gibt es nicht (mehr).</p><div class="btns"><a class="btn" href="shop.html">Zum Shop</a></div>'; }
@@ -438,7 +445,8 @@ page("danke.html", "Danke — CUNUMA", "Bestellung bei CUNUMA.", """
 <section class="sec"><div class="wrap" style="max-width:720px" id="d"></div></section>""", r"""
 const S=SITE, Z=S.C.zahlung; let o=null; try{ o=JSON.parse(sessionStorage.getItem('cunuma:last')||'null'); }catch(e){}
 const paid=new URLSearchParams(location.search).get('bezahlt');
-if(paid){ S.cart.clear(); document.getElementById('d').innerHTML=`<h1 style="font-size:44px">Danke für deine Bestellung.</h1>
+const paidOk=(paid==='paypal'||paid==='stripe')&&o&&o.paid===paid;
+if(paidOk){ S.cart.clear(); document.getElementById('d').innerHTML=`<h1 style="font-size:44px">Danke für deine Bestellung.</h1>
 <p class="lead">Deine Zahlung ${paid==='paypal'?'über PayPal':'über Stripe'} wurde übermittelt. Wir prüfen den Eingang und bestätigen dir die Bestellung per E-Mail${o&&o.nr?` – Bestellnummer <b>${S.esc(o.nr)}</b>`:''}. Du bekommst eine Zahlungsbestätigung per E-Mail.</p>
 <p>Wir bauen und prüfen deinen Satz und melden uns mit der Versandbestätigung. Fragen? <a href="kontakt.html">Kontakt</a>.</p><div class="btns"><a class="btn" href="index.html">Zur Startseite</a></div>`; }
 else document.getElementById('d').innerHTML=o?`<h1 style="font-size:44px">Fast geschafft.</h1>

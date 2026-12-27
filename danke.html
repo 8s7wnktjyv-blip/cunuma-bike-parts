@@ -7,8 +7,8 @@
 <meta property="og:title" content="Danke — CUNUMA"><meta property="og:description" content="Bestellung bei CUNUMA."><meta property="og:type" content="website">
 <meta property="og:url" content="https://8s7wnktjyv-blip.github.io/cunuma-bike-parts/danke.html"><meta property="og:image" content="https://8s7wnktjyv-blip.github.io/cunuma-bike-parts/assets/img/g50.jpg">
 <meta name="twitter:card" content="summary_large_image">
-<link rel="stylesheet" href="assets/css/site.css?v=21ba9ef2">
-<script src="assets/js/config.js?v=21ba9ef2"></script><script src="assets/js/site.js?v=21ba9ef2"></script>
+<link rel="stylesheet" href="assets/css/site.css?v=d747eb1b">
+<script src="assets/js/config.js?v=d747eb1b"></script><script src="assets/js/site.js?v=d747eb1b"></script>
 </head><body><main id="main">
 
 <section class="sec"><div class="wrap" style="max-width:720px" id="d"></div></section>
@@ -16,7 +16,8 @@
 
 const S=SITE, Z=S.C.zahlung; let o=null; try{ o=JSON.parse(sessionStorage.getItem('cunuma:last')||'null'); }catch(e){}
 const paid=new URLSearchParams(location.search).get('bezahlt');
-if(paid){ S.cart.clear(); document.getElementById('d').innerHTML=`<h1 style="font-size:44px">Danke für deine Bestellung.</h1>
+const paidOk=(paid==='paypal'||paid==='stripe')&&o&&o.paid===paid;
+if(paidOk){ S.cart.clear(); document.getElementById('d').innerHTML=`<h1 style="font-size:44px">Danke für deine Bestellung.</h1>
 <p class="lead">Deine Zahlung ${paid==='paypal'?'über PayPal':'über Stripe'} wurde übermittelt. Wir prüfen den Eingang und bestätigen dir die Bestellung per E-Mail${o&&o.nr?` – Bestellnummer <b>${S.esc(o.nr)}</b>`:''}. Du bekommst eine Zahlungsbestätigung per E-Mail.</p>
 <p>Wir bauen und prüfen deinen Satz und melden uns mit der Versandbestätigung. Fragen? <a href="kontakt.html">Kontakt</a>.</p><div class="btns"><a class="btn" href="index.html">Zur Startseite</a></div>`; }
 else document.getElementById('d').innerHTML=o?`<h1 style="font-size:44px">Fast geschafft.</h1>
