@@ -100,7 +100,10 @@ window.CUNUMA = {
       id: 'cunuma-road', name: 'CUNUMA CR50 Laufradsatz', bereich: 'road', preis: 650.00,
       status: 'lieferbar', kurz: '50 Millimeter. 1.350 Gramm. 36 Zähne.',
       text: 'Der CR50 ist der Rennrad-Laufradsatz von CUNUMA: Carbonfelge mit 50 Millimetern Höhe und 30 Millimetern Außenbreite, 1.350 Gramm leicht, mit 36T-Ratchet-Naben.',
-      bilder: [], daten: [
+      bilder: ['g50.jpg', 'cg50-hinterrad.jpg', 'cg50-vorderrad.jpg', 'g50-naben.jpg'],
+      bildAlt: ['CUNUMA CR50 Laufradsatz, Vorder- und Hinterrad', 'CUNUMA CR50 Hinterrad mit Schriftzug',
+                'CUNUMA CR50 Vorderrad mit Schriftzug', 'CUNUMA Naben vorne und hinten mit 36T-Ratchet-Freilauf'],
+      daten: [
         ['Felgenhöhe', '50 mm'], ['Außenbreite', '30 mm'], ['Gewicht Satz', '1.350 g (Herstellerangabe)'],
         ['Naben', '36T Ratchet'], ['Felge', 'Carbon'],
         ['Maulweite innen', 'EINTRAGEN Maulweite innen'],
