@@ -273,3 +273,11 @@ document.addEventListener('DOMContentLoaded',chrome);
     });
   });
 })();
+
+document.addEventListener('DOMContentLoaded',()=>{
+  document.querySelectorAll('.photo img, dialog.lb img').forEach(img=>{
+    img.draggable=false;
+    img.addEventListener('dragstart',e=>e.preventDefault());
+    img.addEventListener('touchmove',e=>e.preventDefault(),{passive:false});
+  });
+});
