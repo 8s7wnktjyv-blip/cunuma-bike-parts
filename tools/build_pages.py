@@ -32,7 +32,7 @@ def page(name, title, desc, body, script=""):
 # ---------------- Startseite (Design-Paket) ----------------
 page("index.html", "CUNUMA — Carbon-Laufräder für Road & Gravel | Engineered for the Ride", "Carbon-Laufradsätze von CUNUMA: CR50 für Road (50 mm, 1.350 g, 650 €) und CG50 für Gravel (28 Zoll, 50 mm, 1.410 g, 790 €). Handgebaut, mit Prüfprotokoll und Seriennummer.", """
 <section class="hero2">
-  <div class="bg"><picture><source media="(max-width:820px)" srcset="assets/img/cg50-hero-mobile.svg"><img src="assets/img/cg50-studio.svg" width="1170" height="658" alt="CUNUMA CG50 Laufradsatz im Studio, Lichtstrahlen" fetchpriority="high" decoding="async"></picture></div>
+  <div class="bg"><picture><source media="(max-width:820px)" srcset="assets/img/cg50-hero.svg"><img src="assets/img/cg50-studio.svg" width="1170" height="658" alt="CUNUMA CG50 Laufradsatz im Studio, Lichtstrahlen" fetchpriority="high" decoding="async"></picture></div>
   <div class="wrap">
     <p class="eyebrow">CUNUMA · Road &amp; Gravel</p>
     <h1>Engineered<br>for the <em>Ride.</em></h1>
@@ -64,7 +64,6 @@ page("index.html", "CUNUMA — Carbon-Laufräder für Road & Gravel | Engineered
   <p class="eyebrow">Die Laufradsätze</p>
   <h2>Zwei Laufradsätze. Ein Anspruch.</h2>
   <div class="grid2" style="margin-top:36px;align-items:start">
-    <div class="photo"><img src="assets/img/cg50-feature.svg" width="971" height="612" alt="CUNUMA CG50 Laufradsatz im Studio" loading="lazy" decoding="async" draggable="false"></div>
     <div class="spec-card"><p class="eyebrow">CUNUMA CG50</p><h3 style="font-size:30px;letter-spacing:-.02em">28 Zoll. 50 Millimeter. 36 Zähne.</h3>
     <p class="note" style="font-size:15.5px">Carbonfelge mit 50 Millimetern Höhe und 30 Millimetern Maulweite, 24 Speichenlöcher und ein 36T-Ratchet-Freilauf. Erhältlich mit XDR-, Micro-Spline- oder HG-Freilaufkörper.</p>
     <table class="spec" style="margin-top:14px">
