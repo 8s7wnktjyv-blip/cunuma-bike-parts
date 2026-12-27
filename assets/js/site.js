@@ -130,6 +130,29 @@ function countUp(){ try{
   });
 }catch(e){} }
 document.addEventListener('DOMContentLoaded',countUp);
+/* Scroll-Fortschritt, Parallax, Karten-Tilt */
+(function(){ const bar=document.createElement('div'); bar.id='progress';
+  document.addEventListener('DOMContentLoaded',()=>document.body.appendChild(bar));
+  const claim=document.querySelector('.claim img'), hero=document.querySelector('.hero2 .bg');
+  let ticking=false;
+  addEventListener('scroll',()=>{ if(ticking) return; ticking=true;
+    requestAnimationFrame(()=>{ ticking=false;
+      const max=document.documentElement.scrollHeight-innerHeight;
+      bar.style.width=(max>0?scrollY/max*100:0)+'%';
+      if(matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+      if(hero&&scrollY<innerHeight) hero.style.transform='translateY('+(scrollY*.22)+'px)';
+      if(claim){ const r=claim.getBoundingClientRect();
+        if(r.top<innerHeight&&r.bottom>0)
+          claim.style.transform='translateY('+((r.top-innerHeight/2)*-.045)+'px) scale(1.04)'; }
+    }); },{passive:true});
+  if(matchMedia('(pointer:fine)').matches) document.addEventListener('DOMContentLoaded',()=>{
+    document.querySelectorAll('.card').forEach(card=>{
+      card.addEventListener('mousemove',e=>{ const r=card.getBoundingClientRect();
+        const x=(e.clientX-r.left)/r.width-.5, y=(e.clientY-r.top)/r.height-.5;
+        card.style.transform='perspective(900px) rotateY('+(x*7)+'deg) rotateX('+(-y*7)+'deg) translate(-3px,-3px)'; });
+      card.addEventListener('mouseleave',()=>{ card.style.transform=''; });
+    }); });
+})();
 window.addEventListener('pageshow',badge);
 window.addEventListener('storage',e=>{ if(e.key===KEY) badge(); });
 window.SITE={CHECK,payMethods,payNames,C,F,esc,open,val,eur,prod,img,cart,priceLine,statusTag,cardHtml,mwstHinweis,missingList};
