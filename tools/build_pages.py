@@ -34,15 +34,15 @@ page("index.html", "CUNUMA — Carbon-Laufräder für Road & Gravel | Engineered
 <section class="hero2">
   <div class="bg"><picture><source media="(max-width:820px)" srcset="assets/img/cg50-hero-mobile.svg"><img src="assets/img/cg50-studio.svg" width="1170" height="658" alt="CUNUMA CG50 Laufradsatz im Studio, Lichtstrahlen" fetchpriority="high" decoding="async"></picture></div>
   <div class="wrap">
-    <p class="eyebrow">CUNUMA CG50 · Gravel</p>
+    <p class="eyebrow">CUNUMA · Road &amp; Gravel</p>
     <h1>Engineered<br>for the <em>Ride.</em></h1>
-    <p class="lead">Handgebauter Carbon-Laufradsatz für Gravel: 50 mm Felgenhöhe, 1.410 g leicht, mit Prüfprotokoll und Seriennummer.</p>
-    <div class="btns"><a class="btn" href="product.html?id=cunuma-g50">CG50 ansehen</a><a class="btn ghost" href="technik.html">So bauen wir</a></div>
-    <p class="heroprice">CUNUMA CG50 · <b><span id="heroprice"></span></b> inkl. MwSt., versandkostenfrei in Deutschland</p>
+    <p class="lead">Zwei handgebaute Carbon-Laufradsätze: der CR50 für die Straße, der CG50 für Gravel. Mit Prüfprotokoll und Seriennummer.</p>
+    <div class="btns"><a class="btn" href="shop.html">Laufräder ansehen</a><a class="btn ghost" href="technik.html">So bauen wir</a></div>
+    <p class="heroprice">Laufradsätze ab <b>650 €</b> inkl. MwSt., versandkostenfrei in Deutschland</p>
     <div class="specbar">
       <div><b>50<small> mm</small></b><span>Felgenhöhe</span></div>
-      <div><b>30<small> mm</small></b><span>Maulweite innen</span></div>
-      <div><b>1.410<small> g</small></b><span>Gewicht Satz</span></div>
+      <div><b>1.350<small> g</small></b><span>CR50 Gewicht</span></div>
+      <div><b>1.410<small> g</small></b><span>CG50 Gewicht</span></div>
       <div><b>36<small>T</small></b><span>Ratchet-Freilauf</span></div>
     </div>
   </div>
@@ -60,8 +60,8 @@ page("index.html", "CUNUMA — Carbon-Laufräder für Road & Gravel | Engineered
 
 
 <section class="sec"><div class="wrap">
-  <p class="eyebrow">Das erste Laufrad</p>
-  <h2>Ein Laufrad. Der CG50.</h2>
+  <p class="eyebrow">Die Laufradsätze</p>
+  <h2>Zwei Laufradsätze. Ein Anspruch.</h2>
   <div class="grid2" style="margin-top:36px;align-items:start">
     <div class="photo"><img src="assets/img/cg50-studio.svg" width="1170" height="658" alt="CUNUMA CG50 Laufradsatz im Studio" loading="lazy" decoding="async" draggable="false"></div>
     <div class="spec-card"><p class="eyebrow">CUNUMA CG50</p><h3 style="font-size:30px;letter-spacing:-.02em">28 Zoll. 50 Millimeter. 36 Zähne.</h3>
@@ -73,6 +73,17 @@ page("index.html", "CUNUMA — Carbon-Laufräder für Road & Gravel | Engineered
     <div id="g50price" style="margin:22px 0 0"></div><p class="note">Technische Angaben nach Herstellerangabe.</p>
     <div class="btns"><a class="btn" href="product.html?id=cunuma-g50">Zum CG50</a><a class="btn ghost" href="shop.html">Alle Produkte</a></div></div>
   </div>
+  <div class="grid2" style="margin-top:36px;align-items:start">
+    <div class="photo"><img src="assets/img/road-tile.svg" width="900" height="770" alt="Rennrad mit CUNUMA CR50 Laufrädern an einer Steinwand" loading="lazy" decoding="async"></div>
+    <div class="spec-card"><p class="eyebrow">CUNUMA CR50 · Road</p><h3 style="font-size:30px;letter-spacing:-.02em">50 Millimeter. 1.350 Gramm. 36 Zähne.</h3>
+    <p class="note" style="font-size:15.5px">Der Rennrad-Laufradsatz von CUNUMA: Carbonfelge mit 50 Millimetern Höhe und 30 Millimetern Außenbreite, 1.350 Gramm leicht, mit 36T-Ratchet-Naben.</p>
+    <table class="spec" style="margin-top:14px">
+      <tr><td>Felgenhöhe</td><td>50 mm</td></tr><tr><td>Außenbreite</td><td>30 mm</td></tr>
+      <tr><td>Gewicht (Satz)</td><td>1.350 g</td></tr><tr><td>Naben</td><td>36T Ratchet</td></tr></table>
+    <p style="margin:22px 0 0;font-size:22px;font-weight:800">650,00 € <span class="note" style="font-size:13px;font-weight:400">inkl. MwSt., bald bestellbar</span></p>
+    <div class="btns"><a class="btn" href="product.html?id=cunuma-road">Zum CR50</a><a class="btn ghost" href="teile.html">Teile &amp; Zubehör</a></div></div>
+  </div>
+
 </div></section>
 
 
