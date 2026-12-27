@@ -688,17 +688,12 @@ dialog.lb img{background:radial-gradient(120% 90% at 50% 15%,#262626,#0a0a0a 70%
 dialog.lb img:active{cursor:grabbing}
 .lbbar{font-size:13px;color:#cfcfc8}
 .lb-hint{letter-spacing:.14em;text-transform:uppercase;font-size:11px;color:#9a9a92}
-.viewer-hint{position:absolute;left:14px;bottom:14px;z-index:3;background:rgba(10,10,10,.72);color:#fff;font:600 11px 'Archivo',sans-serif;letter-spacing:.14em;text-transform:uppercase;padding:8px 12px;border-radius:99px;pointer-events:none}
-.feature-photo{position:relative;overflow:hidden;background:radial-gradient(120% 90% at 50% 15%,#262626,#0a0a0a 72%)}
-.feature-photo img{cursor:grab;touch-action:none;user-select:none;-webkit-user-drag:none;will-change:transform}
 
 .band img{object-position:center 38%}
 .worlds a:nth-child(2) img{object-position:center 62%}
 
 /* Viewer-Fix: Touch-Drag auf Produktbildern */
-.photo,.photo img{touch-action:none}
-.photo img{cursor:grab;user-select:none;-webkit-user-drag:none;will-change:transform;object-fit:cover;width:100%;height:100%}
-.photo img:active{cursor:grabbing}
+.photo img{user-select:none;-webkit-user-drag:none;object-fit:cover;width:100%;height:100%}
 .photo{overflow:hidden;aspect-ratio:4/3}
 .worlds a{min-height:420px}
 .worlds a:nth-child(2) img{object-position:center 72%;filter:brightness(1.12) saturate(1.05)}
@@ -742,7 +737,6 @@ img{max-width:100%}
 /* Feature: keine Animation, Bild komplett */
 .photo{aspect-ratio:16/9;background:#0b0b0b;overflow:hidden;clip-path:none!important;opacity:1!important}
 .photo img{width:100%;height:100%;object-fit:contain;object-position:center;transform:none!important;animation:none!important;touch-action:auto;cursor:default}
-.viewer-hint{display:none!important}
 
 /* Perfekt-Fix Handy: nichts abgeschnitten, Bike komplett sichtbar */
 .worlds>*,.grid2>*,.grid3>*,.claim .wrap>*,.studio>*{min-width:0}
@@ -767,3 +761,8 @@ table.spec td{overflow-wrap:break-word}
 .specstrip span{letter-spacing:.07em}
 table.spec td:first-child{hyphens:auto;overflow-wrap:break-word;padding-right:10px}
 }
+
+/* Hero-Bild nicht ueber Originalgroesse (1170x658) vergroessern */
+@media(min-width:821px){.hero2 .bg img{position:absolute;right:0;top:50%;width:min(1170px,100%);height:auto;aspect-ratio:1170/658;object-fit:cover;transform:translateY(-50%)}}
+.hero2 .bg picture{display:contents}
+.claim img{height:auto}
