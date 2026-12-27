@@ -67,15 +67,6 @@ page("index.html", "CUNUMA — Carbon-Laufräder für Road & Gravel | Engineered
 </div></section>
 
 
-<section class="stage" aria-label="Der CUNUMA CG50 im Detail"><div class="stage-pin">
-  <canvas aria-hidden="true"></canvas>
-  <div class="stage-step"><span class="zahl">1.410<small>g</small></span><h2>Der ganze Satz.</h2><p>CUNUMA CG50: Vorder- und Hinterrad zusammen. Glänzende Carbonfelge, Straightpull-Speichen, silberne Naben.</p></div>
-  <div class="stage-step"><span class="zahl">50<small>mm</small></span><h2>Hohe Felge.</h2><p>Carbon, 50 Millimeter hoch, 30 Millimeter Maulweite innen, 36 Millimeter außen.</p></div>
-  <div class="stage-step"><span class="zahl"><span data-speichen>24</span></span><h2>Speichen je Rad.</h2><p>Von Hand eingespeicht. Jede einzelne wird mit dem Tensiometer auf Spannung gebracht.</p></div>
-  <div class="stage-step"><span class="zahl">36<small>Zähne</small></span><h2>10 Grad bis zum Griff.</h2><p>Der Ratchet-Freilauf greift nach kurzer Drehung, wenn du trittst.</p><a class="btn" href="product.html?id=cunuma-g50">CG50 ansehen</a></div>
-  <div class="stage-dots" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
-</div></section>
-
 <section class="sec"><div class="wrap">
   <p class="eyebrow">Die Laufradsätze</p>
   <h2>Zwei Laufradsätze. Ein Anspruch.</h2>

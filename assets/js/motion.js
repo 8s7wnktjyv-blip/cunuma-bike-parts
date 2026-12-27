@@ -84,76 +84,6 @@ function spin(img){
 }
 const scan=()=>document.querySelectorAll('img').forEach(i=>{ if(keyOf(i)||i.id==='galImg') spin(i); });
 
-/* ---------- Scroll-Bühne: das Rad rollt herein und erklärt sich ---------- */
-function stage(el){
-  const cv=el.querySelector('canvas'), ctx=cv.getContext('2d'), pin=el.querySelector('.stage-pin');
-  const panels=[...el.querySelectorAll('.stage-step')], dots=[...el.querySelectorAll('.stage-dots i')], cnt=el.querySelector('[data-speichen]');
-  let A=null, W=0, H=0, p=-1, th=0, prev=0, act=-1, need=true;
-  const C=[512,512.3], RO=436;                  // Radmitte und Außenradius im Foto
-  const X0=-65, X1=0;
-  function size(){ const r=pin.getBoundingClientRect(), k=Math.min(devicePixelRatio||1,2); W=r.width; H=r.height;
-    cv.width=Math.round(W*k); cv.height=Math.round(H*k); need=true; }
-  const seg=(a,b)=>ease((p-a)/(b-a));
-  const goal=()=>{ const r=el.getBoundingClientRect(); return clamp(-r.top/Math.max(1,r.height-innerHeight),0,1); };
-  function frame(dt){ const g=goal(); if(p<0) p=g; const np=p+(g-p)*(1-Math.exp(-dt*11)); const moving=Math.abs(np-p)>.00004; p=moving?np:g;
-    if(A&&(moving||need)){ need=false; paint(); } }
-  function paint(){
-    const k=cv.width/W, wide=W>820;
-    const top=wide?72:64, R=wide?Math.min(H-top-90,W*.5)*.5:Math.min(W*.43,(H-top)*.27);
-    const ax=wide?W*.70:W*.5, ay=wide?top+(H-top)*.5-6:top+R+26;
-    const zi=seg(.25,.36)-seg(.46,.55), zh=seg(.72,.84);          // Zoom Felge, Zoom Nabe
-    const roll=1-Math.pow(1-clamp(p/.2,0,1),2.2);
-    const z=1+zi*(wide?1.15:1.25)+zh*(wide?1.7:2.3), s=R/RO*z;
-    const fa=rad(-52), fx=Math.sin(fa)*RO*.93*zi, fy=-Math.cos(fa)*RO*.93*zi;
-    const off=(1-roll)*(W-ax+R*1.25);
-    const cx=ax+off-fx*s+(wide?0:zi*W*.02), cy=ay-fy*s;
-    // Drehung: rollen (Weg / Radius), kurz ausdrehen, dann 10°-Rasten am Freilauf
-    const q=clamp((p-.80)/.17,0,1)*9, st=Math.floor(q), snap=(st+ease((q-st)/.42))*rad(10);
-    th=off/R+(p>.46?seg(.46,.74)*rad(60):0)+snap;
-    const d=clamp(th-prev,-.12,.12); prev=th;
-    ctx.setTransform(k,0,0,k,0,0); ctx.clearRect(0,0,W,H);
-    // Bodenschatten
-    const sh=1-Math.max(zi,zh); if(sh>.01){ ctx.save(); ctx.translate(cx,cy+R*1.0+2); ctx.scale(1,.075); const g=ctx.createRadialGradient(0,0,0,0,0,R*.85);
-      g.addColorStop(0,'rgba(0,0,0,'+.42*sh+')'); g.addColorStop(1,'rgba(0,0,0,0)'); ctx.fillStyle=g; ctx.fillRect(-R,-R,2*R,2*R); ctx.restore(); }
-    ctx.translate(cx,cy); ctx.scale(s,s);
-    const lit=clamp((p-.53)/.15,0,1)*24, fade=1-seg(.72,.78);
-    const line=(o,a)=>SPOKES.forEach((sp,i)=>{ const an=sp.a+th+o, f=an+sp.s*SHIFT, r1=357, r2=37;
-      const x=Math.sin(an)*r1, y=-Math.cos(an)*r1, x2=Math.sin(f)*r2, y2=-Math.cos(f)*r2, on=clamp(lit-i,0,1)*fade;
-      ctx.globalAlpha=a; ctx.strokeStyle='#1d1d1c'; ctx.lineWidth=2.7; ctx.beginPath(); ctx.moveTo(x2,y2); ctx.lineTo(x,y); ctx.stroke();
-      if(on>0){ ctx.globalAlpha=a*Math.min(1,on*1.4); ctx.strokeStyle='#c4742c'; ctx.lineWidth=4.6; ctx.beginPath(); ctx.moveTo(x2,y2); ctx.lineTo(x2+(x-x2)*on,y2+(y-y2)*on); ctx.stroke(); }
-      ctx.globalAlpha=a; ctx.strokeStyle='#8d8d89'; ctx.lineWidth=4.6; ctx.beginPath(); ctx.moveTo(x,y); ctx.lineTo(x+(x2-x)*.034,y+(y2-y)*.034); ctx.stroke(); });
-    ghosts(d,line); ctx.globalAlpha=1;
-    ctx.drawImage(A.felge,75-C[0],70-C[1],874,884);
-    ghosts(d,(o,a)=>{ ctx.globalAlpha=a; drawLogo(ctx,A.logo,[[355,0,0],[0,358,0]],th+o); }); ctx.globalAlpha=1;
-    ctx.save(); ctx.rotate(th); ctx.drawImage(A.nabe,-60,-60,120,120); ctx.restore();
-    // Maßlinie 50 mm
-    const m=seg(.32,.40)-seg(.45,.49);
-    if(m>.01){ ctx.save(); ctx.rotate(fa); const a=-RO, b=-RO+(RO-357)*1, L=(b-a)*m, u=1/s; ctx.strokeStyle=ctx.fillStyle='#e8954a'; ctx.lineWidth=2.4*u; ctx.globalAlpha=m;
-      ctx.beginPath(); ctx.moveTo(0,b); ctx.lineTo(0,b-L); ctx.moveTo(-13*u,b); ctx.lineTo(13*u,b); ctx.moveTo(-13*u,b-L); ctx.lineTo(13*u,b-L); ctx.stroke();
-      ctx.translate(-6*u,b-L-16*u); ctx.rotate(-fa); ctx.textAlign='right'; ctx.font='800 '+(wide?26:20)*u+'px Archivo,system-ui,sans-serif'; ctx.fillStyle='#8a4f1c'; ctx.textBaseline='middle'; ctx.fillText('50 mm',0,0); ctx.restore(); }
-    // 36 Zähne, Schritt 10°
-    const t=seg(.77,.86);
-    if(t>.01){ const u=1/s, r0=74, r1=88; ctx.save(); ctx.globalAlpha=t;
-      ctx.fillStyle='rgba(196,116,44,.24)'; ctx.beginPath(); ctx.moveTo(0,0); ctx.arc(0,0,r1+26,-Math.PI/2,-Math.PI/2+rad(10)); ctx.closePath(); ctx.fill();
-      ctx.save(); ctx.rotate(snap); ctx.beginPath(); const n=Math.round(36*t);
-      for(let i=0;i<n;i++){ const a=rad(i*10)-Math.PI/2, b=a+rad(10); if(!i) ctx.moveTo(Math.cos(a)*r0,Math.sin(a)*r0);
-        ctx.lineTo(Math.cos(a+rad(8.6))*r1,Math.sin(a+rad(8.6))*r1); ctx.lineTo(Math.cos(b)*r0,Math.sin(b)*r0); }
-      ctx.strokeStyle='#b06a2c'; ctx.lineWidth=2.6*u; ctx.lineJoin='round'; ctx.stroke(); ctx.restore();
-      ctx.fillStyle='#8a4f1c'; ctx.font='800 '+(wide?24:18)*u+'px Archivo,system-ui,sans-serif'; ctx.textAlign='center'; ctx.fillText('10°',Math.sin(rad(5))*(r1+38),-(r1+34)); ctx.restore(); }
-    // Text freistellen, wenn das Rad groß im Bild ist
-    const fr=Math.max(zi,zh); if(fr>.01){ ctx.setTransform(k,0,0,k,0,0); const g=wide?ctx.createLinearGradient(W*.24,0,W*.5,0):ctx.createLinearGradient(0,H*.66,0,H*.48);
-      g.addColorStop(0,'rgba(222,222,218,'+.97*fr+')'); g.addColorStop(1,'rgba(222,222,218,0)'); ctx.fillStyle=g; ctx.fillRect(0,0,W,H); }
-    if(cnt) cnt.textContent=p<.5?'24':Math.max(1,Math.min(24,Math.round(lit)));
-    const i=p<.25?0:p<.5?1:p<.74?2:3;
-    if(i!==act){ act=i; panels.forEach((x,j)=>{ x.classList.toggle('on',j===i); x.classList.toggle('past',j<i); }); dots.forEach((x,j)=>x.classList.toggle('on',j<=i)); }
-  }
-  el.classList.add('live'); size(); addEventListener('resize',size);
-  new IntersectionObserver(es=>{ if(!es[es.length-1].isIntersecting){ live.delete(frame); return; }
-    Promise.all(['felge.webp','logo.webp','nabe.webp'].map(load)).then(([felge,logo,nabe])=>{ A={felge,logo,nabe}; need=true; }).catch(()=>el.classList.remove('live'));
-    size(); live.add(frame); wake(); },{rootMargin:'400px'}).observe(el);
-  if(document.fonts) document.fonts.ready.then(()=>{ need=true; });
-}
-
 /* ---------- Licht wandert über Felge und Nabe ---------- */
 function light(fig){ let x=-20, y=30, over=false;
   const f=()=>{ const r=fig.getBoundingClientRect(); if(!over){ const q=clamp((innerHeight-r.top)/(innerHeight+r.height),0,1); x=-10+q*120; y=20+q*45; }
@@ -169,5 +99,5 @@ addEventListener('pageshow',e=>{ if(e.persisted) setTimeout(()=>document.querySe
 
 document.addEventListener('DOMContentLoaded',()=>{ if(REDUCED||!('IntersectionObserver' in window)||!('ResizeObserver' in window)) return;
   document.documentElement.classList.add('motion');
-  scan(); document.querySelectorAll('.stage').forEach(stage); document.querySelectorAll('.studio figure').forEach(light); });
+  scan(); document.querySelectorAll('.studio figure').forEach(light); });
 })();

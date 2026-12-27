@@ -25,7 +25,7 @@ Hinweis: `robots.txt` liegt unter dem Projektpfad und wird von Crawlern dort nic
 ggf. manuell in der Search Console einreichen.
 
 ## Animationen und 360°-Ansicht
-- `assets/js/motion.js`: drehende Laufräder in den Produktfotos, Scroll-Bühne auf der Startseite, Licht über Felge/Nabe.
+- `assets/js/motion.js`: drehende Laufräder in den Produktfotos, Licht über Felge/Nabe.
 - `assets/js/rad360.js`: drehbares 3D-Modell nach CG50-Maßen. Beim Produkt in `config.js` mit `ansicht360: true` einschalten.
   Das Modell gilt nur für den CG50 (36 mm breit), nicht für den CR50.
 - `assets/wheel/`: Bildebenen aus den echten Fotos. Wird ein Foto in `assets/img/` ersetzt (z. B. `g50.jpg`), dem neuen Bild
