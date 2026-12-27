@@ -2,19 +2,22 @@
 <html lang="de"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Versand & Zahlung — CUNUMA</title><meta name="description" content="Versandkosten, Lieferzeit und Zahlungsarten bei CUNUMA.">
 <meta name="theme-color" content="#ffffff"><link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="canonical" href="https://8s7wnktjyv-blip.github.io/cunuma-bike-parts/versand.html">
 <meta property="og:title" content="Versand & Zahlung — CUNUMA"><meta property="og:description" content="Versandkosten, Lieferzeit und Zahlungsarten bei CUNUMA."><meta property="og:type" content="website">
-<link rel="stylesheet" href="assets/css/site.css?v=41b69730">
-<script src="assets/js/config.js?v=41b69730"></script><script src="assets/js/site.js?v=41b69730"></script>
+<meta property="og:url" content="https://8s7wnktjyv-blip.github.io/cunuma-bike-parts/versand.html"><meta property="og:image" content="https://8s7wnktjyv-blip.github.io/cunuma-bike-parts/assets/img/g50.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="assets/css/site.css?v=447dac46">
+<script src="assets/js/config.js?v=447dac46"></script><script src="assets/js/site.js?v=447dac46"></script>
 </head><body><main id="main">
 
 <section class="sec"><div class="wrap legal"><h1 style="font-size:44px">Versand &amp; Zahlung</h1><div id="v"></div></div></section>
 </main><script>
 
 const S=SITE, C=S.C, V=C.versand;
-document.getElementById('v').innerHTML=`<h2>Lieferung</h2><p>Wir liefern nur innerhalb ${S.esc(V.land)}s. Laufradsätze verschicken wir mit ${S.esc(V.dienst)}, Kleinteile wie Lenkerendstopfen mit ${S.esc(V.kleinteileDienst||V.dienst)}.</p>
-<table class="spec"><tr><td>Laufradsätze</td><td>${V.laufradFrei?'versandkostenfrei':S.eur(V.kleinteilePreis)}</td></tr><tr><td>Kleinteile</td><td>${S.eur(V.kleinteilePreis)} per ${S.esc(V.kleinteileDienst||V.dienst)}, ab ${S.eur(V.frei_ab)} Warenwert versandkostenfrei; zusammen mit einem Laufradsatz ohne Aufpreis</td></tr><tr><td>Lieferzeit</td><td>${S.val(V.lieferzeit)}</td></tr></table>
+document.getElementById('v').innerHTML=`${C.shopOpen?'':'<div class="infobox"><b>Der Shop öffnet in Kürze.</b> Die Angaben hier gelten ab der Eröffnung.</div>'}<h2>Lieferung</h2><p>Wir liefern nur innerhalb ${S.esc(V.land)}s. Laufradsätze verschicken wir mit ${S.esc(V.dienst)}, Kleinteile wie Lenkerendstopfen mit ${S.esc(V.kleinteileDienst||V.dienst)}.</p>
+<table class="spec"><tr><td>Laufradsätze</td><td>${V.laufradFrei?'versandkostenfrei':S.eur(V.kleinteilePreis)}</td></tr><tr><td>Kleinteile</td><td>${S.eur(V.kleinteilePreis)} per ${S.esc(V.kleinteileDienst||V.dienst)}, ab ${S.eur(V.frei_ab)} Warenwert versandkostenfrei; zusammen mit einem Laufradsatz ohne Aufpreis</td></tr><tr><td>Lieferzeit</td><td>${S.open(V.lieferzeit)?'wird zur Shop-Eröffnung bekannt gegeben':S.esc(V.lieferzeit)}</td></tr></table>
 <h2>Zahlung</h2><p>Du kannst so bezahlen:</p><ul>${S.payNames().map(n=>`<li>${S.esc(n)}</li>`).join('')}</ul>
-<p>Bei Vorkasse bekommst du nach der Bestellung eine Bestätigung mit Bankverbindung und Betrag. Bitte zahle innerhalb von ${C.zahlung.frist} Tagen; wir versenden nach Zahlungseingang. Bei PayPal und Stripe ist die Zahlung sofort abgeschlossen; für die Zahlung gelten zusätzlich die Bedingungen des jeweiligen Anbieters.</p>
+<p>Bei Vorkasse bekommst du nach der Bestellung eine Bestätigung mit Bankverbindung und Betrag. Bitte zahle innerhalb von ${C.zahlung.frist} Tagen; wir versenden nach Zahlungseingang.${S.payMethods().some(m=>m.ok&&m.id!=='vorkasse')?' Bei den übrigen Zahlungsarten ist die Zahlung sofort abgeschlossen; es gelten zusätzlich die Bedingungen des jeweiligen Anbieters.':''}</p>
 <h2>Preise</h2><p>Alle Preise in Euro, ${S.mwstHinweis()}.</p>
 <h2>Gewährleistung</h2><p>Es gilt das gesetzliche Mängelhaftungsrecht (zwei Jahre ab Lieferung). Bei einem Mangel melde dich bitte per E-Mail mit Bestellnummer und Fotos.</p>
 <h2>Widerruf</h2><p>Als Verbraucher hast du ein 14-tägiges Widerrufsrecht. Details in der <a href="widerruf.html">Widerrufsbelehrung</a>.</p>`;

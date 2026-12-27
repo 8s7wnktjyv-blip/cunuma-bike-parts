@@ -62,8 +62,8 @@ window.CUNUMA = {
     lieferzeit: 'EINTRAGEN Lieferzeit, z. B. 3–5 Werktage nach Zahlungseingang'
   },
 
-  /* Bilder der echten Produkte liegen noch bei FreeMilk.
-     Sobald du sie in diesen Ordner hochlädst (assets/img/), hier '' eintragen. */
+  /* Produktbilder liegen lokal in assets/img/. Nur falls sie je auf einem
+     anderen Server liegen: hier die Basis-URL eintragen, sonst ''. */
   produktBildQuelle: '',
 
   produkte: [
@@ -75,11 +75,17 @@ window.CUNUMA = {
       kurz: '28 Zoll. 50 Millimeter. 36 Zähne.',
       text: 'Der CG50 ist das erste Laufrad von CUNUMA: Carbonfelge mit 50 Millimetern Höhe, 30 Millimetern Maulweite und 36 Millimetern Außenbreite, 24 Speichen und ein 36T-Ratchet-Freilauf – für Gravel, für lange Tage und für Untergründe, die sich ändern.',
       bilder: ['g50.jpg', 'cg50-hinterrad.jpg', 'cg50-vorderrad.jpg', 'g50-naben.jpg'],
+      bildAlt: ['CUNUMA CG50 Laufradsatz, Vorder- und Hinterrad', 'CUNUMA CG50 Hinterrad mit Schriftzug',
+                'CUNUMA CG50 Vorderrad mit Schriftzug', 'CUNUMA Naben vorne und hinten mit 36T-Ratchet-Freilauf'],
       optionen: { titel: 'Freilaufkörper', werte: ['SRAM XDR', 'Shimano Micro Spline', 'Shimano HG'] },
       daten: [
         ['Laufradgröße', '28 Zoll (700C)'], ['Felgenhöhe', '50 mm'], ['Maulweite innen', '30 mm'],
         ['Außenbreite', '36 mm'], ['Speichen', '24 je Laufrad'], ['Gewicht Satz', '1.410 g (Herstellerangabe)'],
-        ['Freilauf', '36T Ratchet'], ['Freilaufkörper', 'XDR / Micro Spline / HG'], ['Felge', 'Carbon'], ['Bremse', 'nur Scheibenbremse']
+        ['Freilauf', '36T Ratchet'], ['Freilaufkörper', 'XDR / Micro Spline / HG'], ['Felge', 'Carbon'], ['Bremse', 'nur Scheibenbremse'],
+        ['Achsen', 'EINTRAGEN Achsen vorne und hinten, z. B. 12×100 / 12×142 mm'],
+        ['Bremsscheibenaufnahme', 'EINTRAGEN Center Lock oder 6-Loch'],
+        ['Speichen und Nippel', 'EINTRAGEN Speichentyp, Nippeltyp und Material'],
+        ['Felgenband', 'EINTRAGEN Felgenband montiert ja/nein']
       ],
       lieferumfang: ['Laufrad vorne und hinten', 'gewählter Freilaufkörper', 'deutsche Anleitung und Prüfprotokoll mit Seriennummer'],
       sicherheit: {
@@ -100,13 +106,13 @@ window.CUNUMA = {
       id: 'cunuma-endstopfen-light', name: 'Lenkerendstopfen Light (Paar)', bereich: 'teile', preis: 8.99,
       status: 'lieferbar', kurz: 'Geschlitzt und besonders leicht, aus dem 3D-Drucker.',
       text: 'Leichte Lenkerendstopfen mit geschlitztem Klemmkörper für Rennrad- und Gravellenker, gefertigt im eigenen 3D-Druck. Jedes Modell vor dem Verkauf auf festen Sitz geprüft.',
-      bilder: ['endstopfen-light.jpg'], daten: [['Material', 'EINTRAGEN Material'], ['Gewicht', 'EINTRAGEN g je Paar'], ['Passend für', 'EINTRAGEN Lenker-Innendurchmesser']]
+      bilder: ['endstopfen-light.jpg'], bildAlt: ['Lenkerendstopfen Light, Paar'], daten: [['Material', 'EINTRAGEN Material'], ['Gewicht', 'EINTRAGEN g je Paar'], ['Passend für', 'EINTRAGEN Lenker-Innendurchmesser']]
     },
     {
       id: 'cunuma-endstopfen-grip', name: 'Lenkerendstopfen Cap (Paar)', bereich: 'teile', preis: 8.99,
       status: 'lieferbar', kurz: 'Geschlossene Kappe mit Klemmlamellen, aus dem 3D-Drucker.',
       text: 'Geschlossene Lenkerendkappe mit Klemmlamellen für festen Halt in Rennrad- und Gravellenkern, gefertigt im eigenen 3D-Druck. Jedes Modell vor dem Verkauf auf festen Sitz geprüft.',
-      bilder: ['endstopfen-grip.jpg'], daten: [['Material', 'EINTRAGEN Material'], ['Gewicht', 'EINTRAGEN g je Paar'], ['Passend für', 'EINTRAGEN Lenker-Innendurchmesser']]
+      bilder: ['endstopfen-grip.jpg'], bildAlt: ['Lenkerendstopfen Cap, Paar'], daten: [['Material', 'EINTRAGEN Material'], ['Gewicht', 'EINTRAGEN g je Paar'], ['Passend für', 'EINTRAGEN Lenker-Innendurchmesser']]
     },
     {
       id: 'cunuma-decals-ral', name: 'Felgen-Decals in Wunschfarbe (RAL)', bereich: 'teile', preis: 34.99,

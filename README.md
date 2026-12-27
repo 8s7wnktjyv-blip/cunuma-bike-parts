@@ -4,8 +4,8 @@ Statische Website (HTML, CSS, JavaScript) – läuft kostenlos auf GitHub Pages,
 
 ## Das Wichtigste: eine Datei für alle Daten
 `assets/js/config.js` – Firmendaten, Bankverbindung, Versand, Lieferzeit, Produkte, Preise, Sicherheitsangaben.
-- Alles, was mit `EINTRAGEN` beginnt, ist noch offen. Die Seite zeigt dort gelb „wird ergänzt“.
-- Unten auf jeder Seite listet der **Startklar-Check**, was vor dem Verkauf noch fehlt.
+- Alles, was mit `EINTRAGEN` beginnt, ist noch offen. Besucher sehen dort „auf Anfrage“.
+- Seite mit `?check=1` am Ende öffnen: Der **Startklar-Check** im Fuß listet gelb, was vor dem Verkauf noch fehlt (`?check=0` beendet den Prüfmodus).
 - `shopOpen: true` erst setzen, wenn das Gewerbe angemeldet ist und der Check leer ist. Bis dahin ist der Bestellknopf gesperrt.
 - Bearbeiten am iPhone: GitHub → `assets/js/config.js` → Stift-Symbol → ändern → „Commit changes“.
 
@@ -14,8 +14,8 @@ Warenkorb im Browser; „Zahlungspflichtig bestellen“ öffnet das E-Mail-Progr
 Zahlung per Vorkasse/Überweisung. Kein Zahlungsdienst, keine Datenbank, keine Cookies.
 
 ## Bilder
-Echte Produktfotos liegen noch bei FreeMilk (`produktBildQuelle` in config.js). Fotos nach `assets/img/` hochladen
-(gleiche Dateinamen: `g50.jpg`, `g50-felge.png`, `g50-naben.jpg`) und `produktBildQuelle: ''` setzen.
+Alle Bilder liegen lokal in `assets/img/` (kein externer Bildserver). Neue Produktfotos dorthin hochladen
+und in `config.js` beim Produkt unter `bilder` eintragen, dazu passende `bildAlt`-Texte.
 Bilder mit „Symbolbild“ sind Visualisierungen, nicht das Produkt.
 
 ## Rechtstexte
@@ -24,6 +24,12 @@ durch einen geprüften Rechtstexte-Dienst ersetzt.
 
 ## Seiten neu erzeugen
 Texte der Seiten stehen in `tools/build_pages.py` → `python3 tools/build_pages.py`.
+Die erzeugten HTML-Dateien danach mit hochladen. Produktdaten, Preise und Firmendaten stehen nur in `assets/js/config.js`.
+
+## Vor dem Verkaufsstart noch eintragen
+Shop-E-Mail, Straße, IBAN/Bank, Lieferzeit sowie beim CG50: max. Systemgewicht, max. Reifendruck,
+empfohlene Reifenbreite, Achsen, Bremsscheibenaufnahme, Speichen/Nippel und Felgenband.
+Der Startklar-Check (`?check=1`) listet alles Offene automatisch.
 
 ## Ältere Version
 Die frühere TanStack-Version liegt im Branch `tanstack-version`.
