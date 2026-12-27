@@ -110,7 +110,7 @@ function reveal(){ try{
   if(matchMedia('(prefers-reduced-motion: reduce)').matches||!('IntersectionObserver' in window)) return;
   const els=document.querySelectorAll('.sec,.card,.worlds a,.studio figure,.soon a');
   const io=new IntersectionObserver(es=>es.forEach(e=>{ if(e.isIntersecting){ e.target.classList.add('in'); io.unobserve(e.target); } }),{threshold:.06});
-  els.forEach(el=>{ el.classList.add('reveal'); io.observe(el); });
+  els.forEach(el=>{ if(el.getBoundingClientRect().top>innerHeight*.92){ el.classList.add('reveal'); io.observe(el); } });
   setTimeout(()=>els.forEach(el=>el.classList.add('in')),1600);
 }catch(e){} }
 document.addEventListener('DOMContentLoaded',reveal);
