@@ -80,10 +80,10 @@ window.CUNUMA = {
       optionen: { titel: 'Freilaufkörper', werte: ['SRAM XDR', 'Shimano Micro Spline', 'Shimano HG'] },
       daten: [
         ['Laufradgröße', '28 Zoll (700C)'], ['Felgenhöhe', '50 mm'], ['Maulweite innen', '30 mm'],
-        ['Außenbreite', '36 mm'], ['Speichen', '24 je Laufrad'], ['Gewicht Satz', '1.410 g (Herstellerangabe)'],
+        ['Außenbreite', '36 mm'], ['Reifenbreite', '40–65 mm'], ['Speichen', '24 je Laufrad'], ['Gewicht Satz', '1.410 g (Herstellerangabe)'],
         ['Freilauf', '36T Ratchet'], ['Freilaufkörper', 'XDR / Micro Spline / HG'], ['Felge', 'Carbon'], ['Bremse', 'nur Scheibenbremse'],
-        ['Achsen', 'EINTRAGEN Achsen vorne und hinten, z. B. 12×100 / 12×142 mm'],
-        ['Bremsscheibenaufnahme', 'EINTRAGEN Center Lock oder 6-Loch'],
+        ['Achsen', 'Steckachse 12×100 mm vorne / 12×142 mm hinten'],
+        ['Bremsscheibenaufnahme', 'Center Lock'],
         ['Speichen und Nippel', 'EINTRAGEN Speichentyp, Nippeltyp und Material'],
         ['Felgenband', 'EINTRAGEN Felgenband montiert ja/nein']
       ],
@@ -91,7 +91,7 @@ window.CUNUMA = {
       sicherheit: {
         systemgewicht: 'EINTRAGEN max. Systemgewicht in kg (Prüfbericht Felge)',
         reifendruck: 'EINTRAGEN max. Reifendruck in bar (Prüfbericht Felge)',
-        reifenbreite: 'EINTRAGEN empfohlene Reifenbreite in mm',
+        reifenbreite: '40–65 mm',
         tubeless: 'ja (Tubeless-ready, Ventile nicht im Lieferumfang)',
         hinweis: 'Nur für Scheibenbremsen. Vor der ersten Fahrt die Anleitung lesen; Reifendruck und Systemgewicht nicht überschreiten.'
       }
