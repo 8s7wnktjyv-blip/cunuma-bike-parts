@@ -756,3 +756,14 @@ table.spec td{overflow-wrap:break-word}
 .hero2 h1 .w{margin-right:.16em}
 .hero2 h1 .w:last-child{margin-right:0}
 @media(max-width:600px){.spec-card{padding:24px 20px}.worlds a{aspect-ratio:9/7}}
+
+/* Lightbox-Leiste Handy: Schliessen/Zaehler/Hinweis komplett im Rahmen */
+.lbbar{flex-wrap:wrap}
+.lbbar button{flex:0 0 auto}
+#lbCount{white-space:nowrap}
+.lb-hint{order:5;flex:1 1 100%;text-align:center;line-height:1.6}
+@media(max-width:480px){
+.specstrip b{font-size:19px;white-space:nowrap}
+.specstrip span{letter-spacing:.07em}
+table.spec td:first-child{hyphens:auto;overflow-wrap:break-word;padding-right:10px}
+}
