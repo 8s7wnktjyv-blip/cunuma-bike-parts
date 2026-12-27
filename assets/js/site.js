@@ -122,8 +122,8 @@ function countUp(){ try{
   document.querySelectorAll('.specbar b').forEach(el=>{
     const node=el.firstChild; if(!node) return;
     const target=parseInt(node.textContent.replace(/\D/g,''),10); if(!target) return;
-    const t0=performance.now(), dur=1100;
-    const step=t=>{ const k=Math.min(1,(t-t0)/dur), e=1-Math.pow(1-k,3);
+    const t0=performance.now(), dur=1100; node.textContent='0';
+    const step=t=>{ const k=Math.max(0,Math.min(1,(t-t0)/dur)), e=1-Math.pow(1-k,3);
       node.textContent=Math.round(target*e).toLocaleString('de-DE');
       if(k<1) requestAnimationFrame(step); };
     requestAnimationFrame(step);
@@ -194,18 +194,13 @@ window.SITE={CHECK,payMethods,payNames,C,F,esc,open,val,eur,prod,img,cart,priceL
 document.addEventListener('DOMContentLoaded',chrome);
 })();
 
-/* ===== Produkt-Viewer: drehen + zoomen ===== */
+/* ===== Lightbox-Viewer: drehen + zoomen (nur Produkt-Lightbox) ===== */
 (function(){
   const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
-  function makeViewer(img, opts){
+  function makeViewer(img){
     if(!img || img.dataset.viewer) return; img.dataset.viewer='1';
     let rot=0, zoom=1, tx=0, ty=0, dragging=false, lastX=0, lastY=0, moved=0;
     let pointers=new Map(), pinchDist=0, idle=0, raf=null, lastTap=0;
-    if(opts && opts.hintParent){
-      const hint=document.createElement('span'); hint.className='viewer-hint';
-      hint.textContent='Ziehen: drehen · Pinch: zoomen';
-      opts.hintParent.style.position='relative'; opts.hintParent.appendChild(hint);
-    }
     function apply(){
       const light = 1 - Math.abs(rot)/220;
       img.style.transform = 'perspective(1100px) rotateY('+rot+'deg) translate('+tx+'px,'+ty+'px) scale('+zoom+')';
@@ -269,14 +264,11 @@ document.addEventListener('DOMContentLoaded',chrome);
         bar.insertBefore(h, bar.children[1]||null);
       }
     }
-    document.querySelectorAll('.feature-photo img, .photo img').forEach(img=>{
-      makeViewer(img,{hintParent:img.parentElement});
-    });
   });
 })();
 
 document.addEventListener('DOMContentLoaded',()=>{
-  document.querySelectorAll('.photo img, dialog.lb img').forEach(img=>{
+  document.querySelectorAll('dialog.lb img').forEach(img=>{
     img.draggable=false;
     img.addEventListener('dragstart',e=>e.preventDefault());
     img.addEventListener('touchmove',e=>e.preventDefault(),{passive:false});
