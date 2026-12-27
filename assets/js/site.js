@@ -114,6 +114,22 @@ function reveal(){ try{
   setTimeout(()=>els.forEach(el=>el.classList.add('in')),1600);
 }catch(e){} }
 document.addEventListener('DOMContentLoaded',reveal);
+/* Header schrumpft beim Scrollen, Kennzahlen zählen hoch */
+addEventListener('scroll',()=>{ const h=document.querySelector('.hd');
+  if(h) h.classList.toggle('scrolled',scrollY>40); },{passive:true});
+function countUp(){ try{
+  if(matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  document.querySelectorAll('.specbar b').forEach(el=>{
+    const node=el.firstChild; if(!node) return;
+    const target=parseInt(node.textContent.replace(/\D/g,''),10); if(!target) return;
+    const t0=performance.now(), dur=1100;
+    const step=t=>{ const k=Math.min(1,(t-t0)/dur), e=1-Math.pow(1-k,3);
+      node.textContent=Math.round(target*e).toLocaleString('de-DE');
+      if(k<1) requestAnimationFrame(step); };
+    requestAnimationFrame(step);
+  });
+}catch(e){} }
+document.addEventListener('DOMContentLoaded',countUp);
 window.addEventListener('pageshow',badge);
 window.addEventListener('storage',e=>{ if(e.key===KEY) badge(); });
 window.SITE={CHECK,payMethods,payNames,C,F,esc,open,val,eur,prod,img,cart,priceLine,statusTag,cardHtml,mwstHinweis,missingList};

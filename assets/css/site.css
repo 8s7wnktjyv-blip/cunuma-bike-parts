@@ -413,3 +413,56 @@ label{font-size:13px;letter-spacing:.04em}
 .worlds img{filter:brightness(1.12) saturate(1.05)}
 @media(max-width:600px){.usp .wrap{flex-wrap:nowrap;gap:14px}
   .usp span{font-size:9.5px;letter-spacing:.07em;text-align:center;line-height:1.5}}
+
+/* Runde 3: Muster der Profi-Marken (Newmen/ENVE/Reserve/Hunt) */
+/* Marken-Laufschrift */
+.marquee{background:var(--dark);color:#fff;overflow:hidden;padding:18px 0;border-top:1px solid rgba(255,255,255,.14)}
+.marquee .track{display:flex;gap:56px;width:max-content;animation:mq 30s linear infinite;
+  font-size:15px;font-weight:700;letter-spacing:.3em;text-transform:uppercase;white-space:nowrap}
+.marquee .track span::after{content:"✦";color:#e0a468;margin-left:56px}
+@keyframes mq{to{transform:translateX(-50%)}}
+@media(prefers-reduced-motion:reduce){.marquee .track{animation:none}}
+/* Wasserzeichen in dunklen Sektionen */
+.sec.dark{position:relative;overflow:hidden}
+.sec.dark.wm::before{content:"CUNUMA";position:absolute;top:6px;right:-14px;
+  font-size:clamp(90px,17vw,240px);font-weight:800;letter-spacing:.04em;line-height:1;
+  color:transparent;-webkit-text-stroke:1px rgba(255,255,255,.13);pointer-events:none}
+.sec.dark .wrap{position:relative}
+/* Claim-Sektion mit Produktbild */
+.claim{background:var(--dark);color:#fff;overflow:hidden}
+.claim .wrap{display:grid;grid-template-columns:1.05fr .95fr;gap:56px;align-items:center;padding-top:92px;padding-bottom:92px}
+.claim h2{font-size:clamp(40px,6vw,76px);text-transform:uppercase;line-height:.98}
+.claim h2 em{font-style:normal;color:#e0a468}
+.claim .lead{color:#d8d2c6}
+.claim img{width:100%;border-radius:20px;box-shadow:0 30px 70px rgba(0,0,0,.55)}
+.techpoints{display:grid;gap:0;margin-top:34px;border-top:1px solid rgba(255,255,255,.16)}
+.techpoints div{display:grid;grid-template-columns:150px 1fr;gap:20px;padding:18px 0;border-bottom:1px solid rgba(255,255,255,.16)}
+.techpoints b{color:#e0a468;letter-spacing:.12em;text-transform:uppercase;font-size:13px;padding-top:3px}
+.techpoints p{margin:0;color:#cfc9bd}
+@media(max-width:820px){.claim .wrap{grid-template-columns:1fr;gap:36px;padding-top:60px;padding-bottom:60px}
+  .techpoints div{grid-template-columns:1fr;gap:6px}}
+/* Kennzahlen-Leiste am Produkt (Hunt-Muster) */
+.specstrip{display:grid;grid-template-columns:repeat(4,1fr);margin:20px 0 4px;
+  border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.specstrip div{padding:14px 6px;text-align:center;border-left:1px solid var(--line)}
+.specstrip div:first-child{border-left:0}
+.specstrip b{display:block;font-size:21px;letter-spacing:-.02em}
+.specstrip span{font-size:10.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted)}
+/* Zweck + Key Features (Hunt/ENVE-Muster) */
+.purpose{margin-top:64px;background:var(--dark);color:#fff;border-radius:24px;padding:52px;position:relative;overflow:hidden}
+.purpose h2{font-size:clamp(30px,4.4vw,48px);text-transform:uppercase}
+.purpose h2 em{font-style:normal;color:#e0a468}
+.purpose .lead{color:#d8d2c6;max-width:720px}
+.keyfeat{display:grid;grid-template-columns:repeat(3,1fr);gap:26px;margin-top:40px}
+.keyfeat div{border-top:2px solid var(--accent);padding-top:18px}
+.keyfeat b{display:block;font-size:17px;margin-bottom:8px}
+.keyfeat p{margin:0;color:#bdb6a8;font-size:15px}
+@media(max-width:820px){.purpose{padding:34px 24px}.keyfeat{grid-template-columns:1fr}}
+/* Shop: CG50 als große Feature-Karte */
+@media(min-width:821px){#l1 .card:first-child{grid-column:span 2}#l1 .card:first-child .ph{aspect-ratio:16/8.2}}
+/* Header schrumpft beim Scrollen */
+.hd .wrap{transition:height .25s}
+.hd.scrolled{box-shadow:0 10px 30px rgba(13,13,13,.10)}
+.hd.scrolled .wrap{height:56px}
+.logo svg{transition:height .25s}
+.hd.scrolled .logo svg{height:20px}
