@@ -11,6 +11,15 @@ window.CUNUMA = {
      und der Startklar-Check nichts mehr meldet. Bis dahin ist Bestellen gesperrt. */
   shopOpen: false,
 
+  /* Startklar-Check: Punkte ohne eigenes Feld hier abhaken (true = erledigt).
+     Erst wenn der Check leer ist und das Gewerbe angemeldet ist, shopOpen auf true. */
+  startklar: {
+    endstopfenFotos: false,   // eigene Fotos statt vorläufiger Bilder, Lizenz der Druckmodelle geprüft
+    rechtstexte: false,       // AGB + Datenschutz aus Rechtstexte-Dienst eingesetzt
+    widerrufServer: false,    // "Vertrag widerrufen" mit Server für Eingangsbestätigung aktiv
+    gewerbe: false            // Gewerbe angemeldet
+  },
+
   firma: {
     marke: 'CUNUMA',
     inhaber: 'Dominik Böhm',

@@ -7,6 +7,7 @@ Statische Website (HTML, CSS, JavaScript) – läuft kostenlos auf GitHub Pages,
 - Alles, was mit `EINTRAGEN` beginnt, ist noch offen. Besucher sehen dort „auf Anfrage“.
 - Seite mit `?check=1` am Ende öffnen: Der **Startklar-Check** im Fuß listet gelb, was vor dem Verkauf noch fehlt (`?check=0` beendet den Prüfmodus).
 - `shopOpen: true` erst setzen, wenn das Gewerbe angemeldet ist und der Check leer ist. Bis dahin ist der Bestellknopf gesperrt.
+- Punkte ohne eigenes Feld (Endstopfen-Fotos/Lizenz, Rechtstexte, Widerruf-Server, Gewerbe) in `config.js` unter `startklar` auf `true` setzen, sobald erledigt – nur so kann der Check leer werden.
 - Bearbeiten am iPhone: GitHub → `assets/js/config.js` → Stift-Symbol → ändern → „Commit changes“.
 
 ## Bestellung
@@ -14,9 +15,14 @@ Warenkorb im Browser; „Zahlungspflichtig bestellen“ öffnet das E-Mail-Progr
 Zahlung per Vorkasse/Überweisung. Kein Zahlungsdienst, keine Datenbank, keine Cookies.
 
 ## Bilder
-Alle Bilder liegen lokal in `assets/img/` (kein externer Bildserver). Neue Produktfotos dorthin hochladen
+Alle Bilder liegen lokal in `assets/img/` (kein externer Bildserver): Produktfotos als JPG, die
+Startseiten-Bilder als SVG-Dateien mit eingebettetem Bild. Neue Produktfotos dorthin hochladen
 und in `config.js` beim Produkt unter `bilder` eintragen, dazu passende `bildAlt`-Texte.
-Bilder mit „Symbolbild“ sind Visualisierungen, nicht das Produkt.
+Bilder mit „Symbolbild“ sind Visualisierungen, nicht das Produkt. Beim CR50 zeigen die Produktbilder
+vorerst den CG50 und sind als „Abbildung zeigt CG50“ gekennzeichnet, bis eigene CR50-Fotos da sind.
+Hinweis: `robots.txt` liegt unter dem Projektpfad und wird von Crawlern dort nicht gelesen
+(GitHub-Pages-Grenze); Warenkorb/Danke/404 sind per `noindex`-Meta ausgeschlossen, die Sitemap
+ggf. manuell in der Search Console einreichen.
 
 ## Rechtstexte
 Widerrufsbelehrung nach gesetzlichem Muster. AGB und Datenschutz sind vorläufig und werden vor dem Verkauf
@@ -28,8 +34,10 @@ Die erzeugten HTML-Dateien danach mit hochladen. Produktdaten, Preise und Firmen
 
 ## Vor dem Verkaufsstart noch eintragen
 Shop-E-Mail, Straße, IBAN/Bank, Lieferzeit sowie beim CG50: max. Systemgewicht, max. Reifendruck,
-empfohlene Reifenbreite, Achsen, Bremsscheibenaufnahme, Speichen/Nippel und Felgenband.
-Der Startklar-Check (`?check=1`) listet alles Offene automatisch.
+Speichen/Nippel und Felgenband (Reifenbreite 40–65 mm, Achsen 12×100/12×142 mm und Center Lock
+stehen schon in `config.js`). Beim CR50 fehlen noch Maulweite innen, Reifenbreite, Achsen,
+Bremsscheibenaufnahme, Grenzwerte, Freilauf-Varianten und eigene Fotos; bei den Decals ein
+Produktfoto. Der Startklar-Check (`?check=1`) listet alles Offene automatisch.
 
 ## Ältere Version
 Die frühere TanStack-Version liegt im Branch `tanstack-version`.
