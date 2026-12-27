@@ -651,3 +651,9 @@ details[open ] summary{color:var(--accent)}
 .jump a{border:1px solid #c9c9c2}
 .hd{border-bottom:1px solid #e2e2dc}
 .worlds a{box-shadow:0 18px 44px rgba(10,10,10,.10)}
+
+/* Studio-Hero: Produkt rechts, Text links */
+.hero2 .bg img{object-position:78% 50%;filter:brightness(1.18)}
+.hero2 .bg::after{background:linear-gradient(90deg,rgba(5,5,5,.88) 0%,rgba(5,5,5,.62) 42%,rgba(5,5,5,.08) 78%),linear-gradient(0deg,rgba(5,5,5,.55),transparent 42%)}
+@media(max-width:700px){.hero2 .bg img{object-position:68% 50%}}
+.claim img{object-fit:cover}
