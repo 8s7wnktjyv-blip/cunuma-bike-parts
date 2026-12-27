@@ -421,3 +421,11 @@ html{scroll-behavior:auto}
 .specstrip span{letter-spacing:.07em}
 table.spec td:first-child{hyphens:auto;overflow-wrap:break-word;padding-right:10px}
 }
+
+/* Kachel-Ueberschrift als Overlay ueber dem Unterrohr */
+.worlds .tile-media{position:absolute;inset:0;display:block;overflow:hidden}
+.worlds .tile-title{position:absolute;left:0;right:0;top:54%;transform:translateY(-50%);z-index:3;display:block;padding:20px 24px;font-family:'Archivo',system-ui,sans-serif;font-weight:800;font-size:clamp(46px,5.2vw,68px);letter-spacing:.05em;line-height:1;color:#fff;background:linear-gradient(90deg,rgba(0,0,0,.72) 0%,rgba(0,0,0,.55) 55%,rgba(0,0,0,.08) 100%);text-shadow:0 2px 18px rgba(0,0,0,.8);pointer-events:none}
+@media(max-width:820px){
+.worlds .tile-media{position:relative;inset:auto;flex:none}
+.worlds .tile-title{top:55%;padding:16px 20px;font-size:15vw}
+}
