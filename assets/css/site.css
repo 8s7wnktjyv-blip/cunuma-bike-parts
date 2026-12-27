@@ -679,3 +679,15 @@ details[open ] summary{color:var(--accent)}
 
 .band img{object-position:center 62%}
 .worlds a:nth-child(2) img{object-position:center 58%}
+
+/* ===== Runde 8: Produkt-Viewer drehen + zoomen, Bühne ===== */
+.photo{background:radial-gradient(120% 90% at 50% 18%,#2a2a2a 0%,#141414 55%,#0a0a0a 100%)!important}
+.photo img{filter:drop-shadow(0 30px 40px rgba(0,0,0,.55))}
+dialog.lb{background:#0a0a0a;border:1px solid #2a2a2a;max-width:min(97vw,1100px);width:97vw}
+dialog.lb img{background:radial-gradient(120% 90% at 50% 15%,#262626,#0a0a0a 70%);max-height:78vh;cursor:grab;touch-action:none;user-select:none;-webkit-user-drag:none;will-change:transform}
+dialog.lb img:active{cursor:grabbing}
+.lbbar{font-size:13px;color:#cfcfc8}
+.lb-hint{letter-spacing:.14em;text-transform:uppercase;font-size:11px;color:#9a9a92}
+.viewer-hint{position:absolute;left:14px;bottom:14px;z-index:3;background:rgba(10,10,10,.72);color:#fff;font:600 11px 'Archivo',sans-serif;letter-spacing:.14em;text-transform:uppercase;padding:8px 12px;border-radius:99px;pointer-events:none}
+.feature-photo{position:relative;overflow:hidden;background:radial-gradient(120% 90% at 50% 15%,#262626,#0a0a0a 72%)}
+.feature-photo img{cursor:grab;touch-action:none;user-select:none;-webkit-user-drag:none;will-change:transform}
