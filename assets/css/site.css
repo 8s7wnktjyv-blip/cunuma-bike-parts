@@ -691,3 +691,6 @@ dialog.lb img:active{cursor:grabbing}
 .viewer-hint{position:absolute;left:14px;bottom:14px;z-index:3;background:rgba(10,10,10,.72);color:#fff;font:600 11px 'Archivo',sans-serif;letter-spacing:.14em;text-transform:uppercase;padding:8px 12px;border-radius:99px;pointer-events:none}
 .feature-photo{position:relative;overflow:hidden;background:radial-gradient(120% 90% at 50% 15%,#262626,#0a0a0a 72%)}
 .feature-photo img{cursor:grab;touch-action:none;user-select:none;-webkit-user-drag:none;will-change:transform}
+
+.band img{object-position:center 38%}
+.worlds a:nth-child(2) img{object-position:center 62%}
