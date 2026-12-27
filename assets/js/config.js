@@ -97,10 +97,17 @@ window.CUNUMA = {
       }
     },
     {
-      id: 'cunuma-road', name: 'CUNUMA Rennrad-Laufradsatz', bereich: 'road', preis: null,
-      status: 'bald', kurz: 'In Entwicklung.',
-      text: 'Das erste ROAD-Laufrad folgt nach dem CG50 – gleicher Aufbau, gleiche Prüfung. Daten und Preis veröffentlichen wir, sobald sie feststehen.',
-      bilder: [], daten: []
+      id: 'cunuma-road', name: 'CUNUMA CR50 Laufradsatz', bereich: 'road', preis: 650.00,
+      status: 'lieferbar', kurz: '50 Millimeter. 1.350 Gramm. 36 Zähne.',
+      text: 'Der CR50 ist der Rennrad-Laufradsatz von CUNUMA: Carbonfelge mit 50 Millimetern Höhe und 30 Millimetern Außenbreite, 1.350 Gramm leicht, mit 36T-Ratchet-Naben.',
+      bilder: [], daten: [
+        ['Felgenhöhe', '50 mm'], ['Außenbreite', '30 mm'], ['Gewicht Satz', '1.350 g (Herstellerangabe)'],
+        ['Naben', '36T Ratchet'], ['Felge', 'Carbon'],
+        ['Maulweite innen', 'EINTRAGEN Maulweite innen'],
+        ['Reifenbreite', 'EINTRAGEN empfohlene Reifenbreite'],
+        ['Achsen', 'EINTRAGEN Achsen vorne/hinten'],
+        ['Bremsscheibenaufnahme', 'EINTRAGEN Center Lock oder 6-Loch']
+      ]
     },
     {
       id: 'cunuma-endstopfen-light', name: 'Lenkerendstopfen Light (Paar)', bereich: 'teile', preis: 8.99,
