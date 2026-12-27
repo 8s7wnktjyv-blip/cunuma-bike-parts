@@ -50,39 +50,14 @@ page("index.html", "CUNUMA — Carbon-Laufräder für Road & Gravel | Engineered
 <div class="marquee" aria-hidden="true"><div class="track"><span>Engineered for the Ride</span><span>Von Hand eingespeicht</span><span>Prüfprotokoll mit Seriennummer</span><span>36T Ratchet</span><span>Engineered for the Ride</span><span>Von Hand eingespeicht</span><span>Prüfprotokoll mit Seriennummer</span><span>36T Ratchet</span></div></div>
 
 <section class="sec"><div class="wrap">
-  <p class="eyebrow">Zwei Disziplinen</p>
-  <h2>Eine Konstruktion.<br>Zwei Welten.</h2><a class="more" href="shop.html">Alle Laufräder <span aria-hidden="true">→</span></a>
+  <p class="eyebrow">Kategorien</p>
+  <h2>Wähle deine Welt.</h2><a class="more" href="shop.html">Alle Laufräder <span aria-hidden="true">→</span></a>
   <div class="worlds">
     <a href="road.html"><img src="assets/img/road-rider.jpg" alt="Rennradfahrer mit CUNUMA-Laufrädern auf der Landstraße" loading="lazy" decoding="async"><div><b>ROAD</b><p>In Entwicklung: Das erste Road-Laufrad folgt. Die Konstruktionslogik des CG50 ist die Grundlage.</p><span>Laufräder ansehen →</span></div></a>
     <a href="gravel.html"><img src="assets/img/gravel.jpg" alt="" loading="lazy" decoding="async"><div><b>GRAVEL</b><p>Der CG50: 28 Zoll, 50 mm Felgenhöhe, 30 mm Maulweite, 24 Loch. Das erste Laufrad von CUNUMA.</p><span>Laufräder ansehen →</span></div></a>
   </div>
-</div></section>
+</div><nav class="jump" aria-label="Kategorien"><a href="gravel.html">Gravel</a><a href="road.html">Road</a><a href="teile.html">Teile &amp; Zubehör</a><a href="shop.html">Alles im Shop</a></nav></div></section>
 
-<section class="sec dark wm"><div class="wrap">
-  <p class="eyebrow">Felge &amp; Nabe</p>
-  <h2>Was ein Laufrad ausmacht.</h2><p class="lead">Die zwei Teile, an denen bei CUNUMA jede Entscheidung hängt.</p>
-  <div class="studio">
-    <figure><img src="assets/img/g50-felge.jpg" alt="CUNUMA Carbonfelge" loading="lazy" decoding="async"><figcaption><b>Felge</b> · Carbon, 50 mm</figcaption></figure>
-    <figure><img src="assets/img/g50-naben.jpg" alt="CUNUMA Naben vorne und hinten" loading="lazy" decoding="async"><figcaption><b>Nabe</b> · 36T Ratchet</figcaption></figure>
-  </div>
-</div></section>
-
-<section class="sec"><div class="wrap" style="max-width:900px">
-  <p class="eyebrow">Designed with purpose</p>
-  <h2>Jedes Detail erfüllt<br>einen Zweck.</h2>
-  <p class="lead">Funktion, Material und Design sollen eine Einheit sein – und was wir behaupten, steht im Prüfprotokoll.</p>
-  <div class="btns"><a class="btn ghost" href="technik.html">So bauen wir</a></div>
-</div></section>
-
-<section class="sec soft"><div class="wrap">
-  <p class="eyebrow">Der Prozess</p>
-  <h2>Von der Auswahl zum Protokoll.</h2><p class="lead">Drei Schritte, die bei CUNUMA nicht verhandelbar sind.</p>
-  <div class="grid3" style="margin-top:44px">
-    <div><p class="eyebrow">01 / Auswahl</p><h3>Geprüfte Teile.</h3><p class="note" style="font-size:15px">Felgen und Naben kommen mit Prüfbericht des Herstellers. Jede Felge und jede Nabe wird vor dem Einspeichen sichtgeprüft.</p></div>
-    <div><p class="eyebrow">02 / Aufbau</p><h3>Von Hand eingespeicht.</h3><p class="note" style="font-size:15px">Ein gelernter Fahrradmonteur bringt jede Speiche mit dem Tensiometer auf Spannung und richtet Rund- und Seitenschlag aus.</p></div>
-    <div><p class="eyebrow">03 / Protokoll</p><h3>Was nicht gemessen ist, gilt nicht.</h3><p class="note" style="font-size:15px">Speichenspannung, Rund- und Seitenschlag und die Seriennummer stehen im Prüfprotokoll, das jedem Satz beiliegt.</p></div>
-  </div>
-</div></section>
 
 <section class="sec"><div class="wrap">
   <p class="eyebrow">Das erste Laufrad</p>
@@ -101,6 +76,7 @@ page("index.html", "CUNUMA — Carbon-Laufräder für Road & Gravel | Engineered
 </div></section>
 
 
+
 <section class="claim"><div class="wrap">
   <div><p class="eyebrow">Der CG50</p>
   <h2>Ein Satz.<br>Für alles,<br>was <em>kommt.</em></h2>
@@ -112,6 +88,37 @@ page("index.html", "CUNUMA — Carbon-Laufräder für Road & Gravel | Engineered
   </div>
   <div class="btns"><a class="btn" style="background:#fff;color:#111;border-color:#fff" href="product.html?id=cunuma-g50">CG50 entdecken</a></div></div>
   <img src="assets/img/gravel.jpg" alt="CUNUMA CG50 Laufrad mit Gravel-Reifen vor dunklem Hintergrund" loading="lazy" decoding="async">
+</div></section>
+
+
+<section class="sec dark wm"><div class="wrap">
+  <p class="eyebrow">Felge &amp; Nabe</p>
+  <h2>Was ein Laufrad ausmacht.</h2><p class="lead">Die zwei Teile, an denen bei CUNUMA jede Entscheidung hängt.</p>
+  <div class="studio">
+    <figure><img src="assets/img/g50-felge.jpg" alt="CUNUMA Carbonfelge" loading="lazy" decoding="async"><figcaption><b>Felge</b> · Carbon, 50 mm</figcaption></figure>
+    <figure><img src="assets/img/g50-naben.jpg" alt="CUNUMA Naben vorne und hinten" loading="lazy" decoding="async"><figcaption><b>Nabe</b> · 36T Ratchet</figcaption></figure>
+  </div>
+</div></section>
+
+
+<section class="sec soft"><div class="wrap">
+  <p class="eyebrow">Der Prozess</p>
+  <h2>Von der Auswahl zum Protokoll.</h2><p class="lead">Drei Schritte, die bei CUNUMA nicht verhandelbar sind.</p>
+  <div class="grid3" style="margin-top:44px">
+    <div><p class="eyebrow">01 / Auswahl</p><h3>Geprüfte Teile.</h3><p class="note" style="font-size:15px">Felgen und Naben kommen mit Prüfbericht des Herstellers. Jede Felge und jede Nabe wird vor dem Einspeichen sichtgeprüft.</p></div>
+    <div><p class="eyebrow">02 / Aufbau</p><h3>Von Hand eingespeicht.</h3><p class="note" style="font-size:15px">Ein gelernter Fahrradmonteur bringt jede Speiche mit dem Tensiometer auf Spannung und richtet Rund- und Seitenschlag aus.</p></div>
+    <div><p class="eyebrow">03 / Protokoll</p><h3>Was nicht gemessen ist, gilt nicht.</h3><p class="note" style="font-size:15px">Speichenspannung, Rund- und Seitenschlag und die Seriennummer stehen im Prüfprotokoll, das jedem Satz beiliegt.</p></div>
+  </div>
+</div></section>
+
+
+<section class="sec"><div class="wrap faqteaser" style="max-width:900px">
+  <p class="eyebrow">Fragen</p>
+  <h2>Gut zu wissen.</h2>
+  <details><summary>Wann kann ich bestellen?</summary><p>Der Shop öffnet, sobald alle Angaben und Rechtstexte vollständig sind. Bis dahin steht beim CG50 ehrlich „bald bestellbar“ – ohne Countdown und ohne Druck.</p></details>
+  <details><summary>Welcher Freilaufkörper passt zu meiner Kassette?</summary><p>SRAM XDR, Shimano Micro Spline oder Shimano HG – auf der Produktseite hilft dir die Auswahlhilfe, den richtigen zu finden. Campagnolo wird nicht unterstützt.</p></details>
+  <details><summary>Was liegt dem Laufradsatz bei?</summary><p>Vorder- und Hinterrad, der gewählte Freilaufkörper, eine deutsche Anleitung und das Prüfprotokoll mit Seriennummer.</p></details>
+  <div class="btns"><a class="btn ghost" href="faq.html">Alle Fragen</a><a class="btn ghost" href="kontakt.html">Kontakt</a></div>
 </div></section>
 
 <section class="band tall"><img src="assets/img/rider.jpg" alt="Rennradfahrer auf einer Küstenstraße" loading="lazy" decoding="async"><div class="wrap">
@@ -206,7 +213,8 @@ else{
     :`<div class="btns">${emailOk?`<a class="btn ghost" href="kontakt.html?betreff=${encodeURIComponent(p.name)}">Bei Verfügbarkeit benachrichtigen</a>`:'<p class="note">Dieser Artikel ist noch nicht bestellbar.</p>'}</div>`}
     <ul class="trust">${p.massanfertigung?'<li>Nach deinem Wunsch gefertigt</li>':(p.bereich==='teile'?'<li>Eigener 3D-Druck</li><li>Vor Verkauf geprüft</li>':'<li>Von Hand eingespeicht</li><li>Prüfprotokoll mit Seriennummer</li><li>Laufräder versandkostenfrei</li>')}${p.massanfertigung?'':'<li>14 Tage Widerrufsrecht</li>'}<li>Gesetzliche Gewährleistung</li></ul>
    </div></div>
-   ${p.daten&&p.daten.length?`<div class="grid2" style="margin-top:56px;align-items:start"><div class="spec-card"><h2 style="font-size:26px">Technische Daten</h2><table class="spec">${p.daten.map(([k,v])=>`<tr><td>${S.esc(k)}</td><td>${S.val(v)}</td></tr>`).join('')}</table><p class="note">Alle Angaben nach Herstellerangabe, sofern nicht anders angegeben.</p></div>
+   ${p.id==='cunuma-g50'?`<div class="purpose"><p class="eyebrow">Der Zweck</p><h2>Gebaut für den Wechsel<br>des <em>Untergrunds.</em></h2><p class="lead">Der CG50 ist kein Spezialist für eine einzige Strecke. Er ist der Satz für Fahrer, die auf Asphalt Tempo machen und auf Schotter nicht langsamer werden wollen – 50 Millimeter Höhe, 30 Millimeter Maulweite, 24 Speichen je Laufrad.</p><div class="keyfeat"><div><b>Tempo ohne Nervosität</b><p>Die tiefe Felge hält das Tempo, die breite Maulweite gibt dem Reifen die Form für Grip und Komfort.</p></div><div><b>Direkt am Pedal</b><p>36T-Ratchet-Freilauf mit XDR-, Micro-Spline- oder HG-Körper – Vortrieb ohne Leerweg.</p></div><div><b>Gemessen statt behauptet</b><p>Handaufbau mit Tensiometer, Prüfprotokoll mit Seriennummer bei jedem Satz.</p></div></div></div>`:''}
+      ${p.daten&&p.daten.length?`<div class="grid2" style="margin-top:56px;align-items:start"><div class="spec-card"><h2 style="font-size:26px">Technische Daten</h2><table class="spec">${p.daten.map(([k,v])=>`<tr><td>${S.esc(k)}</td><td>${S.val(v)}</td></tr>`).join('')}</table><p class="note">Alle Angaben nach Herstellerangabe, sofern nicht anders angegeben.</p></div>
    <div class="spec-card">${p.lieferumfang?`<h2 style="font-size:26px">Lieferumfang</h2><ul>${p.lieferumfang.map(x=>`<li>${S.esc(x)}</li>`).join('')}</ul>${sh&&/Ventile nicht/.test(sh.tubeless||'')?'<p class="note"><b>Nicht im Lieferumfang:</b> Tubeless-Ventile.</p>':''}`:''}
    ${sh?`<h2 style="font-size:26px;margin-top:26px">Sicherheit &amp; Grenzwerte</h2><table class="spec">
      <tr><td>Max. Systemgewicht (Fahrer, Rad, Gepäck)</td><td>${S.val(sh.systemgewicht)}</td></tr>
@@ -215,7 +223,6 @@ else{
      ${sicherOffen?'<p class="note"><b>Wichtig:</b> Die noch offenen Grenzwerte veröffentlichen wir vor dem Verkaufsstart hier und in der Anleitung. Vorher ist der Satz nicht bestellbar.</p>':''}
      <p class="note">${S.esc(sh.hinweis)}</p>
      <p class="note"><b>Hersteller:</b> ${hersteller}</p>`:''}</div></div>`:''}
-   ${p.id==='cunuma-g50'?`<div class="purpose"><p class="eyebrow">Der Zweck</p><h2>Gebaut für den Wechsel<br>des <em>Untergrunds.</em></h2><p class="lead">Der CG50 ist kein Spezialist für eine einzige Strecke. Er ist der Satz für Fahrer, die auf Asphalt Tempo machen und auf Schotter nicht langsamer werden wollen – 50 Millimeter Höhe, 30 Millimeter Maulweite, 24 Speichen je Laufrad.</p><div class="keyfeat"><div><b>Tempo ohne Nervosität</b><p>Die tiefe Felge hält das Tempo, die breite Maulweite gibt dem Reifen die Form für Grip und Komfort.</p></div><div><b>Direkt am Pedal</b><p>36T-Ratchet-Freilauf mit XDR-, Micro-Spline- oder HG-Körper – Vortrieb ohne Leerweg.</p></div><div><b>Gemessen statt behauptet</b><p>Handaufbau mit Tensiometer, Prüfprotokoll mit Seriennummer bei jedem Satz.</p></div></div></div>`:''}
    <div style="margin-top:50px;max-width:820px"><h2 style="font-size:26px">Gut zu wissen</h2>
    ${p.optionen&&p.bereich!=='teile'?'<details><summary>Kann ich den Freilaufkörper später wechseln?</summary><p>Ja, der Freilaufkörper ist später wechselbar. Wähle bei der Bestellung den passenden zu deiner Kassette – die Hilfe oben zeigt, welcher das ist.</p></details>':''}
    ${sh?'<details><summary>Ist der Satz tubeless-ready?</summary><p>'+S.val(sh.tubeless)+'. Die Grenzwerte für Reifendruck und Systemgewicht stehen oben unter „Sicherheit &amp; Grenzwerte“ und in der Anleitung.</p></details>':''}
