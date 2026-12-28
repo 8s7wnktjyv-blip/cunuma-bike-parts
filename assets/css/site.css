@@ -427,3 +427,38 @@ table.spec td:first-child{hyphens:auto;overflow-wrap:break-word;padding-right:10
 .worlds .tile-media{position:relative;inset:auto;flex:none}
 .worlds .tile-title{top:55%;padding:16px 20px;font-size:15vw}
 }
+
+/* ===== Defekt-Fixes A-D (2026-12-28) ===== */
+/* A: Kacheln – kein Parallax-Zoom mehr, der Laufräder unten abschneidet;
+   ROAD/GRAVEL groß über dem Unterrohr, Band halbtransparent, damit
+   Rahmenlogos (COLNAGO/Canyon) gedämpft sichtbar bleiben. */
+.worlds a img{animation:none!important;object-position:center center!important;transform:scale(1.09)}
+.worlds a:hover img{transform:scale(1.11)}
+.worlds .tile-title{top:43%;padding:8px 24px;font-size:clamp(40px,4.6vw,60px);background:linear-gradient(90deg,rgba(0,0,0,.48) 0%,rgba(0,0,0,.30) 58%,rgba(0,0,0,0) 100%)}
+@media(min-width:821px){
+.worlds a::after{background:linear-gradient(180deg,rgba(0,0,0,0) 52%,rgba(0,0,0,.66) 100%)}
+.worlds div{padding:16px 24px 18px}
+.worlds p{margin:0 0 8px}
+}
+@media(max-width:820px){
+.worlds .tile-title{top:43%;padding:6px 20px;font-size:12.5vw}
+}
+/* B: Galerie ohne helle Balken – Hauptbild folgt dem echten Bildformat
+   (JS setzt aspect-ratio je Bild), Thumbnails zeigen das ganze Bild. */
+.gal .main{aspect-ratio:3/2;background:#d8d8d5;transition:aspect-ratio .35s ease}
+.gal .main img{object-fit:contain}
+.gal .main:hover img{transform:none}
+.thumbs{align-items:flex-start}
+.thumbs button{aspect-ratio:4/3;background:#d8d8d5;position:relative}
+.thumbs .r360-thumb{aspect-ratio:1/1}
+.thumbs button::before{content:"";position:absolute;inset:-12px;background-image:inherit;background-size:cover;background-position:center;filter:blur(10px) brightness(.96)}
+.thumbs img{object-fit:contain;position:relative}
+@media(max-width:820px){.gal .main.ist360{aspect-ratio:4/5!important}}
+/* C: Lightbox bleibt im Viewport, Schließen immer sichtbar,
+   gezoomtes Bild wird am Dialogrand beschnitten statt darüber zu laufen. */
+dialog.lb{max-height:calc(100dvh - 24px);overflow:hidden}
+dialog.lb img{max-height:calc(100dvh - 150px)}
+.lbbar{position:relative;z-index:2;background:#0a0a0a}
+/* D: Keine leere Fläche unter der Galerie – Galerie bleibt beim
+   Scrollen neben der Kaufbox stehen (nur Desktop). */
+@media(min-width:821px){.gal{position:sticky;top:96px}}

@@ -212,6 +212,9 @@ document.addEventListener('DOMContentLoaded',chrome);
     let zoom=1, tx=0, ty=0, pointers=new Map(), pinchDist=0, lastTap=0;
     let startX=0, startY=0, lastX=0, lastY=0, moved=0;
     function apply(){
+      /* Pan begrenzen: Bild darf beim Zoomen nicht aus dem Dialog laufen */
+      const mx=Math.max(0,(zoom-1)*img.offsetWidth/2), my=Math.max(0,(zoom-1)*img.offsetHeight/2);
+      tx=Math.min(mx,Math.max(-mx,tx)); ty=Math.min(my,Math.max(-my,ty));
       img.style.transform='translate('+tx+'px,'+ty+'px) scale('+zoom+')';
     }
     function reset(){ zoom=1; tx=0; ty=0; apply(); }
