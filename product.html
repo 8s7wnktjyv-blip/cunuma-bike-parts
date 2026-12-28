@@ -6,8 +6,8 @@
 <meta property="og:title" content="Produkt — CUNUMA"><meta property="og:description" content="Carbon-Laufradsätze und Teile von CUNUMA: CR50 für Road, CG50 für Gravel, handgebaut mit Prüfprotokoll und Seriennummer."><meta property="og:type" content="website">
 <meta property="og:url" content="https://8s7wnktjyv-blip.github.io/cunuma-bike-parts/product.html"><meta property="og:image" content="https://8s7wnktjyv-blip.github.io/cunuma-bike-parts/assets/img/g50.jpg">
 <meta name="twitter:card" content="summary_large_image">
-<link rel="stylesheet" href="assets/css/site.css?v=04066caf"><link rel="stylesheet" href="assets/css/motion.css?v=04066caf">
-<script src="assets/js/config.js?v=04066caf"></script><script src="assets/js/site.js?v=04066caf"></script><script src="assets/js/motion.js?v=04066caf"></script><script src="assets/js/rad360.js?v=04066caf"></script>
+<link rel="stylesheet" href="assets/css/site.css?v=729d3667"><link rel="stylesheet" href="assets/css/motion.css?v=729d3667">
+<script src="assets/js/config.js?v=729d3667"></script><script src="assets/js/site.js?v=729d3667"></script><script src="assets/js/motion.js?v=729d3667"></script><script src="assets/js/rad360.js?v=729d3667"></script>
 </head><body><main id="main">
 
 <section class="sec" style="padding-top:36px"><div class="wrap" id="pd"><p class="note">Produkt wird geladen …</p>
@@ -80,6 +80,22 @@ else{
      ${sicherOffen?'<p class="note"><b>Wichtig:</b> Die noch offenen Grenzwerte veröffentlichen wir vor dem Verkaufsstart hier und in der Anleitung. Vorher ist der Satz nicht bestellbar.</p>':''}
      <p class="note">${S.esc(sh.hinweis)}</p>
      <p class="note"><b>Hersteller:</b> ${hersteller}</p>`:''}</div></div>`:''}
+   ${p.bereich!=='teile'?(()=>{ const dat=k=>{ const r=(p.daten||[]).find(d=>d[0]===k); return r?r[1]:''; };
+     const punkt=(titel,wert,offenText)=>{ const offen=!wert||S.open(wert);
+       return `<li class="${offen?'offen':''}"><b>${titel}</b>${offen?'<span class="tbd">'+offenText+'</span>':S.esc(wert)}</li>`; };
+     const grenze=(sh&&!S.open(sh.systemgewicht)&&!S.open(sh.reifendruck))?sh.systemgewicht+' Systemgewicht, '+sh.reifendruck+' Reifendruck':'';
+     return `<div class="spec-card" style="margin-top:50px;max-width:820px"><h2 style="font-size:26px">Passt er an mein Rad?</h2>
+     <p class="note" style="font-size:15px">Prüfe diese Punkte an deinem Rad, bevor du bestellst. Ein Haken heißt: Angabe steht fest. Ein Kreis heißt: noch offen – dann bitte nicht raten.</p>
+     <ul class="fitcheck">
+     ${punkt('Achsen an deinem Rahmen',dat('Achsen'),'Achsen folgen vor dem Verkaufsstart – erst dann steht fest, ob der Satz an deinen Rahmen passt.')}
+     ${punkt('Bremsscheibenaufnahme',dat('Bremsscheibenaufnahme'),'Bremsscheibenaufnahme folgt vor dem Verkaufsstart.')}
+     ${dat('Bremse')?punkt('Bremse',dat('Bremse'),''):''}
+     ${punkt('Reifenbreite',sh?sh.reifenbreite:'','Empfohlene Reifenbreite folgt vor dem Verkaufsstart.')}
+     ${punkt('Freilaufkörper für deine Kassette',varianteOffen?'':(p.optionen?p.optionen.werte.join(' / ')+' – Campagnolo wird nicht unterstützt':''),'Freilauf-Varianten stehen noch nicht fest.')}
+     ${punkt('Tubeless',sh?sh.tubeless:'','Tubeless-Angabe folgt vor dem Verkaufsstart.')}
+     ${punkt('Grenzwerte',grenze,'Max. Systemgewicht und max. Reifendruck veröffentlichen wir vor dem Verkaufsstart hier und in der Anleitung.')}
+     </ul>
+     <p class="note" style="margin-top:14px">Unsicher zwischen den beiden Sätzen? <a href="shop.html#vergleich">CG50 und CR50 im Vergleich</a></p></div>`; })():''}
    <div style="margin-top:50px;max-width:820px"><h2 style="font-size:26px">Gut zu wissen</h2>
    ${p.optionen&&p.bereich!=='teile'?'<details><summary>Kann ich den Freilaufkörper später wechseln?</summary><p>Ja, der Freilaufkörper ist später wechselbar. Wähle bei der Bestellung den passenden zu deiner Kassette – die Hilfe oben zeigt, welcher das ist.</p></details>':''}
    ${sh?'<details><summary>Ist der Satz tubeless-ready?</summary><p>'+S.val(sh.tubeless)+'. Die Grenzwerte für Reifendruck und Systemgewicht stehen oben unter „Sicherheit &amp; Grenzwerte“ und in der Anleitung.</p></details>':''}
