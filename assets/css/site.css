@@ -463,3 +463,24 @@ dialog.lb img{max-height:calc(100dvh - 150px)}
 /* D: Keine leere Fläche unter der Galerie – Galerie bleibt beim
    Scrollen neben der Kaufbox stehen (nur Desktop). */
 @media(min-width:821px){.gal{position:sticky;top:96px}}
+
+/* ===== Vergleich CG50/CR50 + Passt-an-mein-Rad-Check (2026-12-28) ===== */
+.vergleich{width:100%;border-collapse:collapse;table-layout:fixed;margin-top:22px;background:#fff;border:var(--frame);box-shadow:var(--card-shadow)}
+.vergleich caption{text-align:left;font-weight:700;padding:0 0 10px}
+.vergleich th,.vergleich td{border-bottom:1px solid var(--line);vertical-align:top;padding:13px 14px;overflow-wrap:break-word;text-align:left}
+.vergleich thead th{font-family:'Archivo',system-ui,sans-serif;font-size:19px;letter-spacing:-.02em;border-bottom:2px solid #0a0a0a}
+.vergleich thead th .note{display:block;font-family:inherit;margin-top:4px}
+.vergleich tbody th{color:#7a766c;width:30%;letter-spacing:.08em;text-transform:uppercase;font-weight:650;font-size:11px;font-family:ui-monospace,SFMono-Regular,Menlo,monospace;padding-top:16px}
+.vergleich td{font-weight:560}
+.fitcheck{list-style:none;padding:0;margin:18px 0 0}
+.fitcheck li{padding:12px 0 12px 30px;border-bottom:1px solid var(--line);position:relative}
+.fitcheck li:last-child{border-bottom:0}
+.fitcheck li::before{content:"✓";position:absolute;left:2px;color:var(--accent);font-weight:800}
+.fitcheck li.offen::before{content:"○";color:#7a766c}
+.fitcheck b{display:block}
+@media(max-width:820px){
+.vergleich th,.vergleich td{padding:11px 9px}
+.vergleich thead th{font-size:16px}
+.vergleich tbody th{width:31%;font-size:10px;letter-spacing:.03em;padding-top:14px;hyphens:auto}
+.vergleich td{font-size:14px}
+}

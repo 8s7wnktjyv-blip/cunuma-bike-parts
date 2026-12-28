@@ -135,7 +135,7 @@ page("index.html", "CUNUMA — Carbon-Laufräder für Road & Gravel | Engineered
   <p class="eyebrow">Fragen</p>
   <h2>Gut zu wissen.</h2>
   <details><summary>Wann kann ich bestellen?</summary><p>Der Shop öffnet, sobald alle Angaben und Rechtstexte vollständig sind. Bis dahin steht beim CG50 ehrlich „bald bestellbar“ – ohne Countdown und ohne Druck.</p></details>
-  <details><summary>Welcher Freilaufkörper passt zu meiner Kassette?</summary><p>SRAM XDR, Shimano Micro Spline oder Shimano HG – auf der Produktseite hilft dir die Auswahlhilfe, den richtigen zu finden. Campagnolo wird nicht unterstützt.</p></details>
+  <details><summary>Welcher Freilaufkörper passt zu meiner Kassette?</summary><p>Beim CG50: SRAM XDR, Shimano Micro Spline oder Shimano HG – auf der Produktseite hilft dir die Auswahlhilfe, den richtigen zu finden. Campagnolo wird nicht unterstützt. Beim CR50 stehen die Freilauf-Varianten noch nicht fest.</p></details>
   <details><summary>Was liegt dem Laufradsatz bei?</summary><p>Vorder- und Hinterrad, der gewählte Freilaufkörper, eine deutsche Anleitung und das Prüfprotokoll mit Seriennummer.</p></details>
   <div class="btns"><a class="btn ghost" href="faq.html">Alle Fragen</a><a class="btn ghost" href="kontakt.html">Kontakt</a></div>
 </div></section>
@@ -162,10 +162,12 @@ def listpage(name, title, eyebrow, h1, lead, filt, extra="", figure=""):
 {figure}<div class="grid3" id="list" style="margin-top:34px"></div>{extra}</div></section>""",
     f"const S=SITE; if(!S.C.shopOpen) document.getElementById('shopstatus').innerHTML='<div class=\"infobox\"><b>Der Shop öffnet in Kürze.</b> Alle Produkte sind bald bestellbar – Preise stehen schon fest, bestellen geht erst zur Eröffnung.</div>'; const L=S.C.produkte.filter({filt}); document.getElementById('list').innerHTML=L.length?L.map(S.cardHtml).join(''):'<p class=\"note\">Noch keine Produkte.</p>'; const so=document.getElementById('soon'); if(so) so.innerHTML=S.C.produkte.filter(p=>p.status==='bald').map(p=>`<a href=\"product.html?id=${{encodeURIComponent(p.id)}}\"><b>${{S.esc(p.name)}}</b><div class=\"note\">${{S.esc(p.kurz)}}</div></a>`).join('');")
 
-page("shop.html", "Shop — CUNUMA", "Alle Produkte von CUNUMA: Carbon-Laufräder sowie Teile und Zubehör. Preise inkl. MwSt.", """
+page("shop.html", "Shop — CUNUMA", "Alle Produkte von CUNUMA: CG50 und CR50 Carbon-Laufräder im Vergleich, dazu Teile und Zubehör. Preise inkl. MwSt., bald bestellbar.", """
 <section class="sec page-hero"><div class="wrap"><p class="eyebrow">Shop</p><h1 style="font-size:clamp(36px,6vw,72px)">Alle Produkte.</h1><p class="lead">Laufräder, Teile und Zubehör von CUNUMA. Preise inkl. MwSt.</p><div id="shopstatus"></div>
-<nav class="jump"><a href="#laufraeder">Laufräder</a><a href="#teile">Teile &amp; Zubehör</a><a href="#bald">Demnächst</a></nav>
+<nav class="jump" aria-label="Shop-Bereiche"><a href="#laufraeder">Laufräder</a><a href="#vergleich">CG50 oder CR50?</a><a href="#teile">Teile &amp; Zubehör</a><a href="#bald">Demnächst</a></nav>
 <h2 id="laufraeder" class="shoph">Laufräder</h2><p class="note">Von Hand eingespeicht, vermessen und mit Prüfprotokoll.</p><div class="grid3" id="l1" style="margin-top:20px"></div>
+<h2 id="vergleich" class="shoph">CG50 oder CR50?</h2><p class="note" style="font-size:15px;max-width:720px">Der CG50 ist der Gravel-Satz mit bestätigten Maßen, der CR50 der leichtere Road-Satz. Was beim CR50 noch nicht feststeht, steht hier ehrlich als offen – nichts davon ist geraten.</p><div id="vergleichTabelle"></div>
+<noscript><p>CG50 (Gravel, 790,00 €): 28 Zoll, 50 mm Felgenhöhe, 30 mm Maulweite innen, 36 mm Außenbreite, 1.410 g, Reifenbreite 40–65 mm, Achsen 12×100/12×142 mm, Center Lock. CR50 (Road, 650,00 €): 50 mm Felgenhöhe, 30 mm Außenbreite, 1.350 g, 36T-Ratchet-Naben; Maulweite, Reifenbreite, Achsen, Bremsscheibenaufnahme und Freilauf-Varianten folgen vor dem Verkaufsstart. Preise inkl. 19 % MwSt., beide bald bestellbar.</p></noscript>
 <h2 id="teile" class="shoph">Teile &amp; Zubehör</h2><p class="note">Lenkerendstopfen aus eigenem 3D-Druck und Felgen-Decals in deiner Wunschfarbe.</p><div class="grid3" id="l2" style="margin-top:20px"></div>
 <h2 id="bald" class="shoph">Demnächst</h2><div class="soon" id="soon"></div>
 </div></section>""", r"""
@@ -173,11 +175,41 @@ const S=SITE, P=S.C.produkte, on=p=>p.status!=='bald', wheel=p=>p.bereich==='gra
 if(!S.C.shopOpen) document.getElementById('shopstatus').innerHTML='<div class="infobox"><b>Der Shop öffnet in Kürze.</b> Alle Produkte sind bald bestellbar – Preise stehen schon fest, bestellen geht erst zur Eröffnung.</div>';
 const fill=(id,L)=>{ const e=document.getElementById(id); e.innerHTML=L.length?L.map(S.cardHtml).join(''):'<p class="note">Gerade nichts verfügbar.</p>'; };
 fill('l1',P.filter(p=>on(p)&&wheel(p))); fill('l2',P.filter(p=>on(p)&&!wheel(p)));
+/* Vergleich CG50/CR50: alle Werte aus config.js, offene Angaben ehrlich als offen */
+const cg=S.prod('cunuma-g50'), cr=S.prod('cunuma-road');
+if(cg&&cr){ const dat=(p,k)=>{ const r=(p.daten||[]).find(d=>d[0]===k); return r?S.val(r[1]):'<span class="tbd">folgt vor Verkaufsstart</span>'; };
+  const sich=(p,k)=>p.sicherheit?S.val(p.sicherheit[k]):'<span class="tbd">folgt vor Verkaufsstart</span>';
+  const frei=p=>(p.optionen&&p.optionen.bestaetigt===false)?'<span class="tbd">Varianten folgen</span>':S.esc((p.optionen?p.optionen.werte:[]).join(' / '));
+  const rows=[
+    ['Einsatz',p=>p.bereich==='gravel'?'Gravel':'Road'],
+    ['Preis',p=>S.eur(p.preis)+' inkl. MwSt.'],
+    ['Felgenhöhe',p=>dat(p,'Felgenhöhe')],
+    ['Maulweite innen',p=>dat(p,'Maulweite innen')],
+    ['Außenbreite',p=>dat(p,'Außenbreite')],
+    ['Gewicht Satz',p=>dat(p,'Gewicht Satz').replace(' (Herstellerangabe)','')],
+    ['Naben / Freilauf',p=>dat(p,p.bereich==='gravel'?'Freilauf':'Naben')],
+    ['Freilaufkörper',frei],
+    ['Reifenbreite',p=>sich(p,'reifenbreite')],
+    ['Achsen',p=>dat(p,'Achsen')],
+    ['Bremsscheibenaufnahme',p=>dat(p,'Bremsscheibenaufnahme')],
+    ['Tubeless-ready',p=>sich(p,'tubeless')],
+    ['Max. Systemgewicht',p=>sich(p,'systemgewicht')],
+    ['Max. Reifendruck',p=>sich(p,'reifendruck')],
+    ['Produktbilder',p=>p.bildHinweis?S.esc(p.bildHinweis)+' – eigene Fotos folgen':'Produktfotos']
+  ];
+  const kopf=p=>`<th scope="col"><a href="product.html?id=${encodeURIComponent(p.id)}">${S.esc(p.name.replace(' Laufradsatz',''))}</a><span class="note">${p.bereich==='gravel'?'Gravel':'Road'} · ${S.C.shopOpen?'lieferbar':'bald bestellbar'}</span></th>`;
+  document.getElementById('vergleichTabelle').innerHTML=
+    `<table class="vergleich"><caption>CG50 und CR50 im Vergleich – technische Angaben nach Herstellerangabe</caption><thead><tr><th scope="col"><span class="note">Merkmal</span></th>${kopf(cg)}${kopf(cr)}</tr></thead><tbody>`+
+    rows.map(([k,f])=>`<tr><th scope="row">${S.esc(k)}</th><td>${f(cg)}</td><td>${f(cr)}</td></tr>`).join('')+
+    `</tbody></table><p class="note" style="margin-top:14px">„Folgt vor Verkaufsstart“ heißt: Diese Angabe ist noch nicht bestätigt. Erst wenn sie hier und auf der Produktseite steht, wird der Satz bestellbar. <a href="faq.html">Fragen und Antworten</a></p>`;
+}
 const B=P.filter(p=>!on(p)); document.getElementById('soon').innerHTML=B.map(p=>`<a href="product.html?id=${encodeURIComponent(p.id)}"><b>${S.esc(p.name)}</b><div class="note">${S.esc(p.kurz)}</div></a>`).join('');
 if(!B.length){ document.getElementById('bald').remove(); document.querySelector('.jump a[href="#bald"]').remove(); }""")
 listpage("gravel.html", "Gravel", "Gravel", "Für Wege, die sich ändern.", "Der CG50: 28 Zoll, 50 mm Felgenhöhe, 30 mm Maulweite innen, 24 Speichen.", "p=>p.bereich==='gravel'",
+ extra='<p class="note" style="margin-top:24px;font-size:15px">Nicht sicher, ob Gravel oder Road? <a href="shop.html#vergleich">CG50 und CR50 im Vergleich</a></p>',
  figure='<figure style="margin:34px 0 0;aspect-ratio:4/3"><img src="assets/img/gravel-rider.svg" width="1200" height="900" alt="Gravel-Fahrer mit CUNUMA-Laufrädern im Wald" loading="lazy" decoding="async" style="width:100%;height:auto;aspect-ratio:4/3;object-fit:cover;object-position:center;display:block"></figure>')
 listpage("road.html", "Road", "Road", "Der CR50.", "Der CR50: 50 mm Felgenhöhe, 1.350 g leicht, 36T-Ratchet-Naben, 30 mm Außenbreite – für 650 €, bald bestellbar.", "p=>p.bereich==='road'",
+ extra='<p class="note" style="margin-top:24px;font-size:15px">Nicht sicher, ob Road oder Gravel? <a href="shop.html#vergleich">CG50 und CR50 im Vergleich</a></p>',
  figure='<figure style="margin:34px 0 0;aspect-ratio:4/3"><img src="assets/img/road-rider.svg" width="1200" height="900" alt="Rennradfahrer mit CUNUMA-Laufrädern auf einer Landstraße" loading="lazy" decoding="async" style="width:100%;height:auto;aspect-ratio:4/3;object-fit:cover;object-position:center;display:block"></figure>')
 listpage("teile.html", "Teile & Zubehör", "Teile & Zubehör", "Die Details.", "Lenkerendstopfen aus eigenem 3D-Druck und Felgen-Decals in deiner Wunschfarbe.", "p=>p.bereich==='teile'")
 
@@ -251,6 +283,22 @@ else{
      ${sicherOffen?'<p class="note"><b>Wichtig:</b> Die noch offenen Grenzwerte veröffentlichen wir vor dem Verkaufsstart hier und in der Anleitung. Vorher ist der Satz nicht bestellbar.</p>':''}
      <p class="note">${S.esc(sh.hinweis)}</p>
      <p class="note"><b>Hersteller:</b> ${hersteller}</p>`:''}</div></div>`:''}
+   ${p.bereich!=='teile'?(()=>{ const dat=k=>{ const r=(p.daten||[]).find(d=>d[0]===k); return r?r[1]:''; };
+     const punkt=(titel,wert,offenText)=>{ const offen=!wert||S.open(wert);
+       return `<li class="${offen?'offen':''}"><b>${titel}</b>${offen?'<span class="tbd">'+offenText+'</span>':S.esc(wert)}</li>`; };
+     const grenze=(sh&&!S.open(sh.systemgewicht)&&!S.open(sh.reifendruck))?sh.systemgewicht+' Systemgewicht, '+sh.reifendruck+' Reifendruck':'';
+     return `<div class="spec-card" style="margin-top:50px;max-width:820px"><h2 style="font-size:26px">Passt er an mein Rad?</h2>
+     <p class="note" style="font-size:15px">Prüfe diese Punkte an deinem Rad, bevor du bestellst. Ein Haken heißt: Angabe steht fest. Ein Kreis heißt: noch offen – dann bitte nicht raten.</p>
+     <ul class="fitcheck">
+     ${punkt('Achsen an deinem Rahmen',dat('Achsen'),'Achsen folgen vor dem Verkaufsstart – erst dann steht fest, ob der Satz an deinen Rahmen passt.')}
+     ${punkt('Bremsscheibenaufnahme',dat('Bremsscheibenaufnahme'),'Bremsscheibenaufnahme folgt vor dem Verkaufsstart.')}
+     ${dat('Bremse')?punkt('Bremse',dat('Bremse'),''):''}
+     ${punkt('Reifenbreite',sh?sh.reifenbreite:'','Empfohlene Reifenbreite folgt vor dem Verkaufsstart.')}
+     ${punkt('Freilaufkörper für deine Kassette',varianteOffen?'':(p.optionen?p.optionen.werte.join(' / ')+' – Campagnolo wird nicht unterstützt':''),'Freilauf-Varianten stehen noch nicht fest.')}
+     ${punkt('Tubeless',sh?sh.tubeless:'','Tubeless-Angabe folgt vor dem Verkaufsstart.')}
+     ${punkt('Grenzwerte',grenze,'Max. Systemgewicht und max. Reifendruck veröffentlichen wir vor dem Verkaufsstart hier und in der Anleitung.')}
+     </ul>
+     <p class="note" style="margin-top:14px">Unsicher zwischen den beiden Sätzen? <a href="shop.html#vergleich">CG50 und CR50 im Vergleich</a></p></div>`; })():''}
    <div style="margin-top:50px;max-width:820px"><h2 style="font-size:26px">Gut zu wissen</h2>
    ${p.optionen&&p.bereich!=='teile'?'<details><summary>Kann ich den Freilaufkörper später wechseln?</summary><p>Ja, der Freilaufkörper ist später wechselbar. Wähle bei der Bestellung den passenden zu deiner Kassette – die Hilfe oben zeigt, welcher das ist.</p></details>':''}
    ${sh?'<details><summary>Ist der Satz tubeless-ready?</summary><p>'+S.val(sh.tubeless)+'. Die Grenzwerte für Reifendruck und Systemgewicht stehen oben unter „Sicherheit &amp; Grenzwerte“ und in der Anleitung.</p></details>':''}
@@ -495,7 +543,9 @@ page("faq.html", "FAQ — CUNUMA", "Fragen zu CUNUMA Laufrädern, Bestellung, Ve
 <section class="sec page-hero"><div class="wrap" style="max-width:820px"><p class="eyebrow">FAQ</p><h1 style="font-size:clamp(36px,6vw,64px)">Fragen und Antworten.</h1>
 <h3 style="margin-top:30px">Produkt</h3>
 <details><summary>Welche Daten hat der CG50?</summary><p>28 Zoll, 50 mm Felgenhöhe, 30 mm Maulweite innen, 36 mm Außenbreite, 24 Speichen, 1.410 g je Satz, 36T-Ratchet-Freilauf. Die Angaben stammen vom Hersteller der Teile. <a href="product.html?id=cunuma-g50">Zur Produktseite</a></p></details>
-<details><summary>Welche Freilaufkörper gibt es?</summary><p>SRAM XDR, Shimano Micro Spline oder Shimano HG. Du wählst ihn bei der Bestellung, er ist später wechselbar.</p></details>
+<details><summary>Welche Freilaufkörper gibt es?</summary><p>Beim CG50: SRAM XDR, Shimano Micro Spline oder Shimano HG. Du wählst ihn bei der Bestellung, er ist später wechselbar. Campagnolo wird nicht unterstützt. Beim CR50 stehen die Freilauf-Varianten noch nicht fest – sie folgen vor dem Verkaufsstart.</p></details>
+<details><summary>CG50 oder CR50 – welcher Satz passt zu mir?</summary><p>Der CG50 ist der Gravel-Satz: 28 Zoll, 30 mm Maulweite innen, Reifenbreite 40–65 mm, 1.410 g, 790 €. Der CR50 ist der Road-Satz: 30 mm Außenbreite, 1.350 g, 650 €; Maulweite, Reifenbreite, Achsen, Bremsscheibenaufnahme und Freilauf-Varianten folgen noch. Alle Werte nebeneinander stehen im <a href="shop.html#vergleich">Vergleich im Shop</a>.</p></details>
+<details><summary>Passt der CG50 an mein Rad?</summary><p>Prüfe: Steckachsen 12×100 mm vorne und 12×142 mm hinten, Center-Lock-Bremsscheiben, nur Scheibenbremse, Reifenbreite 40–65 mm und ein Freilaufkörper für deine Kassette (XDR, Micro Spline oder HG). Die Checkliste steht auch auf der <a href="product.html?id=cunuma-g50">CG50-Produktseite</a>. Max. Systemgewicht und max. Reifendruck folgen vor dem Verkaufsstart.</p></details>
 <details><summary>Wer baut die Laufräder?</summary><p>Ein gelernter Fahrradmonteur baut jeden Satz von Hand auf und prüft ihn. Jeder Satz kommt mit Prüfprotokoll und Seriennummer.</p></details>
 <details><summary>Gibt es einen Rennrad-Laufradsatz?</summary><p>Ja, den CR50: 50 mm Felgenhöhe, 1.350 g, 36T-Ratchet-Naben, 30 mm Außenbreite, 650 € – bald bestellbar. <a href="road.html">Mehr zu Road</a></p></details>
 <h3 style="margin-top:30px">Bestellung &amp; Versand</h3>
