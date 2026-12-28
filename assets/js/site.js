@@ -69,7 +69,7 @@ function chrome(){
   const nav=[['shop.html','Shop'],['road.html','Road'],['gravel.html','Gravel'],['teile.html','Teile'],['technik.html','So bauen wir'],['about.html','Über uns'],['faq.html','FAQ'],['kontakt.html','Kontakt']].map(([h,t])=>[ROOTP+h,t]);
   const hd=document.createElement('div'); hd.className='chrome';
   hd.innerHTML=`<a class="skip" href="#main">Zum Inhalt springen</a>
-  <div class="usp"><div class="wrap"><span>Laufräder versandkostenfrei</span><span>Prüfprotokoll mit Seriennummer</span><span>14 Tage Widerruf</span></div></div>
+  <div class="usp"><div class="wrap">${C.shopOpen?'<span>Laufräder versandkostenfrei</span><span>Prüfprotokoll mit Seriennummer</span><span>14 Tage Widerruf</span>':'<span>Shop öffnet in Kürze</span><span>Alle Produkte bald bestellbar</span><span>Prüfprotokoll mit Seriennummer</span>'}</div></div>
   <header class="hd"><div class="wrap">
     <a class="logo" href="${ROOTP}index.html" aria-label="CUNUMA Startseite">${LOGO}</a>
     <nav class="nav" id="nav"><button type="button" class="nav-close" aria-label="Menü schließen">×</button>${nav.map(([h,t])=>`<a href="${h}"${h===here?' aria-current="page"':''}>${t}</a>`).join('')}</nav>

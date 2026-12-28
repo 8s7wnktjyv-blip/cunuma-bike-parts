@@ -6,8 +6,8 @@
 <meta property="og:title" content="Produkt — CUNUMA"><meta property="og:description" content="Carbon-Laufradsätze und Teile von CUNUMA: CR50 für Road, CG50 für Gravel, handgebaut mit Prüfprotokoll und Seriennummer."><meta property="og:type" content="website">
 <meta property="og:url" content="https://8s7wnktjyv-blip.github.io/cunuma-bike-parts/product.html"><meta property="og:image" content="https://8s7wnktjyv-blip.github.io/cunuma-bike-parts/assets/img/g50.jpg">
 <meta name="twitter:card" content="summary_large_image">
-<link rel="stylesheet" href="assets/css/site.css?v=9cdf55d2"><link rel="stylesheet" href="assets/css/motion.css?v=9cdf55d2">
-<script src="assets/js/config.js?v=9cdf55d2"></script><script src="assets/js/site.js?v=9cdf55d2"></script><script src="assets/js/motion.js?v=9cdf55d2"></script><script src="assets/js/rad360.js?v=9cdf55d2"></script>
+<link rel="stylesheet" href="assets/css/site.css?v=04066caf"><link rel="stylesheet" href="assets/css/motion.css?v=04066caf">
+<script src="assets/js/config.js?v=04066caf"></script><script src="assets/js/site.js?v=04066caf"></script><script src="assets/js/motion.js?v=04066caf"></script><script src="assets/js/rad360.js?v=04066caf"></script>
 </head><body><main id="main">
 
 <section class="sec" style="padding-top:36px"><div class="wrap" id="pd"><p class="note">Produkt wird geladen …</p>
@@ -48,7 +48,7 @@ else{
     ${p.id==='cunuma-g50'?'<div class="specstrip"><div><b>1.410 g</b><span>Gewicht Satz</span></div><div><b>50 mm</b><span>Felgenhöhe</span></div><div><b>30 mm</b><span>Maulweite</span></div><div><b>700c</b><span>28 Zoll</span></div></div>':''}
     <div style="margin:18px 0 10px">${S.priceLine(p)}</div>${S.statusTag(p)}
     <p>${S.esc(p.text)}</p>
-    ${baldBestellbar?`<div class="infobox"><b>Der Shop öffnet in Kürze.</b> Dieser Artikel ist bald bestellbar – in den Warenkorb legen geht erst zur Eröffnung.${emailOk?' Fragen oder Vormerkung gern per <a href="kontakt.html?betreff='+encodeURIComponent(p.name)+'">Kontakt</a>.':''}</div>`:''}
+    ${!S.C.shopOpen&&p.preis!=null?`<div class="infobox"><b>Der Shop öffnet in Kürze.</b> ${p.status==='bald'?'Dieser Artikel ist noch in Vorbereitung und bald bestellbar.':'Dieser Artikel ist bald bestellbar – in den Warenkorb legen geht erst zur Eröffnung.'}${emailOk?' Fragen oder Vormerkung gern per <a href="kontakt.html?betreff='+encodeURIComponent(p.name)+'">Kontakt</a>.':''}</div>`:''}
     ${p.optionen?`<fieldset ${varianteOffen?'disabled':''}><legend>${S.esc(p.optionen.titel)} wählen *</legend><div class="opt" id="opts">${p.optionen.werte.map(w=>`<label><input type="radio" name="opt" value="${S.esc(w)}" ${varianteOffen?'disabled':''}><span>${S.esc(w)}</span></label>`).join('')}</div>${varianteOffen?'<p class="note" style="margin-top:10px"><b>Variante folgt:</b> Die Freilauf-Varianten stehen noch nicht fest. Sobald sie bestätigt sind, kannst du hier wählen und den Satz in den Warenkorb legen.</p>':''}</fieldset>`:''}
     ${p.eingabe?`<label for="eg">${S.esc(p.eingabe.titel)} *</label><input id="eg" placeholder="${S.esc(p.eingabe.platzhalter||'')}" autocomplete="off" maxlength="40"><p class="note">Farbübersicht: <a href="https://www.ral-farben.de/alle-ral-farben" target="_blank" rel="noopener">RAL-Farben</a>. Bildschirmfarben weichen leicht vom Original ab.</p>`:''}
     ${p.massanfertigung?`<p class="note"><b>Anfertigung nach deinem Wunsch:</b> Dieser Artikel ist vom Widerrufsrecht ausgeschlossen (§ 312g Abs. 2 Nr. 1 BGB). Die gesetzliche Gewährleistung gilt.</p>`:''}
@@ -68,7 +68,7 @@ else{
     <div class="btns"><button type="button" class="btn" id="add">In den Warenkorb</button><a class="btn ghost" href="warenkorb.html">Zum Warenkorb</a></div>
     <div id="added" aria-live="polite"></div>`
     :baldBestellbar?'':`<div class="btns">${emailOk?`<a class="btn ghost" href="kontakt.html?betreff=${encodeURIComponent(p.name)}">Bei Verfügbarkeit benachrichtigen</a>`:'<p class="note">Dieser Artikel ist noch nicht bestellbar.</p>'}</div>`}
-    <ul class="trust">${p.massanfertigung?'<li>Nach deinem Wunsch gefertigt</li>':(p.bereich==='teile'?'<li>Eigener 3D-Druck</li><li>Vor Verkauf geprüft</li>':'<li>Von Hand eingespeicht</li><li>Prüfprotokoll mit Seriennummer</li><li>Laufräder versandkostenfrei</li>')}${p.massanfertigung?'':'<li>14 Tage Widerrufsrecht</li>'}<li>Gesetzliche Gewährleistung</li></ul>
+    <ul class="trust">${p.massanfertigung?'<li>Nach deinem Wunsch gefertigt</li>':(p.bereich==='teile'?'<li>Eigener 3D-Druck</li><li>Vor Verkauf geprüft</li>':'<li>Von Hand eingespeicht</li><li>Prüfprotokoll mit Seriennummer</li>'+(S.C.shopOpen?'<li>Laufräder versandkostenfrei</li>':'<li>Bald bestellbar</li>'))}${p.massanfertigung||!S.C.shopOpen?'':'<li>14 Tage Widerrufsrecht</li>'}<li>Gesetzliche Gewährleistung</li></ul>
    </div></div>
    ${p.id==='cunuma-g50'?`<div class="purpose"><p class="eyebrow">Der Zweck</p><h2>Gebaut für den Wechsel<br>des <em>Untergrunds.</em></h2><p class="lead">Der CG50 ist kein Spezialist für eine einzige Strecke. Er ist der Satz für Fahrer, die auf Asphalt Tempo machen und auf Schotter nicht langsamer werden wollen – 50 Millimeter Höhe, 30 Millimeter Maulweite, 24 Speichen je Laufrad.</p><div class="keyfeat"><div><b>Tempo ohne Nervosität</b><p>Die tiefe Felge hält das Tempo, die breite Maulweite gibt dem Reifen die Form für Grip und Komfort.</p></div><div><b>Direkt am Pedal</b><p>36T-Ratchet-Freilauf mit XDR-, Micro-Spline- oder HG-Körper – 36 Zähne, 10° Eingriffswinkel.</p></div><div><b>Gemessen statt behauptet</b><p>Handaufbau mit Tensiometer, Prüfprotokoll mit Seriennummer bei jedem Satz.</p></div></div></div>`:''}
       ${p.daten&&p.daten.length?`<div class="grid2" style="margin-top:56px;align-items:start"><div class="spec-card"><h2 style="font-size:26px">Technische Daten</h2><table class="spec">${p.daten.map(([k,v])=>`<tr><td>${S.esc(k)}</td><td>${S.val(v)}</td></tr>`).join('')}</table><p class="note">Alle Angaben nach Herstellerangabe, sofern nicht anders angegeben.</p></div>
@@ -169,7 +169,7 @@ else{
   const cl=document.querySelector('link[rel="canonical"]'); if(cl) cl.href=canon;
   if(p.preis!=null){ const ld=document.createElement('script'); ld.type='application/ld+json';
     const offer={'@type':'Offer',price:p.preis.toFixed(2),priceCurrency:'EUR',
-      availability:(S.C.shopOpen&&p.status==='lieferbar')?'https://schema.org/InStock':'https://schema.org/PreOrder',url:canon,
+      availability:(S.C.shopOpen&&p.status==='lieferbar')?'https://schema.org/InStock':'https://schema.org/OutOfStock',url:canon,
       shippingDetails:{'@type':'OfferShippingDetails',
         shippingRate:{'@type':'MonetaryAmount',value:((p.bereich==='gravel'||p.bereich==='road')&&S.C.versand.laufradFrei)?'0.00':S.C.versand.kleinteilePreis.toFixed(2),currency:'EUR'},
         shippingDestination:{'@type':'DefinedRegion',addressCountry:'DE'}}};
