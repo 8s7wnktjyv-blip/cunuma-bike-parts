@@ -78,7 +78,7 @@ page("index.html", "CUNUMA — Carbon-Laufräder für Road & Gravel | Engineered
       <tr><td>Laufradgröße</td><td>28 Zoll</td></tr><tr><td>Felgenhöhe</td><td>50 mm</td></tr><tr><td>Maulweite innen</td><td>30 mm</td></tr>
       <tr><td>Außenbreite</td><td>36 mm</td></tr><tr><td>Speichenlöcher</td><td>24</td></tr><tr><td>Gewicht (Satz)</td><td>1.410 g</td></tr>
       <tr><td>Freilauf</td><td>36T Ratchet</td></tr><tr><td>Freilaufkörper</td><td>XDR / Micro Spline / HG</td></tr></table>
-    <div id="g50price" style="margin:22px 0 0"><span class="price">790,00 €</span><div class="note">inkl. 19 % MwSt., versandkostenfrei in Deutschland. <a href="versand.html">Versand &amp; Zahlung</a></div></div><p class="note">Technische Angaben nach Herstellerangabe.</p>
+    <div id="g50price" style="margin:22px 0 0"><span class="price">790,00 €</span><div class="note">inkl. 19 % MwSt., versandkostenfrei in Deutschland, bald bestellbar. <a href="versand.html">Versand &amp; Zahlung</a></div></div><p class="note">Technische Angaben nach Herstellerangabe.</p>
     <div class="btns"><a class="btn" href="product.html?id=cunuma-g50">Zum CG50</a><a class="btn ghost" href="shop.html">Alle Produkte</a></div></div>
   </div>
   <div class="grid2" style="margin-top:36px;align-items:start">
@@ -150,25 +150,27 @@ page("index.html", "CUNUMA — Carbon-Laufräder für Road & Gravel | Engineered
 const S=SITE, p=S.prod('cunuma-g50'), r=S.prod('cunuma-road');
 const wheels=S.C.produkte.filter(x=>(x.bereich==='road'||x.bereich==='gravel')&&x.preis!=null);
 document.getElementById('heroprice').textContent=S.eur(Math.min(...wheels.map(x=>x.preis))).replace(',00','');
-document.getElementById('g50price').innerHTML=S.priceLine(p);
-document.getElementById('cr50price').innerHTML=S.priceLine(r)+'<div class="note">bald bestellbar</div>';
+const bald=S.C.shopOpen?'':'<div class="note"><b>bald bestellbar</b> – der Shop öffnet in Kürze</div>';
+document.getElementById('g50price').innerHTML=S.priceLine(p)+bald;
+document.getElementById('cr50price').innerHTML=S.priceLine(r)+bald;
 """)
 
 # ---------------- Listen: Shop, Gravel, Road, Teile ----------------
 def listpage(name, title, eyebrow, h1, lead, filt, extra="", figure=""):
     page(name, title + " — CUNUMA", lead, f"""
-<section class="sec page-hero"><div class="wrap"><p class="eyebrow">{eyebrow}</p><h1 style="font-size:clamp(36px,6vw,72px)">{h1}</h1><p class="lead">{lead}</p>
+<section class="sec page-hero"><div class="wrap"><p class="eyebrow">{eyebrow}</p><h1 style="font-size:clamp(36px,6vw,72px)">{h1}</h1><p class="lead">{lead}</p><div id="shopstatus"></div>
 {figure}<div class="grid3" id="list" style="margin-top:34px"></div>{extra}</div></section>""",
-    f"const S=SITE; const L=S.C.produkte.filter({filt}); document.getElementById('list').innerHTML=L.length?L.map(S.cardHtml).join(''):'<p class=\"note\">Noch keine Produkte.</p>'; const so=document.getElementById('soon'); if(so) so.innerHTML=S.C.produkte.filter(p=>p.status==='bald').map(p=>`<a href=\"product.html?id=${{encodeURIComponent(p.id)}}\"><b>${{S.esc(p.name)}}</b><div class=\"note\">${{S.esc(p.kurz)}}</div></a>`).join('');")
+    f"const S=SITE; if(!S.C.shopOpen) document.getElementById('shopstatus').innerHTML='<div class=\"infobox\"><b>Der Shop öffnet in Kürze.</b> Alle Produkte sind bald bestellbar – Preise stehen schon fest, bestellen geht erst zur Eröffnung.</div>'; const L=S.C.produkte.filter({filt}); document.getElementById('list').innerHTML=L.length?L.map(S.cardHtml).join(''):'<p class=\"note\">Noch keine Produkte.</p>'; const so=document.getElementById('soon'); if(so) so.innerHTML=S.C.produkte.filter(p=>p.status==='bald').map(p=>`<a href=\"product.html?id=${{encodeURIComponent(p.id)}}\"><b>${{S.esc(p.name)}}</b><div class=\"note\">${{S.esc(p.kurz)}}</div></a>`).join('');")
 
 page("shop.html", "Shop — CUNUMA", "Alle Produkte von CUNUMA: Carbon-Laufräder sowie Teile und Zubehör. Preise inkl. MwSt.", """
-<section class="sec page-hero"><div class="wrap"><p class="eyebrow">Shop</p><h1 style="font-size:clamp(36px,6vw,72px)">Alle Produkte.</h1><p class="lead">Laufräder, Teile und Zubehör von CUNUMA. Preise inkl. MwSt.</p>
+<section class="sec page-hero"><div class="wrap"><p class="eyebrow">Shop</p><h1 style="font-size:clamp(36px,6vw,72px)">Alle Produkte.</h1><p class="lead">Laufräder, Teile und Zubehör von CUNUMA. Preise inkl. MwSt.</p><div id="shopstatus"></div>
 <nav class="jump"><a href="#laufraeder">Laufräder</a><a href="#teile">Teile &amp; Zubehör</a><a href="#bald">Demnächst</a></nav>
 <h2 id="laufraeder" class="shoph">Laufräder</h2><p class="note">Von Hand eingespeicht, vermessen und mit Prüfprotokoll.</p><div class="grid3" id="l1" style="margin-top:20px"></div>
 <h2 id="teile" class="shoph">Teile &amp; Zubehör</h2><p class="note">Lenkerendstopfen aus eigenem 3D-Druck und Felgen-Decals in deiner Wunschfarbe.</p><div class="grid3" id="l2" style="margin-top:20px"></div>
 <h2 id="bald" class="shoph">Demnächst</h2><div class="soon" id="soon"></div>
 </div></section>""", r"""
 const S=SITE, P=S.C.produkte, on=p=>p.status!=='bald', wheel=p=>p.bereich==='gravel'||p.bereich==='road';
+if(!S.C.shopOpen) document.getElementById('shopstatus').innerHTML='<div class="infobox"><b>Der Shop öffnet in Kürze.</b> Alle Produkte sind bald bestellbar – Preise stehen schon fest, bestellen geht erst zur Eröffnung.</div>';
 const fill=(id,L)=>{ const e=document.getElementById(id); e.innerHTML=L.length?L.map(S.cardHtml).join(''):'<p class="note">Gerade nichts verfügbar.</p>'; };
 fill('l1',P.filter(p=>on(p)&&wheel(p))); fill('l2',P.filter(p=>on(p)&&!wheel(p)));
 const B=P.filter(p=>!on(p)); document.getElementById('soon').innerHTML=B.map(p=>`<a href="product.html?id=${encodeURIComponent(p.id)}"><b>${S.esc(p.name)}</b><div class="note">${S.esc(p.kurz)}</div></a>`).join('');
@@ -217,7 +219,7 @@ else{
     ${p.id==='cunuma-g50'?'<div class="specstrip"><div><b>1.410 g</b><span>Gewicht Satz</span></div><div><b>50 mm</b><span>Felgenhöhe</span></div><div><b>30 mm</b><span>Maulweite</span></div><div><b>700c</b><span>28 Zoll</span></div></div>':''}
     <div style="margin:18px 0 10px">${S.priceLine(p)}</div>${S.statusTag(p)}
     <p>${S.esc(p.text)}</p>
-    ${baldBestellbar?`<div class="infobox"><b>Der Shop öffnet in Kürze.</b> Dieser Artikel ist bald bestellbar – in den Warenkorb legen geht erst zur Eröffnung.${emailOk?' Fragen oder Vormerkung gern per <a href="kontakt.html?betreff='+encodeURIComponent(p.name)+'">Kontakt</a>.':''}</div>`:''}
+    ${!S.C.shopOpen&&p.preis!=null?`<div class="infobox"><b>Der Shop öffnet in Kürze.</b> ${p.status==='bald'?'Dieser Artikel ist noch in Vorbereitung und bald bestellbar.':'Dieser Artikel ist bald bestellbar – in den Warenkorb legen geht erst zur Eröffnung.'}${emailOk?' Fragen oder Vormerkung gern per <a href="kontakt.html?betreff='+encodeURIComponent(p.name)+'">Kontakt</a>.':''}</div>`:''}
     ${p.optionen?`<fieldset ${varianteOffen?'disabled':''}><legend>${S.esc(p.optionen.titel)} wählen *</legend><div class="opt" id="opts">${p.optionen.werte.map(w=>`<label><input type="radio" name="opt" value="${S.esc(w)}" ${varianteOffen?'disabled':''}><span>${S.esc(w)}</span></label>`).join('')}</div>${varianteOffen?'<p class="note" style="margin-top:10px"><b>Variante folgt:</b> Die Freilauf-Varianten stehen noch nicht fest. Sobald sie bestätigt sind, kannst du hier wählen und den Satz in den Warenkorb legen.</p>':''}</fieldset>`:''}
     ${p.eingabe?`<label for="eg">${S.esc(p.eingabe.titel)} *</label><input id="eg" placeholder="${S.esc(p.eingabe.platzhalter||'')}" autocomplete="off" maxlength="40"><p class="note">Farbübersicht: <a href="https://www.ral-farben.de/alle-ral-farben" target="_blank" rel="noopener">RAL-Farben</a>. Bildschirmfarben weichen leicht vom Original ab.</p>`:''}
     ${p.massanfertigung?`<p class="note"><b>Anfertigung nach deinem Wunsch:</b> Dieser Artikel ist vom Widerrufsrecht ausgeschlossen (§ 312g Abs. 2 Nr. 1 BGB). Die gesetzliche Gewährleistung gilt.</p>`:''}
@@ -237,7 +239,7 @@ else{
     <div class="btns"><button type="button" class="btn" id="add">In den Warenkorb</button><a class="btn ghost" href="warenkorb.html">Zum Warenkorb</a></div>
     <div id="added" aria-live="polite"></div>`
     :baldBestellbar?'':`<div class="btns">${emailOk?`<a class="btn ghost" href="kontakt.html?betreff=${encodeURIComponent(p.name)}">Bei Verfügbarkeit benachrichtigen</a>`:'<p class="note">Dieser Artikel ist noch nicht bestellbar.</p>'}</div>`}
-    <ul class="trust">${p.massanfertigung?'<li>Nach deinem Wunsch gefertigt</li>':(p.bereich==='teile'?'<li>Eigener 3D-Druck</li><li>Vor Verkauf geprüft</li>':'<li>Von Hand eingespeicht</li><li>Prüfprotokoll mit Seriennummer</li><li>Laufräder versandkostenfrei</li>')}${p.massanfertigung?'':'<li>14 Tage Widerrufsrecht</li>'}<li>Gesetzliche Gewährleistung</li></ul>
+    <ul class="trust">${p.massanfertigung?'<li>Nach deinem Wunsch gefertigt</li>':(p.bereich==='teile'?'<li>Eigener 3D-Druck</li><li>Vor Verkauf geprüft</li>':'<li>Von Hand eingespeicht</li><li>Prüfprotokoll mit Seriennummer</li>'+(S.C.shopOpen?'<li>Laufräder versandkostenfrei</li>':'<li>Bald bestellbar</li>'))}${p.massanfertigung||!S.C.shopOpen?'':'<li>14 Tage Widerrufsrecht</li>'}<li>Gesetzliche Gewährleistung</li></ul>
    </div></div>
    ${p.id==='cunuma-g50'?`<div class="purpose"><p class="eyebrow">Der Zweck</p><h2>Gebaut für den Wechsel<br>des <em>Untergrunds.</em></h2><p class="lead">Der CG50 ist kein Spezialist für eine einzige Strecke. Er ist der Satz für Fahrer, die auf Asphalt Tempo machen und auf Schotter nicht langsamer werden wollen – 50 Millimeter Höhe, 30 Millimeter Maulweite, 24 Speichen je Laufrad.</p><div class="keyfeat"><div><b>Tempo ohne Nervosität</b><p>Die tiefe Felge hält das Tempo, die breite Maulweite gibt dem Reifen die Form für Grip und Komfort.</p></div><div><b>Direkt am Pedal</b><p>36T-Ratchet-Freilauf mit XDR-, Micro-Spline- oder HG-Körper – 36 Zähne, 10° Eingriffswinkel.</p></div><div><b>Gemessen statt behauptet</b><p>Handaufbau mit Tensiometer, Prüfprotokoll mit Seriennummer bei jedem Satz.</p></div></div></div>`:''}
       ${p.daten&&p.daten.length?`<div class="grid2" style="margin-top:56px;align-items:start"><div class="spec-card"><h2 style="font-size:26px">Technische Daten</h2><table class="spec">${p.daten.map(([k,v])=>`<tr><td>${S.esc(k)}</td><td>${S.val(v)}</td></tr>`).join('')}</table><p class="note">Alle Angaben nach Herstellerangabe, sofern nicht anders angegeben.</p></div>
@@ -338,7 +340,7 @@ else{
   const cl=document.querySelector('link[rel="canonical"]'); if(cl) cl.href=canon;
   if(p.preis!=null){ const ld=document.createElement('script'); ld.type='application/ld+json';
     const offer={'@type':'Offer',price:p.preis.toFixed(2),priceCurrency:'EUR',
-      availability:(S.C.shopOpen&&p.status==='lieferbar')?'https://schema.org/InStock':'https://schema.org/PreOrder',url:canon,
+      availability:(S.C.shopOpen&&p.status==='lieferbar')?'https://schema.org/InStock':'https://schema.org/OutOfStock',url:canon,
       shippingDetails:{'@type':'OfferShippingDetails',
         shippingRate:{'@type':'MonetaryAmount',value:((p.bereich==='gravel'||p.bereich==='road')&&S.C.versand.laufradFrei)?'0.00':S.C.versand.kleinteilePreis.toFixed(2),currency:'EUR'},
         shippingDestination:{'@type':'DefinedRegion',addressCountry:'DE'}}};
@@ -357,7 +359,7 @@ page("warenkorb.html", "Warenkorb — CUNUMA", "Warenkorb und Bestellung bei CUN
 const S=SITE, C=S.C, F=S.F, el=document.getElementById('cart');
 function render(){
   const T=S.cart.totals();
-  if(!T.items.length){ el.innerHTML='<p class="lead">Dein Warenkorb ist leer.</p><div class="btns"><a class="btn" href="shop.html">Zum Shop</a></div>'; return; }
+  if(!T.items.length){ el.innerHTML=(C.shopOpen?'':'<div class="infobox" style="margin-bottom:22px"><b>Der Shop öffnet in Kürze.</b> Alle Produkte sind bald bestellbar – in den Warenkorb legen geht erst zur Eröffnung.</div>')+'<p class="lead">Dein Warenkorb ist leer.</p><div class="btns"><a class="btn" href="shop.html">Zum Shop</a></div>'; return; }
   el.innerHTML=`${C.shopOpen?'':'<div class="infobox" style="margin-bottom:22px"><b>Der Shop öffnet in Kürze.</b> Warenkorb und Bestellen gehen erst, sobald wir öffnen.</div>'}<div class="grid2" style="align-items:start;gap:46px">
   <div>${T.items.map((x,i)=>{ const p=S.prod(x.id), u=S.img(p,0); return `<div class="line">${u?`<img src="${S.esc(u)}" alt="" onerror="this.remove()">`:'<div class="ph"></div>'}
     <div><b>${S.esc(p.name)}</b>${x.opt?`<div class="note">${S.esc(x.opt)}</div>`:''}<div class="qty" style="margin-top:8px"><button data-m="${i}" aria-label="Menge verringern: ${S.esc(p.name)}">−</button><span>${x.qty}</span><button data-p="${i}" aria-label="Menge erhöhen: ${S.esc(p.name)}">+</button></div>
@@ -392,6 +394,7 @@ function render(){
   el.querySelectorAll('[data-p]').forEach(b=>b.onclick=()=>{ const x=S.cart.get()[+b.dataset.p], p=S.prod(x.id); const have=S.cart.get().filter(y=>y.id===x.id).reduce((n,y)=>n+y.qty,0);
     if(p.bestand!=null&&have>=p.bestand){ alertBox('Mehr als '+p.bestand+' Stück sind gerade nicht verfügbar.'); return; } S.cart.qty(+b.dataset.p,1); render(); });
   el.querySelectorAll('[data-d]').forEach(b=>b.onclick=()=>{ S.cart.del(+b.dataset.d); render(); });
+  if(!C.shopOpen) el.querySelectorAll('#f input,#f textarea,input[name=pay],#agb').forEach(i=>{ i.disabled=true; });
   document.getElementById('buy').onclick=buy;
   el.querySelectorAll('input[name=pay]').forEach(r=>r.onchange=()=>{ try{sessionStorage.setItem('cunuma:pay',r.value);}catch(e){} payUi(); });
   payUi();
@@ -443,7 +446,7 @@ function buy(){
   const lines=T.items.map(x=>{ const p=S.prod(x.id); return `${x.qty} x ${p.name}${x.opt?' ('+x.opt+')':''} – ${S.eur(p.preis*x.qty)}`; });
   const body=[`Bestellung ${nr}`,'',...lines,'',`Zwischensumme: ${S.eur(T.sub)}`,`Versand: ${S.eur(T.ship)}`,`Gesamtpreis: ${S.eur(T.total)} (${F.kleinunternehmer?'ohne USt.':'inkl. '+S.eur(T.mwst)+' MwSt.'})`,'Zahlung: Vorkasse per Überweisung','',`Name: ${v('n')}`,`E-Mail: ${v('e')}`,`Adresse: ${v('s')}, ${v('o')}`,v('t')?`Telefon: ${v('t')}`:'',v('a')?`Anmerkung: ${v('a')}`:'','',`AGB akzeptiert: ja (${d.toLocaleString('de-DE')})`].filter(x=>x!==null).join('\n');
   try{ sessionStorage.setItem('cunuma:last',JSON.stringify({nr,total:T.total,body})); }catch(e){}
-  location.href=`mailto:${encodeURIComponent(F.email)}?subject=${encodeURIComponent('Bestellung '+nr)}&body=${encodeURIComponent(body)}`;
+  location.href=`mailto:${F.email}?subject=${encodeURIComponent('Bestellung '+nr)}&body=${encodeURIComponent(body)}`;
   /* Warenkorb erst leeren, wenn die Bestell-E-Mail wirklich abgeschickt ist (Button auf danke.html). */
   setTimeout(()=>{ location.href='danke.html'; },1200);
 }
@@ -519,7 +522,7 @@ if(S.open(F.email)){ ['kn','kb','km','kbtn'].forEach(i=>{ document.getElementByI
   document.getElementById('kfnote').innerHTML='<b>Unsere E-Mail-Adresse veröffentlichen wir zur Shop-Eröffnung.</b> Bis dahin ist das Formular deaktiviert, damit keine Nachricht ins Leere läuft.'; }
 const q=new URLSearchParams(location.search).get('betreff'); if(q) document.getElementById('kb').value=q;
 document.getElementById('kf').onsubmit=e=>{ e.preventDefault(); if(S.open(F.email)) return; const v=id=>document.getElementById(id).value;
- location.href=`mailto:${encodeURIComponent(F.email)}?subject=${encodeURIComponent(v('kb')||'Anfrage CUNUMA')}&body=${encodeURIComponent((v('km')||'')+'\n\n'+(v('kn')||''))}`; };""")
+ location.href=`mailto:${F.email}?subject=${encodeURIComponent(v('kb')||'Anfrage CUNUMA')}&body=${encodeURIComponent((v('km')||'')+'\n\n'+(v('kn')||''))}`; };""")
 
 # ---------------- Versand & Zahlung ----------------
 page("versand.html", "Versand & Zahlung — CUNUMA", "Versandkosten, Lieferzeit und Zahlungsarten bei CUNUMA.", """

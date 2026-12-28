@@ -6,11 +6,11 @@
 <meta property="og:title" content="Shop — CUNUMA"><meta property="og:description" content="Alle Produkte von CUNUMA: Carbon-Laufräder sowie Teile und Zubehör. Preise inkl. MwSt."><meta property="og:type" content="website">
 <meta property="og:url" content="https://8s7wnktjyv-blip.github.io/cunuma-bike-parts/shop.html"><meta property="og:image" content="https://8s7wnktjyv-blip.github.io/cunuma-bike-parts/assets/img/g50.jpg">
 <meta name="twitter:card" content="summary_large_image">
-<link rel="stylesheet" href="assets/css/site.css?v=9cdf55d2"><link rel="stylesheet" href="assets/css/motion.css?v=9cdf55d2">
-<script src="assets/js/config.js?v=9cdf55d2"></script><script src="assets/js/site.js?v=9cdf55d2"></script><script src="assets/js/motion.js?v=9cdf55d2"></script><script src="assets/js/rad360.js?v=9cdf55d2"></script>
+<link rel="stylesheet" href="assets/css/site.css?v=04066caf"><link rel="stylesheet" href="assets/css/motion.css?v=04066caf">
+<script src="assets/js/config.js?v=04066caf"></script><script src="assets/js/site.js?v=04066caf"></script><script src="assets/js/motion.js?v=04066caf"></script><script src="assets/js/rad360.js?v=04066caf"></script>
 </head><body><main id="main">
 
-<section class="sec page-hero"><div class="wrap"><p class="eyebrow">Shop</p><h1 style="font-size:clamp(36px,6vw,72px)">Alle Produkte.</h1><p class="lead">Laufräder, Teile und Zubehör von CUNUMA. Preise inkl. MwSt.</p>
+<section class="sec page-hero"><div class="wrap"><p class="eyebrow">Shop</p><h1 style="font-size:clamp(36px,6vw,72px)">Alle Produkte.</h1><p class="lead">Laufräder, Teile und Zubehör von CUNUMA. Preise inkl. MwSt.</p><div id="shopstatus"></div>
 <nav class="jump"><a href="#laufraeder">Laufräder</a><a href="#teile">Teile &amp; Zubehör</a><a href="#bald">Demnächst</a></nav>
 <h2 id="laufraeder" class="shoph">Laufräder</h2><p class="note">Von Hand eingespeicht, vermessen und mit Prüfprotokoll.</p><div class="grid3" id="l1" style="margin-top:20px"></div>
 <h2 id="teile" class="shoph">Teile &amp; Zubehör</h2><p class="note">Lenkerendstopfen aus eigenem 3D-Druck und Felgen-Decals in deiner Wunschfarbe.</p><div class="grid3" id="l2" style="margin-top:20px"></div>
@@ -19,6 +19,7 @@
 </main><script>
 
 const S=SITE, P=S.C.produkte, on=p=>p.status!=='bald', wheel=p=>p.bereich==='gravel'||p.bereich==='road';
+if(!S.C.shopOpen) document.getElementById('shopstatus').innerHTML='<div class="infobox"><b>Der Shop öffnet in Kürze.</b> Alle Produkte sind bald bestellbar – Preise stehen schon fest, bestellen geht erst zur Eröffnung.</div>';
 const fill=(id,L)=>{ const e=document.getElementById(id); e.innerHTML=L.length?L.map(S.cardHtml).join(''):'<p class="note">Gerade nichts verfügbar.</p>'; };
 fill('l1',P.filter(p=>on(p)&&wheel(p))); fill('l2',P.filter(p=>on(p)&&!wheel(p)));
 const B=P.filter(p=>!on(p)); document.getElementById('soon').innerHTML=B.map(p=>`<a href="product.html?id=${encodeURIComponent(p.id)}"><b>${S.esc(p.name)}</b><div class="note">${S.esc(p.kurz)}</div></a>`).join('');
